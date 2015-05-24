@@ -51,15 +51,14 @@ Ideally the user won't have to implement such mapping objects from scratch. Ther
 
 To allow such highly customized mappings we must make 'encoder' and 'decoder' objects provide a reasonable set of operations to allow the implementation of the 'mapping' objects. The decoder and decoder currently supports the following operations.
 
-   [encoder]
+[encoder]
    - write the contents of a string into the output.
    - write a number in range [0..255] into a single byte to the output.
    - write a number as a un/signed integer as two's complement in packs of 16, 32 or 64-bits to the output.
    - write a number as floating-poing in IEEE 754 single or double precision to the output.
    - write a number as non-negative integer using the Google's Protocol Buffer varint format.
    - write a number as integer using the Google's Protocol Buffer zig-zag varint format.
-
-   [decoder]
+[decoder]
    - read some bytes from the input into a string.
    - read a single byte from the input as a number.
    - read as a number the number in two's complement representation in packs of 16, 32 or 64-bits from the input.
