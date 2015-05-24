@@ -1,5 +1,3 @@
-# Code
-
 The library is composed of modules that are loaded via 'require', such as:
 
 ```lua
