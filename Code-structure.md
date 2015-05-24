@@ -17,7 +17,7 @@ To encode/decode values using a particular mapping we'll need to establish an ma
 
 These objects shall provide operations to encode and decode applications values using some appropriate mapping defined by the application, like in the example below ('mapping' and 'appdata' are values defined elsewhere):
 
-```
+```lua
    out = assert(io.open("stream.dat", "wb"))
    encoder = encoding.encoder(out) -- new clean scope
    encoder:encode(mapping, appdata)
