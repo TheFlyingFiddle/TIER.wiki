@@ -3,8 +3,9 @@ Welcome to the GSOC-binformat wiki!
 
 This wiki outlines the typed binary format that this repository implements. It starts by describing the encoded format that is used and later delves into how the implementation can be used. 
 
-Encoded Format
-##
+## Encoded Format
+
+
 The proposed encoding can be separated in two basic kinds: structural and metadata.
 The 'structural' encoding is basically an application value encoded using a set of basic serial data structures. The 'metadata' encoding is a representation or language for description of these serial data structures used for 'structural' encoding and also the semantic or meaning of the encoded value. The 'metadata' encoding is commonly referred as the type information of the encoded data.
 
@@ -16,31 +17,20 @@ The 'metadata' encoding is basically composed of special tags, which a numeric v
 
 In the remaining of this text we will describe each 'metadata' tag defined and how the 'structural' data (serial data structure) it describes is encoded and should be interpreted.
 
-Notation Adopted
-###
+### Notation Adopted
 Tag values are represented in capital letters, like VOID, BIT, VARINT. However they are only a byte containing a small number. Other values are represented in the form 'type<value>', where 'type' indicates the type of the value and 'value' a textual representation of the value. For example:
 
 123 encoded as a Varint: varint<123>
 "text" encoded as String: string<"text">
 true encoded as Boolean: boolean<true>
-
-Structural Tags
-###
-
+### Structural Tags
 This first set of tags are mainly used to describe the structure of the data encoded, however they can also imply a default semantic for the data. Such default semantic should be considered carefully to define how values described by these tags are mapped to the concepts of the application programming language. After the description of each tag we present a schema indicating the use of the tag and how the values encoded with them are structured in the encoded stream.
-
-VOID
-####
-
+#### VOID
 This tag indicates that the data encoded does not occupy any space, that is, the encoding is empty. Usually this tag is used to describe data that has only one possible value, like 'nil' in Lua. 
-
-BIT
-####
-
+#### BIT
 This tag indicates that the data encoded occupies at least one bit and at most a whole byte. Ideally, values encoded consecutively with this tag can be combined into a single byte or a sequence of them. This packing of multiple 'bit' data in a single byte might present some difficulties in the implementation. If that's the case this tag might not be considered in the protocol.
 
-Examples:
-#####
+##### Examples:
   Value    = true
   Metadata = BIT
   Encoded  = 01
@@ -53,12 +43,10 @@ Examples:
   Metadata = BIT BIT BIT BIT BIT BIT BIT BIT
   Encoded  = AA 01
 
-VARINT
-####
+#### VARINT
 This tag indicates that the data is a number encoded as defined by Google's Protocol Buffer Unsigned VarInt.
 
-Examples:
-#####
+##### Examples:
   Value    = 1
   Metadata = VARINT
   Encoded  = 01
@@ -79,16 +67,13 @@ Examples:
   Metadata = VARINT
   Encoded  = 80 02 
 
-LIST
-####
-
+#### LIST
 This tag indicates that the data is encoded as a sequence of a variable number of values of a same type and preceded by a varint with the number of values encoded. The type of these values must be described immediately after the tag.
 
 Metadata: LIST type<T>
 Encoded : varint<N> T<item1> ... T<itemN>
 
-Examples:
-#####
+##### Examples:
   Value    = {1}
   Metadata = LIST VARINT
   Encoded  = 01    -- varint<N=5>
@@ -108,16 +93,13 @@ Examples:
   Encoded  = 05    -- varint<N=5>
              0A    -- bit<true> bit<false> bit<true> bit<false> bit<true>
 
-ARRAY
-####
-
+#### ARRAY
 This tag indicates that the data is encoded as a sequence of a predefined and fixed number of values of a same type. This fixed number of values is encoded as a varint just after the tag. The type of these values must be described immediately after the varint.
 
 Metadata: ARRAY varint<N> type<T>
 Encoded : T<item1> ... T<itemN>
 
-Examples:
-#####
+##### Examples:
   Value    = {1}
   Metadata = ARRAY 01 VARINT
   Encoded  = 01    -- varint<1>
@@ -130,29 +112,24 @@ Examples:
              FF 01 -- varint<255>
              80 02 -- varint<256>
 
-TUPLE
-####
+#### TUPLE
 This tag indicates that the data is encoded as a sequence of values, each of a predefined type. The number of these predefined types must be described immediately after the tag as a varint. And immediately after must be description of these types in the order the encoded data must be encoded.
 
 Metadata: TUPLE varint<N> type<T1> ... type<TN>
 Encoded : T1<item1> ... TN<itemN>
 
-Examples:
-#####
+##### Examples:
   Value    = (true, false, 127)
   Metadata = TUPLE 03 BIT BIT VARINT
   Encoded  = 02    -- bit<true> bit<false>
              7F    -- varint<127>
-
-UNION
-####
+#### UNION
 This tag indicates that the data is encoded as a value of a list of predefined types. The encoded value is preceded by a varint indicating with which type from the list it was encoded. The number of types in the list is encoded as a varint just after the tag, followed by the description of all types in the list. Ideally, this list of type descriptions should be lexicographically ordered so that all unions of same set of types have the same representation.
 
 Metadata: UNION varint<N> type<T1> ... type<TN>
 Encoded : varint<X> TX<valX>                          # X = [1..N]
 
-Examples:
-#####
+##### Examples:
   Value    = true (as bit)
   Metadata = UNION 02 BIT VARINT
   Encoded  = 01    -- varint<1>
@@ -163,12 +140,10 @@ Examples:
   Encoded  = 02    -- varint<2>
              7F    -- varint<127>
 
-TYPE and TYPEREF
-####
+#### TYPE and TYPEREF
 TYPE tag indicates that the data encoded is a type description formed by the tags described here. TYPEREF tag does not describe an decoded data, it only indicates that the type of the encoded data was previously described in the same type description. It is followed by a varint indicating the negative offset (in bytes) to the description of the type, as zero being the byte just before the tag.
 
-Examples:
-#####
+##### Examples:
   Value    = "union LinkedListNode { LinkedListNode, void };"
   Metadata = TYPE
   Encoded  = UNION
@@ -177,15 +152,13 @@ Examples:
              02      -- varint<2> # offset of two bytes before TYPEREF
              VOID
 
-DYNAMIC
-####
+#### DYNAMIC
 This tag indicates that the data is encoded preceded by the description of its type.
 
 Metadata: DYNAMIC
 Encoded : type<T> T<value>
 
-Examples:
-#####
+##### Examples:
   Value    = true (as bit)
   Metadata = DYNAMIC
   Encoded  = BIT          -- type
@@ -206,9 +179,7 @@ Examples:
              FF 01        -- varint<255>
              80 02        -- varint<256>
 
-OBJECT
-####
-
+#### OBJECT
 This tag indicates that the encoded data has a unique identity of its own (selfness) associated with it in this stream. As a result of this, the same value might appear again the stream and shall be decoded as a the same value and not another value with the identical contents (copy of it). After the tag there must be the description of the type of the data encoded.
 
 The value is encoded as a varint indicating if the value is encoded for the very first time in the stream (varint is 0) or if the value is reappearing. In the latter case the varint is a negative offset to the first byte of the first (and only) serialization of the value.
@@ -216,8 +187,7 @@ The value is encoded as a varint indicating if the value is encoded for the very
 Metadata: OBJECT type<T>
 Encoded : varint<offset> (offset == 0 ? T<value> : <empty>)
 
-Examples:
-#####
+##### Examples:
   Value    = A=(1,B) B=(2,C) C=(3,A)
   Metadata = OBJECT TUPLE 02 VARINT TYPEREF 04
   Encoded  = 00    -- varint<0>   # offset zero, value follows
@@ -228,15 +198,13 @@ Examples:
              03    -- varint<3>   # 1st value of tuple 'C'
              06    -- varint<6>   # offset of six bytes before
 
-EMBEDDED
-####
+#### EMBEDDED
 This tag indicates that the data is encoded preceded by a varint containing the size of the encoded representation of the data. Data encoded this way can be ignored or partially decoded without compromising the decoding of the remainder of the stream. The tag is followed by the description of the type of the data encoded.
 
 Metadata: EMBEDDED type<T>
 Encoded : varint<length> T<value>
 
-Examples:
-#####
+##### Examples:
   Value    = {1,127,128,255,256}
   Metadata = EMBEDDED LIST VARINT
   Encoded  = 09    -- varint<9>   # encoded length
@@ -247,12 +215,10 @@ Examples:
              FF 01 -- varint<255>
              80 02 -- varint<256>
 
-Semantic Tags
-###
+### Semantic Tags
 The second set of tags are the ones used to associate additional semantics to the type. This additional semantic might indicate a language or application specific concept (like a class) that shall realize the decoded value. For example we shall describe a two new types with structure 'tag<list> tag<varint>' but one must describe a table of Lua containing integer numbers and the other 'userdata' of Lua containing a C array of 'long'. This additional semantic should be described in each type representation. To do such we will use the tags described in this section.
 
-SEMANTIC
-####
+#### SEMANTIC
 This tag indicates that the data encoded is associated with additional semantics indicated by a id encoded as stream encoded just after the tag. The actual type of the encoded type is described after this stream.
 
 Metadata: SEMANTIC stream<ID> type<T>
@@ -267,90 +233,69 @@ The purpose of this tag is similar to 'tag<semantic>' but are inteded for domain
 Metadata: varint< N>127 > type<T>
 Encoded : T<value>
 
-Abbreviation Tags
-###
-
+### Abbreviation Tags
 Some value semantics are very common in programming languages in general. Therefore we define some abbreviation for usual semantics associated with common structure used to represent them.
 
-NULL
-####
-
+#### NULL
 Value associated with the null semantics. Some languages differ between a null value and absence of value (void), therefore this additional tag might be useful to make this distinction.
 
   NULL = VOID
 
-BYTE
-####
-
+#### BYTE
 A tag to indicate an integer encoded in binary form in a pack of 8 bits.
 
   BYTE = ARRAY 08 BIT # intepreted as an octet instead of a array of bits.
 
-CHAR, WCHAR
-####
-
+#### CHAR, WCHAR
 Tags to indicate characters encoded in a single (ASCII) or two bytes (UTF-16) using the native charset of the platform.
 
   CHAR  = BYTE          # interpreted as character
   WCHAR = ARRAY 02 BYTE # interpreted as wide-character of two-bytes
 
-STREAM, STRING, WSTRING
-####
+#### STREAM, STRING, WSTRING
 Tags to indicate byte streams and strings of simple or wide characters.
 
   STREAM  = LIST BYTE
   STRING  = LIST CHAR
   WSTRING = LIST WCHAR 
 
-UINT16, UINT32, UINT64
-####
-
+#### UINT16, UINT32, UINT64
 A tag to indicate an integer encoded in binary form in multiple bytes using the native endianess of the platform.
 
   UINT16 = ARRAY 02 BYTE # interpreted as unsigned integer
   UINT32 = ARRAY 04 BYTE # interpreted as unsigned integer
   UINT64 = ARRAY 08 BYTE # interpreted as unsigned integer
 
-SINT16, SINT32, SINT64
-####
-
+#### SINT16, SINT32, SINT64
 A tag to indicate a signed integer encoded in binary form (two's complement) in multiple bytes using the native endianess of the platform.
 
   SINT16 = ARRAY 02 BYTE # interpreted as signed integer
   SINT32 = ARRAY 04 BYTE # interpreted as signed integer
   SINT64 = ARRAY 08 BYTE # interpreted as signed integer
 
-VARINTZZ
-####
+#### VARINTZZ
 A tag to indicate a varint Zig-Zag as described by Google's Protocol Buffers.
 
   VARINTZZ = VARINT # interpreted as varint zig-zag
 
-SIMPLE, DOUBLE, QUAD
-####
-
+#### SIMPLE, DOUBLE, QUAD
 A tag to indicate a real number encoded as in floating-point format defined by IEEE 754 using the native endianess of the platform.
 
   SIMPLE = ARRAY 04 byte # IEEE 754 simple-precision
   DOUBLE = ARRAY 08 byte # IEEE 754 double-precision
   QUAD   = ARRAY 10 byte # IEEE 754 quadruple-precision
 
-TIME, DATE
-####
+#### TIME, DATE
 Some good format to represent time and dates?
 
   TIME = ???
   DATE = ???
 
-SET
-####
-
+#### SET
 A tag do indicate a list of values without repetition and where order is irrelevant.
   SET type<T> = LIST type<T>
 
-MAP
-####
-
+#### MAP
 A tag do indicate a map of values of one type to values of another type, which is described as a list of pairs containing a mapped value to its related value. The mapped values does not repeat and the order of the pairs are irrelevant.
 
   MAP type<K> type <T> = LIST TUPLE 02 type<K> type <T>
