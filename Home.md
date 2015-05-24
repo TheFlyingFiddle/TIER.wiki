@@ -1,5 +1,75 @@
 Welcome to the GSOC-binformat wiki!
 ===================================
 
-This wiki outlines the typed binary format that this repository implements. It starts by describing the encoded format that is used and later delves into how the implementation can be used. 
+This wiki outlines the typed binary format that this repository implements. The complete format specification can be found in encoding and the code structure page shows how the diffrent pices of the code fits together.
+
+## Some example usage
+
+```lua
+local encoding = require "encoding"
+local primitive = require "encoding.primitive"
+local standard = require "encoding.standard"
+
+-- create an encoder that outputs to file 'stream.dat'
+local out = assert(io.open("stream.dat", "wb"))
+local encoder = encoding.encoder(out)
+
+-- table with a sequence of booleans encoded as 'LIST BIT'
+local data = { true, false, true, false }
+local mapping = standard.list(primitive.bit)
+encoder:encode(mapping, data) -- encode raw data
+
+-- table mapping strings to numbers encoded as 'MAP STREAM VARINT'
+local data = {
+	["John Doe"] = 25,
+	["Jane Doe"] = 25,
+	["Baby Doe"] = 1,
+}
+local mapping = standard.map(primitive.stream, primitive.varint)
+encoder:encode(mapping, data) -- encode raw data
+
+-- table containg info about a person as 'TUPLE 03 STREAM VARINT BIT'
+local data = {
+	"John Doe", -- name
+	25, -- age
+	true, -- male
+}
+local mapping = standard.tuple({
+	{mapping = primitive.stream}, -- default value for 'key' is 1
+	{mapping = primitive.varint}, -- default value for 'key' is 2
+	{mapping = primitive.bit}, -- default value for 'key' is 3
+})
+encoder:encode(mapping, data) -- encode raw data
+
+-- table containg fields about a person as 'TUPLE 03 STREAM VARINT BIT'
+local data = {
+	name = "John Doe",
+	age = 25,
+	male = true,
+}
+local mapping = standard.tuple({
+	{key = "name", mapping = primitive.stream},
+	{key = "age", mapping = primitive.varint},
+	{key = "male", mapping = primitive.bit},
+})
+encoder:encode(mapping, data) -- encode raw data
+
+-- table containing strings and nils as 'LIST UNION 02 STREAM NULL'
+local data = { "A", nil, "B", nil, "C" }
+local mapping = standard.list(standard.union({
+	["string"] = primitive.stream, -- when value is a string
+	["nil"] = primitive.null, -- when value is nil
+}))
+encoder:encode(mapping, data) -- encode raw data
+
+-- flushes any pending data and finished the encoding scope
+encoder:close()
+out:close()
+```
+
+
+
+
+
+
 
