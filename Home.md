@@ -1,10 +1,14 @@
 Welcome to the GSOC-binformat wiki!
 ===================================
 
-This wiki outlines the typed binary format that this repository implements. The complete format specification can be found in encoding and the code structure page shows how the diffrent pices of the code fits together.
+This repository contains a specification and implementation of a typed binary format intended to be used as a data transfer and communcation format. It's intended to serve as an alternative to other commonly used formats such as JSON or Google's Protocoll Buffers. By adding meta type information to a binary stream of data it's possible to  enforce structural and semantical compatability between diffrent nodes in a distributed network. Thus allowing for a typesafe dynamically evolving distributed applications. 
+
+A compleate specification of the binary format can be found under the [encoding format page](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Encoding-format). 
+
+An explenation of how the code is structured can be found under the [code structure page.](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Code-structure). 
+
 
 ## Some example usage
-
 ```lua
 local encoding = require "encoding"
 local primitive = require "encoding.primitive"
