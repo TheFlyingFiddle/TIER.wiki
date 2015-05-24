@@ -10,11 +10,14 @@ The sole purpose of this library is be to support application developers to writ
 
 To encode/decode values using a particular mapping we'll need to establish an mapping scope that will define when it begins and ends. The scoped shall be defined by two types of objects, one for encoding that I'll call "encoder", and another for decoding that I'll call "decoder". Each encoder or decoder will have an output or input stream associated to where it will write the output stream or read the input stream. Therefore the library should provide the following operations to create such objects:
 
+```lua
    encoder = encoding.encoder(output)
    decoder = encoding.decoder(input)
+```
 
 These objects shall provide operations to encode and decode applications values using some appropriate mapping defined by the application, like in the example below ('mapping' and 'appdata' are values defined elsewhere):
 
+```
    out = assert(io.open("stream.dat", "wb"))
    encoder = encoding.encoder(out) -- new clean scope
    encoder:encode(mapping, appdata)
@@ -26,9 +29,11 @@ These objects shall provide operations to encode and decode applications values 
    recovered = decoder:decode(mapping)
    decoder:close() -- ends the scope and finishes the decoding
    in:close()
+```
 
 OK, now we'll have to provide means for the application to define mappings suitable for its needs. To allow customized mappings we'll define a standard interface for mappings objects. For such, we'll assume that mapping objects provided by the application will provide the following operations (interface):
 
+```lua
    -- string that contains the metadata of the serial structure,
    -- such as the byte sequence for things like 'LIST VARINT' or
    -- 'TUPLE 03 STRING VARINT BIT'
@@ -40,12 +45,13 @@ OK, now we'll have to provide means for the application to define mappings suita
    -- translates the serial structure from 'decoder' into an application
    -- value and returns it.
    value = mapping:decode(decoder)
+```
 
 Ideally the user won't have to implement such mapping objects from scratch. Therefore we'll provide a framework to create such mappings more easily. But it will be nice to allow them to do so if needed.
 
-To allow such highly customized mappings we must make 'encoder' and 'decoder' objects provide a reasonable set of operations to allow the implementation of the 'mapping' objects. Such operations will become obvious as we implement our standard set of mapping objects, so I wouldn't bother to much about trying to figure them all out right now. But here are some features that I believe will be necessary:
+To allow such highly customized mappings we must make 'encoder' and 'decoder' objects provide a reasonable set of operations to allow the implementation of the 'mapping' objects. The decoder and decoder currently supports the following operations.
 
-   [decoder]
+   [encoder]
    - write the contents of a string into the output.
    - write a number in range [0..255] into a single byte to the output.
    - write a number as a un/signed integer as two's complement in packs of 16, 32 or 64-bits to the output.
@@ -53,7 +59,7 @@ To allow such highly customized mappings we must make 'encoder' and 'decoder' ob
    - write a number as non-negative integer using the Google's Protocol Buffer varint format.
    - write a number as integer using the Google's Protocol Buffer zig-zag varint format.
 
-   [encoder]
+   [decoder]
    - read some bytes from the input into a string.
    - read a single byte from the input as a number.
    - read as a number the number in two's complement representation in packs of 16, 32 or 64-bits from the input.
@@ -61,16 +67,9 @@ To allow such highly customized mappings we must make 'encoder' and 'decoder' ob
    - read as number a value encoded in Google's Protocol Buffer varint format from the input.
    - read as number a value encoded in Google's Protocol Buffer zig-zag varint format from the input.
 
-To implement such funcionality you should consider using the following Lua libraries (in my order of preference):
-
-   - Lua 5.3 standard functions 'string.pack', 'string.unpack', ans 'string.packsize'
-   - Write the bare bit-cruncking code using bitwise ops of Lua 5.3.
-   - Write the bare bit-cruncking code using the standard library 'bit32' of Lua 5.2.
-   - Lua Struct Library for Lua 5.1/5.2 (http://www.inf.puc-rio.br/~roberto/struct/)
-   - LuaData Library for Lua 5.1/5.2 (https://github.com/lneto/luadata)
-
 OK, once these 'encoder', 'decoder', and 'mapping' APIs are defined and implemented, we can move on to design and implement the framework to support the implementation of new mappings in a composable fashion. At first we'll provide a module with standard implementations of some basic mappings, one for each primitive structure of our encoding format. Each one implements the standard 'mapping' interface described above:
 
+```lua
    local primitive = require "encoding.primitive"
 
    primitive.void -- maps structure 'VOID' to no value in Lua.
@@ -94,9 +93,11 @@ OK, once these 'encoder', 'decoder', and 'mapping' APIs are defined and implemen
    primitive.stream -- maps structure 'STREAM' to 'string' in Lua.
    primitive.string -- maps structure 'STRING' to 'string' in Lua.
    primitive.wstring -- maps structure 'WSTRING' to 'string' in Lua.
+```
 
 After this we provide a new module with helper functions that can be used to create mappings for composed structures, such as LIST, TUPLE, SET, MAP, etc. But unlike a primtive structure that will most likely always be mapped to Lua the same way (e.g. VARINT will usually become a 'number' in Lua for most applications), for composed structures it is interesting to allow the application to map to different application values in a easy way. To accomplish this we'll introduce the concept of 'handler' objects, which will be responsible to handle an application value as a LIST, TUPLE, SET, MAP, etc. Lets see some handler interfaces:
 
+```lua
    -- LIST handler interface
    size = handler:getsize(value) -- gets the number of items in 'value'.
    item = handler:getitem(value, index) -- gets value at 'index' in 'value'.
@@ -135,9 +136,11 @@ After this we provide a new module with helper functions that can be used to cre
                                 -- hash code for the value. This id is used
                                 -- to compare when a value has already been
                                 -- encoded in the current scope.
+```
 
 With such value handler interfaces we can provide functions to create composed mappings based on these handler that shall be implemented by the application developer (our library user). So we'll have a new module with such the following functions:
 
+```lua
    local composed = require "encoding.composed"
 
    listMapping = composed.list(listHandler, itemMapping)
@@ -149,10 +152,11 @@ With such value handler interfaces we can provide functions to create composed m
    objectMapping = composed.object(objectHandler, mapping)
    embeddedMapping = composed.embedded(mapping)
    semanticMapping = composed.semantic(mapping)
+```
 
 To avoid that users write usual handlers over and over again, we shall provide alternative functions to create composed mapping adopting some standard handlers for frequent use cases. For example, it seems reasonable to assume that applications will often map LIST and ARRAY to a table containing the sequence of its elements. Therefore we can implement a handler for tables containing sequences and provide a functions to create LIST and ARRAY composed mappings using such handler. That would be something like:
 
-   --
+```lua
    -- Implementation of module 'encoding.standard'.
    --
    local composed = require "encoding.composed"
@@ -178,9 +182,10 @@ To avoid that users write usual handlers over and over again, we shall provide a
    -- other module definitions ...
 
    return standard
+```
 
 With this new module we could easily create mappings like:
-
+```lua
    local standard = require "encoding.standard"
 
    -- maps 'LIST VARINT' to a table like '{2, 3, 5, 7, 11, ...}'
@@ -188,3 +193,4 @@ With this new module we could easily create mappings like:
 
    -- maps 'ARRAY 05 VARINT' to a table like '{2, 3, 5, 7, 11}'
    fiveInts = standard.array(primitive.varint, 5)
+```
