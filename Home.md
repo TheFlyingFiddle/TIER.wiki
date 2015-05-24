@@ -5,7 +5,7 @@ This repository contains a specification and implementation of a typed binary fo
 
 A compleate specification of the binary format can be found under the [encoding format page](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Encoding-format). 
 
-An explenation of how the code is structured can be found under the [code structure page](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Code-structure). 
+An explanation of how the code is structured can be found under the [code structure page](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Code-structure). 
 
 
 ## Some example usage
