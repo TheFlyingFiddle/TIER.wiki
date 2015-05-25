@@ -1,12 +1,15 @@
 Welcome to the GSOC-binformat wiki!
 ===================================
 
-This repository contains a specification and implementation of a typed binary format intended to be used as a data transfer and communcation format. It's intended to serve as an alternative to other commonly used formats such as JSON or Google's Protocoll Buffers. By adding meta type information to a binary stream of data it's possible to  enforce structural and semantical compatability between diffrent nodes in a distributed network. Thus allowing for a typesafe dynamically evolving distributed applications. 
+This repository contains a specification and implementation of a typed binary format intended to be used as a data transfer and communcation format. It's intended to serve as an alternative to other commonly used formats such as JSON or Google's Protocoll Buffers. By adding meta type information to a binary stream of data it's possible to  enforce structural and semantical compatability between diffrent nodes in a distributed network. Thus allowing for a typesafe dynamically evolving distributed applications.
 
-A compleate specification of the binary format can be found under the [encoding format page](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Encoding-format). 
+The binary format is generall enough that any language would find it usefull as a data exchange language. This repository will habe an implementation in the Lua programing language. More specifically it targets Lua 5.3. In the future there will hopefully be support for Lua 5.1 aswell. Further into the future, when the binary format has been extensively tested and has reached a stable state I hope to port the format to additional languages.
+
+This wiki will serve as the documentation both of the binary format specification but also the code structure. The documentation can be found on the gituhub wiki pages following. 
+
+A specification of the binary format can be found under the [encoding format page](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Encoding-format). 
 
 An explanation of how the code is structured can be found under the [code structure page](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Code-structure). 
-
 
 ## Some example usage
 ```lua
