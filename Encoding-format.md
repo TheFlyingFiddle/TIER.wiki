@@ -300,28 +300,31 @@ Disclaimer: Subject to change.
 
 To get an understanding of how the encoded format looks in a bytestream we will show an example. Here we use a stream containing 3 diffrent messages. 
 
-MetaA: LIST VARINT - List of integers
-MetaB: TUPLE 02 STRING STRING - Tuple consisting of two strings.
-MetaC: MAP STRING VARINT      - Map from string to integer
+ 1. MetaA: LIST VARINT - List of integers
+ 2. MetaB: TUPLE 02 STRING STRING - Tuple consisting of two strings.
+ 3. MetaC: MAP STRING VARINT      - Map from string to integer
 
 When encoding this in a stream the stream will look as follows. 
-[MetaA][List of varints data][MetaB][Tuple of strings][MetaC][map from strings to ints]
 
+```
+[MetaA][List of varints data][MetaB][Tuple of strings][MetaC][map from strings to ints]
+```
 Each message is disconnected from the preceding message. That is each message is in it's own scope. This scope affects all OJBECT and TYPEREF tags. It is not possible to share objects or type information between messages. In the case where this is prefereable all messages that share typing information and/objects should be packed together into a single message and sent as such. To do that simply pack the messages into a tuple. This would look as what follows.
 
---Aggregate of the three messages. 
 MetaD: Tuple 03 MetaA MetaB MetaC 
 
 Having this joined type the message stream is transforms to the following: 
-[MetaD][List of varints][tuple of strings][map from string to int]
 
+````
+[MetaD][List of varints][tuple of strings][map from string to int]
+````
 ##Structural and Semantically compatable
 We make a distinction between structural compatability and semanticall compatability. It is possible for a message to be structurally compatable but not semantically compatable and vice verse. To highlight what is meant by structural and semantically compatable messages a few examples are given:
 
-A: [Tuple 02 INT32 INT32][0 1]
-B: [Tuple 02 INT32 INT32][2 2]
-C: [Tuple 02 SEMANTIC "x" INT32 SEMANTIC "y" INT32][0 1]
-D: [Tuple 03 INT32 INT32 INT32][0 1 2]
+ A. [Tuple 02 INT32 INT32][0 1] 
+ B. [Tuple 02 INT32 INT32][2 2]
+ C. [Tuple 02 SEMANTIC "x" INT32 SEMANTIC "y" INT32][0 1]
+ D. [Tuple 03 INT32 INT32 INT32][0 1 2]
 
 Looking at these messages they have the following compatability. A is structurally compatable with B and C, however it is only semanticaly compatible with C. B is simmilar to A. C is structurally compatable with A and B but not semantically equivalent. D is neither structurally compatable nor semantically compatible with A,B or C.
 
@@ -361,7 +364,6 @@ Lets assume that application A,B and C are nodes in a distrubuted network. They 
 
 
   
-
 
 
 
