@@ -3,7 +3,7 @@
 The proposed encoding can be separated in two basic kinds: structural and metadata.
 The 'structural' encoding is basically an application value encoded using a set of basic serial data structures. The 'metadata' encoding is a representation or language for description of these serial data structures used for 'structural' encoding and also the semantic or meaning of the encoded value. The 'metadata' encoding is commonly referred as the type information of the encoded data.
 
-The 'metadata' encoding is basically composed of special tags, which a numeric values describing a serial data structure, which can be primitive or a serial composition of other serial data strcutures. Ideally each possible serial data structure should have a unique 'metadata' representation. This can be useful for two reasons:
+The 'metadata' encoding is basically composed of special tags, which are numeric values describing a serial data structure, which can be primitive or a serial composition of other serial data strcutures. Ideally each possible serial data structure should have a unique 'metadata' representation. This can be useful for two reasons:
 
 - Make it easy to check if two encoded values are structurally equivalent and can be treated as the same or automatically converted from one to another.
 
@@ -293,3 +293,76 @@ A tag do indicate a list of values without repetition and where order is irrelev
 A tag do indicate a map of values of one type to values of another type, which is described as a list of pairs containing a mapped value to its related value. The mapped values does not repeat and the order of the pairs are irrelevant.
 
   MAP type<K> type <T> = LIST TUPLE 02 type<K> type <T>
+
+
+##Stream Representation
+Disclaimer: Subject to change.
+
+To get an understanding of how the encoded format looks in a bytestream we will show an example. Here we use a stream containing 3 diffrent messages. 
+
+MetaA: LIST VARINT - List of integers
+MetaB: TUPLE 02 STRING STRING - Tuple consisting of two strings.
+MetaC: MAP STRING VARINT      - Map from string to integer
+
+When encoding this in a stream the stream will look as follows. 
+[MetaA][List of varints data][MetaB][Tuple of strings][MetaC][map from strings to ints]
+
+Each message is disconnected from the preceding message. That is each message is in it's own scope. This scope affects all OJBECT and TYPEREF tags. It is not possible to share objects or type information between messages. In the case where this is prefereable all messages that share typing information and/objects should be packed together into a single message and sent as such. To do that simply pack the messages into a tuple. This would look as what follows.
+
+--Aggregate of the three messages. 
+MetaD: Tuple 03 MetaA MetaB MetaC 
+
+Having this joined type the message stream is transforms to the following: 
+[MetaD][List of varints][tuple of strings][map from string to int]
+
+##Structural and Semantically compatable
+We make a distinction between structural compatability and semanticall compatability. It is possible for a message to be structurally compatable but not semantically compatable and vice verse. To highlight what is meant by structural and semantically compatable messages a few examples are given:
+
+A: [Tuple 02 INT32 INT32][0 1]
+B: [Tuple 02 INT32 INT32][2 2]
+C: [Tuple 02 SEMANTIC "x" INT32 SEMANTIC "y" INT32][0 1]
+D: [Tuple 03 INT32 INT32 INT32][0 1 2]
+
+Looking at these messages they have the following compatability. A is structurally compatable with B and C, however it is only semanticaly compatible with C. B is simmilar to A. C is structurally compatable with A and B but not semantically equivalent. D is neither structurally compatable nor semantically compatible with A,B or C.
+
+Looksing at the examples it's clear that for two message to be both structurally and semantically compatible they must have the exact same metadata. This has some nice properties, typechecking between two messages can be performed by doing a singe memcmp between the metadata in the messages. 
+
+Data that is structurally but not semanticaly compatible can at this time not be used together. However it could possibly be usefull to be able to perform a sort of casting between metadata that only differs in semantical compatability. Follows is an example of this:
+
+Application A:
+MetaA0: SEMANTIC "sorted" LIST VARINT
+
+Application B:
+MetaB0: SEMANTIC "sorted" LIST VARINT
+
+Application C:
+MetaC0: LIST VARINT
+
+
+Lets assume that application A,B and C are nodes in a distrubuted network. They communicate using messages using their respective meta message data. Application A and B process the incomming data with the assuption that it will be sorted. Hence the semantic "sorted" tag. However application C can process any list sorted or not. One could make the case that when MetaA0 or MetaB0 are sent to application C that application C should simply be able to ignore the semantic "sorted" tag and process the list sent. This is essentialy a form of upcasting. A tag without semantics can be seen as a more general interpretation and one could argue that upcasting should be allowed. Currently no implicit upcasting is planned to be implemented but in the future there is the possibility of an explicit casting mechanism. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
