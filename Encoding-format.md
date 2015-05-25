@@ -25,6 +25,7 @@ This tag indicates that the data encoded does not occupy any space, that is, the
 This tag indicates that the data encoded occupies at least one bit and at most a whole byte. Ideally, values encoded consecutively with this tag can be combined into a single byte or a sequence of them. This packing of multiple 'bit' data in a single byte might present some difficulties in the implementation. If that's the case this tag might not be considered in the protocol.
 
 ##### Examples:
+```
   Value    = true
   Metadata = BIT
   Encoded  = 01
@@ -36,11 +37,13 @@ This tag indicates that the data encoded occupies at least one bit and at most a
   Value    = true false true false true false true false true
   Metadata = BIT BIT BIT BIT BIT BIT BIT BIT
   Encoded  = AA 01
+```
 
 #### VARINT
 This tag indicates that the data is a number encoded as defined by Google's Protocol Buffer Unsigned VarInt.
 
 ##### Examples:
+```
   Value    = 1
   Metadata = VARINT
   Encoded  = 01
@@ -60,6 +63,7 @@ This tag indicates that the data is a number encoded as defined by Google's Prot
   Value    = 256
   Metadata = VARINT
   Encoded  = 80 02 
+```
 
 #### LIST
 This tag indicates that the data is encoded as a sequence of a variable number of values of a same type and preceded by a varint with the number of values encoded. The type of these values must be described immediately after the tag.
@@ -68,6 +72,7 @@ Metadata: LIST type<T>
 Encoded : varint<N> T<item1> ... T<itemN>
 
 ##### Examples:
+```
   Value    = {1}
   Metadata = LIST VARINT
   Encoded  = 01    -- varint<N=5>
@@ -86,7 +91,7 @@ Encoded : varint<N> T<item1> ... T<itemN>
   Metadata = LIST BIT
   Encoded  = 05    -- varint<N=5>
              0A    -- bit<true> bit<false> bit<true> bit<false> bit<true>
-
+```
 #### ARRAY
 This tag indicates that the data is encoded as a sequence of a predefined and fixed number of values of a same type. This fixed number of values is encoded as a varint just after the tag. The type of these values must be described immediately after the varint.
 
@@ -94,6 +99,7 @@ Metadata: ARRAY varint<N> type<T>
 Encoded : T<item1> ... T<itemN>
 
 ##### Examples:
+```
   Value    = {1}
   Metadata = ARRAY 01 VARINT
   Encoded  = 01    -- varint<1>
@@ -105,7 +111,7 @@ Encoded : T<item1> ... T<itemN>
              80 01 -- varint<128>
              FF 01 -- varint<255>
              80 02 -- varint<256>
-
+```
 #### TUPLE
 This tag indicates that the data is encoded as a sequence of values, each of a predefined type. The number of these predefined types must be described immediately after the tag as a varint. And immediately after must be description of these types in the order the encoded data must be encoded.
 
@@ -113,10 +119,12 @@ Metadata: TUPLE varint<N> type<T1> ... type<TN>
 Encoded : T1<item1> ... TN<itemN>
 
 ##### Examples:
+```
   Value    = (true, false, 127)
   Metadata = TUPLE 03 BIT BIT VARINT
   Encoded  = 02    -- bit<true> bit<false>
              7F    -- varint<127>
+```
 #### UNION
 This tag indicates that the data is encoded as a value of a list of predefined types. The encoded value is preceded by a varint indicating with which type from the list it was encoded. The number of types in the list is encoded as a varint just after the tag, followed by the description of all types in the list. Ideally, this list of type descriptions should be lexicographically ordered so that all unions of same set of types have the same representation.
 
@@ -124,6 +132,7 @@ Metadata: UNION varint<N> type<T1> ... type<TN>
 Encoded : varint<X> TX<valX>                          # X = [1..N]
 
 ##### Examples:
+```
   Value    = true (as bit)
   Metadata = UNION 02 BIT VARINT
   Encoded  = 01    -- varint<1>
@@ -133,11 +142,13 @@ Encoded : varint<X> TX<valX>                          # X = [1..N]
   Metadata = UNION 02 BIT VARINT
   Encoded  = 02    -- varint<2>
              7F    -- varint<127>
+```
 
 #### TYPE and TYPEREF
 TYPE tag indicates that the data encoded is a type description formed by the tags described here. TYPEREF tag does not describe an decoded data, it only indicates that the type of the encoded data was previously described in the same type description. It is followed by a varint indicating the negative offset (in bytes) to the description of the type, as zero being the byte just before the tag.
 
 ##### Examples:
+```
   Value    = "union LinkedListNode { LinkedListNode, void };"
   Metadata = TYPE
   Encoded  = UNION
@@ -145,7 +156,7 @@ TYPE tag indicates that the data encoded is a type description formed by the tag
              TYPEREF
              02      -- varint<2> # offset of two bytes before TYPEREF
              VOID
-
+```
 #### DYNAMIC
 This tag indicates that the data is encoded preceded by the description of its type.
 
@@ -153,6 +164,7 @@ Metadata: DYNAMIC
 Encoded : type<T> T<value>
 
 ##### Examples:
+```
   Value    = true (as bit)
   Metadata = DYNAMIC
   Encoded  = BIT          -- type
@@ -172,6 +184,7 @@ Encoded : type<T> T<value>
              80 01        -- varint<128>
              FF 01        -- varint<255>
              80 02        -- varint<256>
+```
 
 #### OBJECT
 This tag indicates that the encoded data has a unique identity of its own (selfness) associated with it in this stream. As a result of this, the same value might appear again the stream and shall be decoded as a the same value and not another value with the identical contents (copy of it). After the tag there must be the description of the type of the data encoded.
@@ -182,6 +195,7 @@ Metadata: OBJECT type<T>
 Encoded : varint<offset> (offset == 0 ? T<value> : <empty>)
 
 ##### Examples:
+```
   Value    = A=(1,B) B=(2,C) C=(3,A)
   Metadata = OBJECT TUPLE 02 VARINT TYPEREF 04
   Encoded  = 00    -- varint<0>   # offset zero, value follows
@@ -191,6 +205,7 @@ Encoded : varint<offset> (offset == 0 ? T<value> : <empty>)
              00    -- varint<0>   # offset zero, value follows
              03    -- varint<3>   # 1st value of tuple 'C'
              06    -- varint<6>   # offset of six bytes before
+```
 
 #### EMBEDDED
 This tag indicates that the data is encoded preceded by a varint containing the size of the encoded representation of the data. Data encoded this way can be ignored or partially decoded without compromising the decoding of the remainder of the stream. The tag is followed by the description of the type of the data encoded.
@@ -199,6 +214,7 @@ Metadata: EMBEDDED type<T>
 Encoded : varint<length> T<value>
 
 ##### Examples:
+```
   Value    = {1,127,128,255,256}
   Metadata = EMBEDDED LIST VARINT
   Encoded  = 09    -- varint<9>   # encoded length
@@ -208,6 +224,7 @@ Encoded : varint<length> T<value>
              80 01 -- varint<128>
              FF 01 -- varint<255>
              80 02 -- varint<256>
+```
 
 ### Semantic Tags
 The second set of tags are the ones used to associate additional semantics to the type. This additional semantic might indicate a language or application specific concept (like a class) that shall realize the decoded value. For example we shall describe a two new types with structure 'tag<list> tag<varint>' but one must describe a table of Lua containing integer numbers and the other 'userdata' of Lua containing a C array of 'long'. This additional semantic should be described in each type representation. To do such we will use the tags described in this section.
