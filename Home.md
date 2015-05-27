@@ -64,8 +64,8 @@ encoder:encode(mapping, data) -- encode raw data
 -- table containing strings and nils as 'LIST UNION 02 STREAM NULL'
 local data = { "A", nil, "B", nil, "C" }
 local mapping = standard.list(standard.union({
-	["string"] = primitive.stream, -- when value is a string
-	["nil"] = primitive.null, -- when value is nil
+    { type = "string", mapping = primitive.stream }, -- when value is a string
+    { type = "nil",    mapping = primitive.null },   -- when value is nil
 }))
 encoder:encode(mapping, data) -- encode raw data
 
