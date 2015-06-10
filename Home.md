@@ -46,7 +46,7 @@ A book is decoded from the "EncodingHelloWorld.dat" file. After decoding we make
 [Installation instructions here, none right now. Thinking that it should use a LuaRocks package]
 
 ##Tutorial and docs
-The specification for NAME_PLACEHOLDER and usage documentation of the Lua implementation can be found in these wiki pages. The specification can be found _here_ and a usage tutorial for using the Lua implementation can be found _here_
+The specification for NAME_PLACEHOLDER and usage documentation of the Lua implementation can be found in these wiki pages. [[Encoding Specification]] [[Usage Tutorial]]
 
 ##Features
 * Primitive data types, integers, characters, booleans, floating point numbers and strings.
