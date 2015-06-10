@@ -25,10 +25,7 @@ local book =
 local outfile = assert(io.open("EncodingHelloWorld.dat", "wb"))
 encoding.encode(outfile, book)
 outfile:close()
-```
-The example encodes a book description into the file "EncodingHelloWorld.dat". The data is encoded using a standard dynamic mapping that is applied to all Lua object by default. (More about this under [[Encoding of dynamic objects and types]]) 
 
-```lua
 --Open a file and read back the book information from it.
 local infile       = assert(io.open("EncodingHelloWorld.dat", "rb"))
 local book = encoding:decode(infile)
@@ -40,6 +37,8 @@ assert(book.title  == "Programming in Lua")
 assert(book.author == "Roberto Ierusalimschy")
 assert(book.pages  == 366)
 ```
+
+The example encodes a book description into the file "EncodingHelloWorld.dat". The data is encoded using a standard dynamic mapping that is applied to all Lua object by default. (More about this under [[Encoding of dynamic objects and types]]) 
 A book is decoded from the "EncodingHelloWorld.dat" file. After decoding we make sure that it contains the same data as it was encoded with.
 
 ##How to get NAME_PLACEHOLDER
@@ -74,5 +73,4 @@ The specification for NAME_PLACEHOLDER and usage documentation of the Lua implem
 ##Long term project goals
 * Semi automatic data conversion. That is given an encoding stream with a particular metatype provide another metatype and potential converter information and automatically convert form the first structured format to the second. 
 * During the project it has been discovered that some existing binary formats could potentially be described by using the metatype information present in NAME_PLACEHOLDER. As such it would be interesting to explore what kinds of formats can be described and how the interface between them and NAME_PLACEHOLDER. 
-
 
