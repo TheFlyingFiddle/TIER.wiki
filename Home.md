@@ -26,7 +26,7 @@ local outfile = assert(io.open("EncodingHelloWorld.dat", "wb"))
 encoding.encode(outfile, book)
 outfile:close()
 ```
-The example encodes a book description into the file "EncodingHelloWorld.dat". The data is encoded using a standard dynamic mapping that is applied to all Lua object by default. (More about this under __MAKE_REF_TO_DYNAMIC__) 
+The example encodes a book description into the file "EncodingHelloWorld.dat". The data is encoded using a standard dynamic mapping that is applied to all Lua object by default. (More about this under [[Encoding of dynamic objects and types]]) 
 
 ```lua
 --Open a file and read back the book information from it.
