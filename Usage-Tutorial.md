@@ -26,6 +26,7 @@ The following pages serves as a tutorial for using the Lua implementation of **N
 
 [[Encoding with alignment]]
 
+
 ##Custom Functionality
 [[Custom Encoding API]]
 
@@ -48,6 +49,6 @@ The following pages serves as a tutorial for using the Lua implementation of **N
 
 [[Creating a compact dynamic Lua Value representation]]
 
-
+[[Decoding the Hessian format]]
 
 
