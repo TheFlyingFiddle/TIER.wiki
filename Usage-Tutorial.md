@@ -2,7 +2,7 @@ Usage Tutorial
 ==============
 The following pages serves as a tutorial for using the Lua implementation of **NAME_PLACEHOLDER**. 
 ##Standard Functionality
-[[Overview of the standard encoding API]]
+[[Basic Encoding API]]
 
 [[Encoding of Primitive types]]
 
@@ -27,7 +27,7 @@ The following pages serves as a tutorial for using the Lua implementation of **N
 [[Encoding with alignment]]
 
 ##Custom Functionality
-[[Overview of the custom mapping API]]
+[[Custom Encoding API]]
 
 [[Creating custom mappings]]
 
