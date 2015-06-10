@@ -41,7 +41,7 @@ The following pages serves as a tutorial for using the Lua implementation of **N
 
 [[Custom Unions]]
 
-[[Custom objects]]
+[[Custom Objects]]
 
 ##Advanced Functionality
 [[Creating a custom generator]]
