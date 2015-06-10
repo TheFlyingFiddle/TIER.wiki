@@ -1,82 +1,78 @@
-Welcome to the GSOC-binformat wiki!
+Welcome to the NAME_PLACEHOLDER wiki!
 ===================================
 
-This repository contains a specification and implementation of a typed binary format intended to be used as a data transfer and communcation format. It's intended to serve as an alternative to other commonly used formats such as JSON or Google's Protocoll Buffers. By adding meta type information to a binary stream of data it's possible to  enforce structural and semantical compatability between diffrent nodes in a distributed network. Thus allowing for a typesafe dynamically evolving distributed applications.
+**NAME_PLACEHOLDER** is an optionally typed binary format intended for language agnostic data serialization and data exchange. It is intended to serve as an alternative to other commonly used formats such as XML, JSON and Google's Protocol Buffers. **NAME_PLACEHOLDER** is designed to be able to encode and decode a huge range of different structured and unstructured data types. This repository contains an implementation of this format for the Lua programing language (Lua 5.3). 
 
-The binary format is generall enough that any language would find it usefull as a data exchange language. This repository will habe an implementation in the Lua programing language. More specifically it targets Lua 5.3. In the future there will hopefully be support for Lua 5.1 aswell. Further into the future, when the binary format has been extensively tested and has reached a stable state I hope to port the format to additional languages.
+## Background
+**NAME_PLACEHOLDER** is part of my Google summer of code 2015 project. The idea is to create a format that is well suited to evolving distributed applications. In particular applications that make use of the RPC model for communication. The hope is that with the process of having the option to include metadata information in data sent over the wire this can simplify integration. This metadata can be used to generate encoders/decoders alleviating the need of creating hand written code for encoding and decoding messages. Additionally it can be useful for finding integration problems by type checking all messages. 
 
-This wiki will serve as the documentation both of the binary format specification but also the code structure. The documentation can be found on the gituhub wiki pages following. 
+## Usage
+Using the format in Lua is simple. Simply require the encoding module and get to work. For example:
 
-A specification of the binary format can be found under the [encoding format page](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Encoding-format). 
-
-An explanation of how the code is structured can be found under the [code structure page](https://github.com/TheFlyingFiddle/GSOC-binformat/wiki/Code-structure). 
-
-## Some example usage
 ```lua
-local encoding = require "encoding"
-local primitive = require "encoding.primitive"
-local standard = require "encoding.standard"
+local encoding = require"encoding"
 
--- create an encoder that outputs to file 'stream.dat'
-local out = assert(io.open("stream.dat", "wb"))
-local encoder = encoding.encoder(out)
-
--- table with a sequence of booleans encoded as 'LIST BIT'
-local data = { true, false, true, false }
-local mapping = standard.list(primitive.bit)
-encoder:encode(mapping, data) -- encode raw data
-
--- table mapping strings to numbers encoded as 'MAP STREAM VARINT'
-local data = {
-	["John Doe"] = 25,
-	["Jane Doe"] = 25,
-	["Baby Doe"] = 1,
+-- We are going to encode a simple book description. 
+local book = 
+{
+   id       = 1234,
+   title    = "Programming in Lua",
+   author   = "Roberto Ierusalimschy",
+   pages    = 366,
 }
-local mapping = standard.map(primitive.stream, primitive.varint)
-encoder:encode(mapping, data) -- encode raw data
 
--- table containg info about a person as 'TUPLE 03 STREAM VARINT BIT'
-local data = {
-	"John Doe", -- name
-	25, -- age
-	true, -- male
-}
-local mapping = standard.tuple({
-	{mapping = primitive.stream}, -- default value for 'key' is 1
-	{mapping = primitive.varint}, -- default value for 'key' is 2
-	{mapping = primitive.bit}, -- default value for 'key' is 3
-})
-encoder:encode(mapping, data) -- encode raw data
-
--- table containg fields about a person as 'TUPLE 03 STREAM VARINT BIT'
-local data = {
-	name = "John Doe",
-	age = 25,
-	male = true,
-}
-local mapping = standard.tuple({
-	{key = "name", mapping = primitive.stream},
-	{key = "age", mapping = primitive.varint},
-	{key = "male", mapping = primitive.bit},
-})
-encoder:encode(mapping, data) -- encode raw data
-
--- table containing strings and nils as 'LIST UNION 02 STREAM NULL'
-local data = { "A", nil, "B", nil, "C" }
-local mapping = standard.list(standard.union({
-    { type = "string", mapping = primitive.stream }, -- when value is a string
-    { type = "nil",    mapping = primitive.null },   -- when value is nil
-}))
-encoder:encode(mapping, data) -- encode raw data
-
--- flushes any pending data and finished the encoding scope
-encoder:close()
-out:close()
+--Open a file and write the book information to it.
+local outfile = assert(io.open("EncodingHelloWorld.dat", "wb"))
+encoding.encode(outfile, book)
+outfile:close()
 ```
+The example encodes a book description into the file "EncodingHelloWorld.dat". The data is encoded using a standard dynamic mapping that is applied to all Lua object by default. (More about this under __MAKE_REF_TO_DYNAMIC__) 
 
+```lua
+--Open a file and read back the book information from it.
+local infile       = assert(io.open("EncodingHelloWorld.dat", "rb"))
+local book = encoding:decode(infile)
+infile:close()
 
+--Ensure that the decoded book contains the same data as the encoded book. 
+assert(book.id     == 1234)
+assert(book.title  == "Programming in Lua")
+assert(book.author == "Roberto Ierusalimschy")
+assert(book.pages  == 366)
+```
+A book is decoded from the "EncodingHelloWorld.dat" file. After decoding we make sure that it contains the same data as it was encoded with.
 
+##How to get NAME_PLACEHOLDER
+[Installation instructions here, none right now. Thinking that it should use a LuaRocks package]
 
+##Tutorial and docs
+The specification for NAME_PLACEHOLDER and usage documentation of the Lua implementation can be found in these wiki pages. The specification can be found _here_ and a usage tutorial for using the Lua implementation can be found _here_
 
+##Features
+* Primitive data types, integers, characters, booleans, floating point numbers and strings.
+* Variable integers, the variable integer format used is Google's Protocol Buffers varint format. 
+* Structured data types, unions, tuples, arrays, lists, sets, maps.
+* Structured data with cyclic references. Graphs etc.
+* Dynamic encoding enables a user to encode and decode any lua structure without having to specify its structure first. 
+* Generation of encoders/decoders from metatype information. 
+* Embedded data that can be skipped without affecting the rest of the datastream. 
+* Semantic information can be added that allows values to be treated with additional semantics. For example semantic information on a string might be that it is encoded in Latin1 or UTF-8. 
+* Type Checking ability on the metadata.
+* Subbyte structure encoding/decoding. 
+* Instream data alignment. 
+* Data can be encoded with or without metatype information. Excluding metatype information will produce smaller files at the cost of loosing type checking and decoder generation ability. 
+* Full Lua 5.3 support.
+
+##Future features
+* Halffloat IEEE 754 encoding support
+* QUADfloat IEEE 754 encoding support
+* Unique universal identifier (UUID) encoding support.
+* Named record encoding/decoding support. 
+* Lua 5.1/5.2 support.
+* Optimized C encoding/decoding backend with Lua bindings.
+
+##Long term project goals
+* Semi automatic data conversion. That is given an encoding stream with a particular metatype provide another metatype and potential converter information and automatically convert form the first structured format to the second. 
+* During the project it has been discovered that some existing binary formats could potentially be described by using the metatype information present in NAME_PLACEHOLDER. As such it would be interesting to explore what kinds of formats can be described and how the interface between them and NAME_PLACEHOLDER. 
 
 
