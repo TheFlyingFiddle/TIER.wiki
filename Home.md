@@ -1,4 +1,4 @@
-Welcome to the NAME_PLACEHOLDER wiki!
+NAME_PLACEHOLDER
 ===================================
 
 **NAME_PLACEHOLDER** is an optionally typed binary format intended for language agnostic data serialization and data exchange. It is intended to serve as an alternative to other commonly used formats such as XML, JSON and Google's Protocol Buffers. **NAME_PLACEHOLDER** is designed to be able to encode and decode a huge range of different structured and unstructured data types. This repository contains an implementation of this format for the Lua programing language (Lua 5.3). 
