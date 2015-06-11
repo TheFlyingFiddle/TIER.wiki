@@ -33,6 +33,10 @@ encoder:close()
 output_stream:clear()
 ```
 
+This marks the end of this tutorial. In the next tutorial [[Decoding a value]] we will see how to decode the value we just encoded. 
+
+
+Full code of the tutorial.
 ```lua
 local encoding = require"encoding"
 
