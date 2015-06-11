@@ -1,4 +1,4 @@
-In this tutorial we will see how to decode an integer stored in the NAME_PLACEHOLDER format. The decoding process is very siilar to the encoding process higlighted in the [[Encoding a value]] tutorial.
+In this tutorial we will see how to decode an integer stored in the NAME_PLACEHOLDER format. The decoding process is very similar to the encoding process highlighted in the [[Encoding a value]] tutorial.
 
 We open the file that contains our encoded integer.
 ```lua
@@ -41,6 +41,5 @@ local mapping = encoding.primitive.int32
 local the_meaning_of_life = decoder:decode(mapping)
 assert(the_meaning_of_life == 42)
 ```
-
 
 
