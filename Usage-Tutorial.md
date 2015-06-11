@@ -1,9 +1,14 @@
 Usage Tutorial
 ==============
 The following pages serves as a tutorial for using the Lua implementation of **NAME_PLACEHOLDER**. 
-##Standard Functionality
-[[Basic Encoding API]]
+##Getting started
+[[Encoding a value]]
 
+[[Decoding a value]]
+
+[[API walk through]]
+
+##Standard Functionality
 [[Encoding of Primitive types]]
 
 [[Encoding of Arrays and Lists]]
