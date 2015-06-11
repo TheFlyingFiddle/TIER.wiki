@@ -27,4 +27,18 @@ decoder:close()
 input_stream:close()
 ```
 
-This completes this tutorial. You should now have a basic understanding on how to use the api. The next tutorial [[Encoding of Primitive types]] focuses on the encoding.primitive submodule. 
+This completes this tutorial. You should now be able to both encode and decode simple values with the api. In the next tutorial we will get a more indepth view of the encoding api. In the [[Walkthrough of the API] tutorial.
+
+```lua
+local encoding = require"encoding"
+
+local input_stream = assert(io.open("Encoding.dat", "rb"))
+local decoder      = encoding.decoder(input_stream)
+
+local mapping = encoding.primitive.int32
+local the_meaning_of_life = decoder:decode(mapping)
+assert(the_meaning_of_life == 42)
+```
+
+
+
