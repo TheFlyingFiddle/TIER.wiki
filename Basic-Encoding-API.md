@@ -1,6 +1,6 @@
-The page contains a description of the standard encoding api. The api is organized as a collection of lua modules. For standard usage the encoding module and its submodules offer a range of encoding methods. Numbers, booleans, strings and tables can be encoded using these modules. Encoding of userdata, lightuserdata and functions will be covered in later tutorials. Lets get started!
+Thispage contains a description of the standard encoding api. The api is organized as a collection of lua modules. For standard usage the encoding module and its submodules offer a range of encoding methods. Numbers, booleans, strings and tables can be encoded using these modules. Encoding of userdata, lightuserdata and functions will be covered in later tutorials. Lets get started!
 
-To access the functionallity of the encoding module one first needs to import it using the require function.
+To access the functionality of the encoding module one first needs to import it using the require function.
 ```lua
 local encoding = require"encoding"
 ```
@@ -28,7 +28,7 @@ The `encoding.primitive` module contains a set of standard mappings for numbers.
 local mapping = encoding.primitive.int32
 ```
 
-Our setup is now complete and we can start encoding. This is done by calling the encode method on the encoder object with the mapping of our choise and the data.
+Our setup is now complete and we can start encoding. This is done by calling the encode method on the encoder object with the mapping of our choice and the data.
 ```lua
 encoder:encode(mapping, the_meaning_of_life)
 ```
@@ -51,12 +51,12 @@ Then we create a decoder object that reads from that file.
 local decoder = encoding.decoder(input_stream)
 ```
 
-And a mapping from int32 to a lua number. It's important that we use the same mapping for decoding as we did for encoding. Otherwise we would not read the value correcly.
+And a mapping from int32 to a lua number. It's important that we use the same mapping for decoding as we did for encoding. Otherwise we would not read the value correctly.
 ```lua
 local mapping = encoding.primitive.int32
 ```
 
-Finaly we decode the integer and make sure that the meaning of life is still 42
+Finally we decode the integer and make sure that the meaning of life is still 42
 ```lua
 local the_meaning_of_life = decoder:decode(mapping)
 assert(the_meaning_of_life == 42)
