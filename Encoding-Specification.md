@@ -1,5 +1,7 @@
 # Encoding Format
 
+##This is no longer valid. In the coming weeks this will be updated to reflect new tags and items in the metadata. 
+
 The proposed encoding can be separated in two basic kinds: structural and metadata.
 The 'structural' encoding is basically an application value encoded using a set of basic serial data structures. The 'metadata' encoding is a representation or language for description of these serial data structures used for 'structural' encoding and also the semantic or meaning of the encoded value. The 'metadata' encoding is commonly referred as the type information of the encoded data.
 
