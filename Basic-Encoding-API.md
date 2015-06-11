@@ -1,4 +1,4 @@
-Thispage contains a description of the standard encoding api. The api is organized as a collection of lua modules. For standard usage the encoding module and its submodules offer a range of encoding methods. Numbers, booleans, strings and tables can be encoded using these modules. Encoding of userdata, lightuserdata and functions will be covered in later tutorials. Lets get started!
+This page contains a description of the standard encoding api. The api is organized as a collection of lua modules. For standard usage the encoding module and its submodules offer a range of encoding methods. Numbers, booleans, strings and tables can be encoded using these modules. Encoding of userdata, lightuserdata and functions will be covered in later tutorials. Lets get started!
 
 To access the functionality of the encoding module one first needs to import it using the require function.
 ```lua
