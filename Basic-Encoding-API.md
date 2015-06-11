@@ -68,7 +68,7 @@ decoder:close()
 input_stream:close()
 ```
 
-This completes the tutorial. In a summary what is needed to do this is. Import the encoding api. Open a file stream, create an encoder from that stream, select some value to encode and then select the appropriate mapping. Using this value and mapping encode the information through the encoder object. Close the encoder object and the file. Open the file again and use it to construct a decoder object. Read back the value with the decoder and finaly close the stream.
+This completes this tutorial.
 
 The full code for this tutorial:
 ```lua
