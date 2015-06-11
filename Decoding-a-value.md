@@ -1,6 +1,6 @@
 In this tutorial we will see how to decode an integer stored in the NAME_PLACEHOLDER format. The decoding process is very similar to the encoding process highlighted in the [[Encoding a value]] tutorial.
 
-We open the file that contains our encoded integer.
+We open the file that contains our encoded integer. This is the same file we encoded the integer to in the previous tutorial. 
 ```lua
 local input_stream = assert(io.open("Encoded.dat", "rb"))
 ```
