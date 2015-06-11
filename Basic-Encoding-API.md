@@ -68,7 +68,7 @@ decoder:close()
 input_stream:close()
 ```
 
-This completes this tutorial.
+This completes this tutorial. You should now have a basic understanding on how to use the api. The next tutorial [[Encoding of Primitive types]] focuses on the encoding.primitive submodule. 
 
 The full code for this tutorial:
 ```lua
