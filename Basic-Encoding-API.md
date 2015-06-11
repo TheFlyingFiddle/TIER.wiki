@@ -12,7 +12,7 @@ Before we being encoding we need an output stream. This can be any output stream
 local output_stream = assert(io.open("Encoded.dat", "wb"))
 ```
 
-We also need an 'encoder' object that will perform the actual encoding. 
+We also need an `encoder` object that will perform the actual encoding. 
 ```lua
 local encoder = encoding.encoder(output_stream)
 ```
