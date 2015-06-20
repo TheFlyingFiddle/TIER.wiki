@@ -1,10 +1,10 @@
-NAME_PLACEHOLDER
+TIER
 ===================================
 
-**NAME_PLACEHOLDER** is an optionally typed binary format intended for language agnostic data serialization and data exchange. It is intended to serve as an alternative to other commonly used formats such as XML, JSON and Google's Protocol Buffers. **NAME_PLACEHOLDER** is designed to be able to encode and decode a huge range of different structured and unstructured data types. This repository contains an implementation of this format for the Lua programing language (Lua 5.3). 
+**TIER** is an optionally typed binary format intended for language agnostic data serialization and data exchange. It is intended to serve as an alternative to other commonly used formats such as XML, JSON and Google's Protocol Buffers. **TIER** is designed to be able to encode and decode a huge range of different structured and unstructured data types. This repository contains an implementation of this format for the Lua programing language (Lua 5.3). 
 
 ## Background
-**NAME_PLACEHOLDER** is part of my Google summer of code 2015 project. The idea is to create a format that is well suited for evolving distributed applications. In particular applications that make use of the RPC model for communication. 
+**TIER** is part of my Google summer of code 2015 project. The idea is to create a format that is well suited for evolving distributed applications. In particular applications that make use of the RPC model for communication. 
 
 ## Usage
 Using the format in Lua is simple. Simply require the encoding module and get to work. For example:
@@ -41,11 +41,11 @@ assert(book.pages  == 366)
 The example encodes a book description into the file "EncodingHelloWorld.dat". The data is encoded using a standard dynamic mapping that is applied to all Lua object by default. (More about this under [[Encoding of dynamic objects and types]]) 
 A book is decoded from the "EncodingHelloWorld.dat" file. After decoding we make sure that it contains the same data as it was encoded with.
 
-##How to get NAME_PLACEHOLDER
+##How to get TIER
 [Installation instructions here, none right now. Thinking that it should use a LuaRocks package]
 
 ##Tutorial and docs
-The specification for NAME_PLACEHOLDER and usage documentation of the Lua implementation can be found in these wiki pages. [[Encoding Specification]] [[Usage Tutorial]]
+The specification for **TIER** and usage documentation of the Lua implementation can be found in these wiki pages. [[Encoding Specification]] [[Usage Tutorial]]
 
 ##Features
 * Primitive data types, integers, characters, booleans, floating point numbers and strings.
@@ -72,5 +72,5 @@ The specification for NAME_PLACEHOLDER and usage documentation of the Lua implem
 
 ##Long term project goals
 * Semi automatic data conversion. That is given an encoding stream with a particular metatype provide another metatype and potential converter information and automatically convert form the first structured format to the second. 
-* During the project it has been discovered that some existing binary formats could potentially be described by using the metatype information present in NAME_PLACEHOLDER. As such it would be interesting to explore what kinds of formats can be described and how the interface between them and NAME_PLACEHOLDER. 
+* During the project it has been discovered that some existing binary formats could potentially be described by using the metatype information present in **TIER**. As such it would be interesting to explore what kinds of formats can be described and how the interface between them and **TIER**. 
 
