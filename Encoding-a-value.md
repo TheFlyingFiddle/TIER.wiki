@@ -1,4 +1,4 @@
-This tutorial will show you how to encode a value in the NAME_PLACEHOLDER format. To keep it simple we will encode an integer value. Let's get started!
+This tutorial will show you how to encode a value in the **TIER**format. To keep it simple we will encode an integer value. Let's get started!
 
 First we need to access the encoding api. This is done by importing the encoding module. This module contains all that we need to encode values.
 ```lua
