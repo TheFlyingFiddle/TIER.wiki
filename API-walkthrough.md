@@ -4,7 +4,7 @@ This tutorial will give an overview of the standard TIER api. TIER is organized 
 This module contains all functionality needed for simple usage of the format. With it we can encode/decode lua numbers, booleans, strings and tables. In lots of different ways. 
 
 ### Streams
-The encoding library does encoding by writing to arbitrary lua streams. There are two kinds of streams, input streams and output streams. The library considers any lua object that has one of the following interface to be an input/output stream. If a lua object has both interfaces it is both an input stream and an output stream. 
+The encoding library does encoding by writing to arbitrary lua streams. There are two kinds of streams, input streams and output streams. The library considers any lua object that has one of the following interface to be an input/output stream. If a lua object has both interfaces it is both an input stream and an output stream. Streams are created outside of the encoding module. They can be files, in memory streams, tcp stream or any other kind of stream a user wants to use. 
 
 **Input stream interface**
 ```lua
@@ -19,10 +19,12 @@ stream:flush() : void
 stream:close() : void
 ```
 
+### Readers and Writers
+When reading from a stream or writing to a stream the api makes use of `reader` and `writer` objects. These objects have a lot of methods for reading or writing very specific data to the streams.
 
 
 
-###encoding.writer(output_stream)
+encoding.writer(output_stream)
 This function creates a writer object. A writer object is an object that is capable of writing directly to an output stream of your choice. An output stream is an object that has the following methods. `stream:write(string)`,`stream:flush()` and `stream:close()`. An example of a stream is a file.  
 
 
