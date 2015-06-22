@@ -11,9 +11,10 @@ Before we can begin encoding we need an output stream to write to. This can be a
 local output_stream = assert(io.open("Encoded.dat", "wb"))
 ```
 
-To encode data we need an encoder object.  
+To encode data we need a writer and a encoding object.
 ```lua
-local encoder = encoding.encoder(output_stream)
+local writer  = encoding.writer(output_stream)
+local encoder = encoding.encoder(writer)
 ```
 
 Now that we have something to encode we need to create a mapping from the lua value to the encoding representation.
@@ -32,15 +33,14 @@ Now we could continue and encode more values to the output stream, but for now, 
 encoder:close()
 output_stream:clear()
 ```
-
 This marks the end of this tutorial. In the next tutorial [[Decoding a value]] we will see how to decode the value we just encoded. 
-
 
 ###Full code of the tutorial
 ```lua
 local encoding = require"encoding"
 
 local output_stream = assert(io.open("Encoding.dat", "wb"))
+local writer  = encoding.writer(output_stream)
 local encoder = encoding.encoder(output_stream)
 
 local the_meaning_of_life = 42
