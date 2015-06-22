@@ -15,7 +15,7 @@ stream:close() : void
 stream:write(data : string) : void
 stream:flush() : void
 stream:close() : void
-```lua
+```
 
 
 
