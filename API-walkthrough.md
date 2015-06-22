@@ -22,7 +22,6 @@ stream:close() : void
 ### Readers and Writers
 When reading from a stream or writing to a stream the api makes use of `reader` and `writer` objects. These objects have a lot of methods for reading or writing very specific data to `stream` objects. For example a reader has the method `reader:uint32()` which reads a 32 bit integer from an input stream. Similarly a writer has the corresponding method `writer:uint32()`. In a later tutorial we will look more in depth on the different methods in the `reader` and `writer` objects. 
 
-For standard use it is sufficient to use the `reader` and `writer` types in the `encoding` module.
 **Constructing readers and writers**
 ```lua
 encoding.reader(stream : InputStream) : reader
