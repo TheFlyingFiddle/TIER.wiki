@@ -20,12 +20,15 @@ stream:close() : void
 ```
 
 ### Readers and Writers
-When reading from a stream or writing to a stream the api makes use of `reader` and `writer` objects. These objects have a lot of methods for reading or writing very specific data to `stream` objects. For example a reader has the method `reader:uint32()` which reads a 32 bit integer from an input stream. Similarly a writer has the corresponding method `writer:uint32()`. The encoding api has a standard `reader` type that can be created via `encoding.reader(input_stream)` and a standard `writer` type that can be created via `encoding.writer(output_stream)`. In a later tutorials we will look more in depth on the methods on `reader` and `writer`objects. 
- 
+When reading from a stream or writing to a stream the api makes use of `reader` and `writer` objects. These objects have a lot of methods for reading or writing very specific data to `stream` objects. For example a reader has the method `reader:uint32()` which reads a 32 bit integer from an input stream. Similarly a writer has the corresponding method `writer:uint32()`. In a later tutorial we will look more in depth on the different methods in the `reader` and `writer` objects. 
 
+For standard use it is sufficient to use the `reader` and `writer` types in the `encoding` module.
+```lua
+encoding.reader(stream : InputStream) : reader
+encoding.writer(stream : OutputStream) : writer
+```
 
-encoding.writer(output_stream)
-This function creates a writer object. A writer object is an object that is capable of writing directly to an output stream of your choice. An output stream is an object that has the following methods. `stream:write(string)`,`stream:flush()` and `stream:close()`. An example of a stream is a file.  
+### Encoders and Decoders
 
 
 encoding.encoder
