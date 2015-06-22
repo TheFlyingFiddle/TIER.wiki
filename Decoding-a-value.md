@@ -5,9 +5,10 @@ We open the file that contains our encoded integer. This is the same file we enc
 local input_stream = assert(io.open("Encoded.dat", "rb"))
 ```
 
-Then we create a decoder object that reads from that file.
+Then we create a decoder object and a reader that reads from that file. 
 ```lua
-local decoder = encoding.decoder(input_stream)
+local reader  = encoding.reader(input_stream)
+local decoder = encoding.decoder(reader)
 ```
 
 And a mapping from int32 to a lua number. It's important that we use the same mapping for decoding as we did for encoding. Otherwise we would not read the value correctly.
@@ -35,7 +36,8 @@ This completes this tutorial. You should now be able to both encode and decode s
 local encoding = require"encoding"
 
 local input_stream = assert(io.open("Encoding.dat", "rb"))
-local decoder      = encoding.decoder(input_stream)
+local reader       = encoding.reader(input_stream)
+local decoder      = encoding.decoder(reader)
 
 local mapping = encoding.primitive.int32
 local the_meaning_of_life = decoder:decode(mapping)
