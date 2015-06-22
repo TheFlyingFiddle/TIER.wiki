@@ -17,8 +17,6 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 
 [[Encoding of Tuples]]
 
-[[Encoding of Records]]
-
 [[Encoding of Unions]]
 
 [[Encoding of objects]]
@@ -42,8 +40,6 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 [[Custom Sets and Maps]]
 
 [[Custom Tuples]]
-
-[[Custom Records]]
 
 [[Custom Unions]]
 
