@@ -29,38 +29,17 @@ encoding.writer(stream : OutputStream) : writer
 ```
 
 ### Encoders and Decoders
-
-
 encoding.encoder
-
-
-
 encoder:encode
 encoder:close
 
-encoding.reader
 encoding.decoder
 decoder:decode
 decoder:close
 
+###Mappings
 
-encoding.encode
-encoding.decode
-
-
-#The encoding.standard submodule
-standard.list
-standard.array
-standard.set
-standard.map
-standard.tuple
-standard.union
-standard.object
-standard.type
-standard.dynamic
-
-#The encoding.primitive submodule
-
+**Primitive submodule** 
 primitive.byte
 primitive.varint
 primitive.varintzz
@@ -87,6 +66,21 @@ primitive.sign
 
 primitive.intxx
 primitive.uintxx
+
+**Standard submodule**
+#The encoding.standard submodule
+standard.list
+standard.array
+standard.set
+standard.map
+standard.tuple
+standard.union
+standard.object
+standard.type
+standard.dynamic
+
+#The encoding.primitive submodule
+
 
 
 
