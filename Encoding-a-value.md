@@ -16,9 +16,11 @@ To encode data we need a writer and a encoding object.
 local writer  = encoding.writer(output_stream)
 local encoder = encoding.encoder(writer)
 ```
-
-Now that we have something to encode we need to create a mapping from the lua value to the encoding representation.
-The `encoding.primitive` module contains a set of standard mappings for numbers. For now we will use `int32` representation. That is the number will occupy 4 bytes in the output.
+We also need something to encode.
+```lua
+local the_meaning_of_life = 42
+```
+Now that we have something to encode we need to create a mapping from the lua value to the encoding representation. The `encoding.primitive` module contains a set of standard mappings for numbers. For now we will use `int32` representation. That is the number will occupy 4 bytes in the output.
 ```lua
 local mapping = encoding.primitive.int32
 ```
