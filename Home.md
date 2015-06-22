@@ -61,6 +61,7 @@ The specification for **TIER** and usage documentation of the Lua implementation
 * Instream data alignment. 
 * Data can be encoded with or without metatype information. Excluding metatype information will produce smaller files at the cost of loosing type checking and decoder generation ability. 
 * Full Lua 5.3 support.
+* C encoding/decoding backend with Lua bindings.
 
 ##Future features
 * Halffloat IEEE 754 encoding support
@@ -68,7 +69,6 @@ The specification for **TIER** and usage documentation of the Lua implementation
 * Unique universal identifier (UUID) encoding support.
 * Named record encoding/decoding support. 
 * Lua 5.1/5.2 support.
-* Optimized C encoding/decoding backend with Lua bindings.
 
 ##Long term project goals
 * Semi automatic data conversion. That is given an encoding stream with a particular metatype provide another metatype and potential converter information and automatically convert form the first structured format to the second. 
