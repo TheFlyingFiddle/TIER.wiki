@@ -1,6 +1,6 @@
 Usage Tutorial
 ==============
-The following pages serves as a tutorial for using the Lua implementation of **NAME_PLACEHOLDER**. 
+The following pages serves as a tutorial for using the Lua implementation of **TIER**. 
 ##Getting started
 [[Encoding a value]]
 
