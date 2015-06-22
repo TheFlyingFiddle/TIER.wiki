@@ -29,7 +29,6 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 
 [[Encoding with alignment]]
 
-
 ##Custom Functionality
 [[Custom Encoding API]]
 
