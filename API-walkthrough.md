@@ -1,4 +1,4 @@
-This tutorial will give an overview of the standard TIER api. TIER is organized in a number of modules. This tutorial will focus on the `encoding` module and its submodules. 
+This tutorial will give an overview of the standard TIER api.
 
 ##The encoding module
 This module contains all functionality needed for simple usage of the format. With it we can encode/decode lua numbers, booleans, strings and tables. In lots of different ways. 
