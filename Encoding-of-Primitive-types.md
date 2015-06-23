@@ -64,3 +64,25 @@ local file = io.open("Numbers.dat")
 encoding:encode(file, primitive.boolean, true)
 file:close()
 ```
+
+### Sub byte primitives
+```lua 
+local encoding  = require"encoding"
+local primitive = encoding.primitive
+
+local file = io.open("Numbers.dat")
+encoding:encode(file, primitive.flag, true)
+encoding:encode(file, primitive.sign, 1)
+
+encoding:encode(file, primitive.uint3, 2)
+encoding:encode(file, primitive.uint7, 100)
+encoding:encode(file, primitive.uint13, 1056)
+
+encoding:encode(file, primitive.int3,  -1)
+encoding:encode(file, primitive.int7,   -45)
+encoding:encode(file, primitive.int13,  -1000)
+
+file:close()
+```
+
+
