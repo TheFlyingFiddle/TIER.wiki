@@ -8,14 +8,12 @@ The encoding library does encoding by writing to arbitrary lua streams. There ar
 stream:read(count : number) : string
 stream:close() : void
 ```
-
 **Output stream interface**
 ```lua
 stream:write(data : string) : void
 stream:flush() : void
 stream:close() : void
 ```
-
 ### Readers and Writers
 When reading from a stream or writing to a stream the api makes use of reader and writer objects. These objects have a lot of methods for reading or writing very specific data to stream objects. For example a reader has the method `reader:uint32()` which reads a 32 bit unsigned integer from an input stream. Similarly a writer has the corresponding method `writer:uint32(number)`. In a later tutorial we will look more in depth on the different methods in the reader and writer objects. 
 
@@ -34,7 +32,18 @@ encoding.decoder
 decoder:decode
 decoder:close
 
+
 ###Mappings
+To map between application Lua values and values encoded in a TIER stream the library uses the concept of mapping objects. A mapping object can encode a particular kind of Lua object into a TIER stream and decode that kind of Lua value back from the stream. They do this encoding by using writer objects to encode data and reader objects to decode data. The mappings have the following interface. 
+
+**Mapping Interface**
+```lua
+mapping:encode(encoder : Encoder) : void
+mapping:decode(decoder : Decoder) : Value
+mapping.tag
+```
+
+
 
 **Primitive submodule** 
 primitive.byte
@@ -77,7 +86,6 @@ standard.type
 standard.dynamic
 
 #The encoding.primitive submodule
-
 
 
 
