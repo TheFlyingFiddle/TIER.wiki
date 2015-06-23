@@ -16,18 +16,23 @@ stream:flush() : void
 stream:close() : void
 ```
 
-### Decoders and Encoders 
-To actually decode or encode something in the TIER format the library uses decoder and encoder objects. These object serve as scope objects 
+### Encoders and Decoders
+To encode application data into a TIER stream the library makes use of the concept of an encoder object. Similarly to decode a TIER stream to application data a decoder object is used. These objects have the following interfaces.
 
+**Encoder Api** 
+```lua
+encoding.encoder(stream : OutputStream or writer : Writer, encode_metadata : boolean) : Encoder
+encoder:encode(mapping : Mapping<T>, data : T) : void
+encoder:close() : void
+```
+**Decoder Api**
+```lua
+encoding.decoder(stream : InputStream or reader : Reader, has_metadata : boolean) : Decoder
+decoder:decode(mapping : Mapping<T>) : T
+decoder:close() : void
+```
 
-encoding.encoder
-encoder:encode
-encoder:close
-
-encoding.decoder
-decoder:decode
-decoder:close
-
+The usage of the encoder and decoder is fairly simple. 
 
 ###Mappings
 To map between application Lua values and values encoded in a TIER stream the library uses the concept of mapping objects. A mapping object can encode a particular kind of Lua object into a TIER stream and decode that kind of Lua value back from the stream. They do this encoding by using writer objects to encode data and reader objects to decode data. The mappings have the following interface. 
@@ -36,7 +41,7 @@ To map between application Lua values and values encoded in a TIER stream the li
 ```lua
 mapping:encode(encoder : Encoder) : void
 mapping:decode(decoder : Decoder) : Value
-mapping.tag
+mapping.tag : byte
 ```
 
 
