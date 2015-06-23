@@ -5,25 +5,35 @@ The encoding library does encoding by writing to arbitrary lua streams. There ar
 
 **Input stream interface**
 ```lua
-stream:read(count : number) : string
-stream:close() : void
+--Reads count number of bytes from the stream.
+stream:read(count)
+
+--Closes the stream preventing further stream operations.
+stream:close()
 ```
 
 **Output stream interface**
 ```lua
-stream:write(data : string) : void
-stream:flush() : void
-stream:close() : void
+--Writes data to the stream. Data must be a lua string.
+stream:write(data)
+
+--Flushes any buffered data. 
+stream:flush()
+
+--Closes the stream preventing further operations.
+stream:close()
 ```
+
+The 
 
 ### Encoders and Decoders
 To encode application data into a TIER stream the library makes use of the concept of an encoder object. Similarly to decode a TIER stream to application data a decoder object is used. These objects have the following interfaces.
 
 **Encoder Api** 
 ```lua
-encoding.encoder(stream : OutputStream or writer : Writer, encode_metadata : boolean) : Encoder
-encoder:encode(mapping : Mapping<T>, data : T) : void
-encoder:close() : void
+encoding.encoder(output_stream, has_metadata)
+encoder:encode(mapping) 
+encoder:close()
 ```
 **Decoder Api**
 ```lua
