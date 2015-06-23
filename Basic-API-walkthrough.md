@@ -24,7 +24,7 @@ stream:flush()
 stream:close()
 ```
 
-### Streamreaders and Streamwriters
+### Stream readers and Stream writers
 When reading from a stream or writing to a stream the api makes use of StreamReader and StreamWriter objects. These objects have a lot of methods for reading or writing binary data to stream objects. These objects are needed by mapping and encoder/decoder objects to write data into the TIER format. 
 
 **Constructing readers and writers**
