@@ -106,7 +106,7 @@ mapping:encode(encoder, value)
 --returns a lua value
 mapping:decode(decoder)
 ```
-The encoding.primitive submodule and encoding.standard submodule contains a huge number of encodings for different kinds of lua values. The usage of these mappings is shown in the [Standard Functionality](https://github.com/TheFlyingFiddle/TIER/wiki/Usage-Tutorial#standard-functionality)tutorial series. 
+The encoding.primitive submodule and encoding.standard submodule contains a huge number of encodings for different kinds of lua values. The usage of these mappings is shown in the [Standard Functionality](https://github.com/TheFlyingFiddle/TIER/wiki/Usage-Tutorial#standard-functionality) tutorial series. 
 
 
 
