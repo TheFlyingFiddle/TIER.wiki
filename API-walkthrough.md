@@ -23,9 +23,6 @@ stream:flush()
 --Closes the stream preventing further operations.
 stream:close()
 ```
-
-The 
-
 ### Encoders and Decoders
 To encode application data into a TIER stream the library makes use of the concept of an encoder object. Similarly to decode a TIER stream to application data a decoder object is used. These objects have the following interfaces.
 
@@ -50,8 +47,23 @@ encoder:close()
 ```
 **Decoder Api**
 ```lua
-encoding.decoder(stream : InputStream or reader : Reader, has_metadata : boolean) : Decoder
-decoder:decode(mapping : Mapping<T>) : T
+
+--Creates a Decoder object.
+--input is either an InputStream containing     
+--      data encoded in the TIER format or
+--      a StreamReader.
+--has_metadata indicates if the input has metadata
+--             or not. 
+encoding.decoder(input [,has_metadata = true])
+
+--Decodes a value from the input.
+--mapping is used to map a value in the TIER 
+--        stream to a Lua value.
+--returns a lua value 
+decoder:decode(mapping)
+
+--Closes the scope of the decoder object. 
+--Preventing any further operations on it.
 decoder:close() : void
 ```
 
