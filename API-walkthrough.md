@@ -24,15 +24,20 @@ stream:flush()
 stream:close()
 ```
 
-
-### Readers and Writers
-When reading from a stream or writing to a stream the api makes use of reader and writer objects. These objects have a lot of methods for reading or writing binary data to stream objects. For example a reader has the method `reader:uint32()` which reads a 32 bit unsigned integer from an input stream. Similarly a writer has the corresponding method `writer:uint32(number)`. In a later tutorial we will look more in depth on the different methods in the reader and writer objects. 
+### StreamReaders and StreamWriters
+When reading from a stream or writing to a stream the api makes use of StreamReader and StreamWriter objects. These objects have a lot of methods for reading or writing binary data to stream objects. These objects are needed by mapping and encoder/decoder objects to write data into the TIER format. 
 
 **Constructing readers and writers**
 ```lua
-encoding.reader(stream : InputStream) : reader
-encoding.writer(stream : OutputStream) : writer
+--Creates a stream reader.
+--stream must be an InputStream
+encoding.reader(stream)
+
+--Creates a stream writer.
+--stream must be an OutputStream
+encoding.writer(stream)
 ```
+The reader and writer objects has many different methods to read and write binary data. However a regular user of the library does not need to use these objects explicitly. In a later tutorial we will see their use when we create a new custom mapping. 
 
 ### Encoders and Decoders
 To encode application data into a TIER stream the library makes use of the concept of an encoder object. Similarly to decode a TIER stream to application data a decoder object is used. These objects have the following interfaces.
