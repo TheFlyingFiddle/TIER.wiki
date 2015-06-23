@@ -6,7 +6,7 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 
 [[Decoding a value]]
 
-[[API walkthrough]]
+[[Basic API walkthrough]]
 
 ##Standard Functionality
 [[Encoding of Primitive types]]
