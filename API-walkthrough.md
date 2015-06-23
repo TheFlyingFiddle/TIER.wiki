@@ -31,8 +31,18 @@ To encode application data into a TIER stream the library makes use of the conce
 
 **Encoder Api** 
 ```lua
-encoding.encoder(output_stream, has_metadata)
-encoder:encode(mapping) 
+
+--Creates an encoder object. 
+--output_stream must be either an OutputStream or a StreamWriter
+--has_metadata is a boolean value indicating if values should be encoded with meta data.
+encoding.encoder(output [,has_metadata = true])
+
+--encodes a value to the TIER format.
+--mapping is an object that can encode value into a tier stream.
+--value is the lua object to be encoded.
+encoder:encode(mapping, value) 
+
+--Closes the encoding scope. Preventing any more operations on the encoder object. 
 encoder:close()
 ```
 **Decoder Api**
