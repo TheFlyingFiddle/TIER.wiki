@@ -1,4 +1,4 @@
-In this tutorial we will take a look at all the primitive types that can be encoded in the TIER format. All of the primitive types can be found in the `encoding.primitive` submodule. 
+In this tutorial we will take a look at all the primitive types that can be encoded in the TIER format. All of the mappings we will be using in this tutorial can be found in the `encoding.primitive` submodule. 
 
 ### Numbers 
 There are a large variety of different number encodings. 
