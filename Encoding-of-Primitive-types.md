@@ -36,13 +36,16 @@ file:close()
 local encoding  = require"encoding"
 local primitive = encoding.primitive
 
-local file = io.open("Characters.dat")
-encoding:encode(file, primitive.string, "Hello World")
+local file = io.open("Strings.dat")
+
+encoding:encode(file, primitive.stream, "This is a stream")
+encoding:encode(file, primitive.string, "This is a string")
 
 --Wide chars are not that useful from a pure Lua stand point
 --But can be very useful if communicating with languages
 --whose string types are based on UTF-16.
 encoding:encode(file, primitive.wchar, "\255a\255p\255a")
+
 file:close()
 ```
 ### Null and Void
@@ -50,7 +53,7 @@ file:close()
 local encoding  = require"encoding"
 local primitive = encoding.primitive
 
-local file = io.open("Numbers.dat")
+local file = io.open("Empty.dat")
 encoding:encode(file, primitive.null, nil)
 encoding:encode(file, primitive.void) 
 file:close()
@@ -60,7 +63,7 @@ file:close()
 local encoding  = require"encoding"
 local primitive = encoding.primitive
 
-local file = io.open("Numbers.dat")
+local file = io.open("Booleans.dat")
 encoding:encode(file, primitive.boolean, true)
 file:close()
 ```
@@ -70,7 +73,7 @@ file:close()
 local encoding  = require"encoding"
 local primitive = encoding.primitive
 
-local file = io.open("Numbers.dat")
+local file = io.open("Bits.dat")
 encoding:encode(file, primitive.flag, true)
 encoding:encode(file, primitive.sign, 1)
 
