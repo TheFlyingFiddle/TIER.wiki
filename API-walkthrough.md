@@ -8,22 +8,18 @@ The encoding library does encoding by writing to arbitrary lua streams. There ar
 stream:read(count : number) : string
 stream:close() : void
 ```
+
 **Output stream interface**
 ```lua
 stream:write(data : string) : void
 stream:flush() : void
 stream:close() : void
 ```
-### Readers and Writers
-When reading from a stream or writing to a stream the api makes use of reader and writer objects. These objects have a lot of methods for reading or writing very specific data to stream objects. For example a reader has the method `reader:uint32()` which reads a 32 bit unsigned integer from an input stream. Similarly a writer has the corresponding method `writer:uint32(number)`. In a later tutorial we will look more in depth on the different methods in the reader and writer objects. 
 
-**Constructing readers and writers**
-```lua
-encoding.reader(stream : InputStream) : reader
-encoding.writer(stream : OutputStream) : writer
-```
+### Decoders and Encoders 
+To actually decode or encode something in the TIER format the library uses decoder and encoder objects. These object serve as scope objects 
 
-### Encoders and Decoders
+
 encoding.encoder
 encoder:encode
 encoder:close
@@ -88,6 +84,14 @@ standard.dynamic
 #The encoding.primitive submodule
 
 
+### Readers and Writers
+When reading from a stream or writing to a stream the api makes use of reader and writer objects. These objects have a lot of methods for reading or writing binary data to stream objects. For example a reader has the method `reader:uint32()` which reads a 32 bit unsigned integer from an input stream. Similarly a writer has the corresponding method `writer:uint32(number)`. In a later tutorial we will look more in depth on the different methods in the reader and writer objects. 
+
+**Constructing readers and writers**
+```lua
+encoding.reader(stream : InputStream) : reader
+encoding.writer(stream : OutputStream) : writer
+```
 
 
 
