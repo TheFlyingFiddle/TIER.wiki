@@ -10,7 +10,7 @@ local string_set =
 {
    this = true,   is   = true,
    a    = true,   set  = true,
-   of   = true    strings = true
+   of   = true,   strings = true
 }
 
 local number_set = 
