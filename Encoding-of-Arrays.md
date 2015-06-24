@@ -60,4 +60,4 @@ local float_matrix = encoding.decode(infile, float_matrix_mapping)
 infile:close()
 ```
 
-This marks the end of this tutorial. In the next tutorial [[Encoding of Lists]] we will look at encoding lua tables as lists of values. The list mapping is very similar to the array encoding we saw in this tutorial. 
+This marks the end of this tutorial. In the next tutorial [[Encoding of Sets]] we will look at encoding lua tables as sets of of values.  
