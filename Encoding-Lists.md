@@ -50,4 +50,4 @@ local float_list = encoding.decode(infile, float_lists_mapping)
 infile:close()
 ```
 
-This marks the end of this tutorial. In the next tutorial [[Encoding of Arrays]] we will take a look at encoding lua tables as arrays of values. The array mapping is very similar to the list mapping, the only thing that is different is that arrays are of fixed size. 
+This marks the end of this tutorial. In the next tutorial [[Encoding Arrays]] we will take a look at encoding lua tables as arrays of values. The array mapping is very similar to the list mapping, the only thing that is different is that arrays are of fixed size. 
