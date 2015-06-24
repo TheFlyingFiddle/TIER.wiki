@@ -84,8 +84,9 @@ decoder:close() : void
 ```
 In the TIER format several consecutive encoded values have the possibility to share state with each other (see the OBJECT tag). The encoder and decoder objects exists for the purpose of proving scopes or boundaries between sets of encoded values. What this means is that all messages that share the same encoder value will exist in the same scope. For simple values this scope is not relevant but for messages that utilize object encoding or embedded encoding it is very relevant. More information about this topic is found in [[Encoding of objects]] and [[Encoding of embedded data]]
 
-As previously stated simple messages do not really need the concept of a scope, and the library have some convenience functions for these kinds of messages. 
+Since this scope concept is not needed for simple value there exists a few convenience methods for encoding simple values. 
 
+**Convenience Encoding Api** 
 ```lua
 
 --This methods is equivalent to 
