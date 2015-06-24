@@ -68,9 +68,37 @@ input:close()
 Lets look at the last thing we did in the __named tuple usage_ example. We read back the monster tuple from a file using the monster_mapping. In previous tutorials we have always used a mapping to decode objects but in those cases we actually didn't need to do that. If we didn't include a mapping the api would simply look at the encoded metadata figure out what mapping was needed and construct one on the spot (more on this in [[Encoding dynamic objects and types]]. However the metadata for tuples do not store the names of the fields in the tuple. So if we did not provide the monster_mapping it would still be able to read the value but the names of the fields would be forgotten. The following example illustrates this.
 
 ```lua
+local encoding  = require"encoding"
+local standard  = encoding.standard
+local primitive = encoding.primitive
 
+local tuple = standard.tuple
+{
+    { key = "a_int", mapping = primitive.int32 },
+    { key = "a_float", mapping = primitive.float } 
+}
 
+local output = io.open("NamedTupleLimitations.dat", "wb")
+encoding.encode(output, { a_int = 13, a_float = 1.0 }, tuple)
+output:close()
 
+local input = io.open("NamedTupleLimitations.dat", "rb")
+local with_mapping = encoding.decode(input, tuple)
+input:close()
+
+input = io.open("NamedTupleLimitations.dat", "rb")
+local without_mapping = encoding.decode(input)
+input:close()
+
+--The fields are there as expected and they still have the same values.
+assert(with_mapping.a_int == 13)
+assert(with_mapping.a_float == 1.0)
+
+--The fields are missing instead the data can be accessed using 
+--the indices 1 and 2. In general the values will be placed in 
+--1 .. n where n is the number of elements in the tuple.
+assert(without_mapping[1] == 13)
+assert(without_mapping[2] == 1.0)
 ```
 
 
