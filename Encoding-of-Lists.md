@@ -1,4 +1,4 @@
-This tutorial shows how to encode lists of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.list` and is located in the `encoding.standard` submodule.
+This tutorial shows how to encode lists of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.list` which is located in the `encoding.standard` submodule.
 
 In TIER a list is a sequence of items. Unlike primitive types such as `primitive.int32` there does not exist a single list mapping. A list mapping has to be constructed using an _element mapping_. The _element mapping_ can be any kind of mapping, including another list mapping. This makes it possible to construct lists of lists of any rank with any desired value mapping.
 
