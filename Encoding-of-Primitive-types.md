@@ -26,7 +26,7 @@ primitive.double
 primitive.varint
 primitive.varintzz
 ```
-Of the above number types varint and varintzz requires some additional explanation. The TIER format has the possibility of encoding integers with a variable number of bytes that depends on the value of the number. The larger the value the larger the number. The variable integer format use is the same as int [Google Protocol Buffers](https://developers.google.com/protocol-buffers/docs/encoding#varints). The `varint` type is better at encoding unsigned integers and the `varintzz` can encode negative numbers more efficiently. More about variable integer encoding can be found in the [[TIER specification]] 
+Of the above number types varint and varintzz requires some additional explanation. The TIER format has the possibility of encoding integers with a variable number of bytes that depends on the value of the number. The larger the value the larger the number. The variable integer format used by TIER is the same format that is used in [Google Protocol Buffers](https://developers.google.com/protocol-buffers/docs/encoding#varints). The `varint` type is better at encoding unsigned integers and the `varintzz` can encode negative numbers more efficiently. More about variable integer encoding can be found in the [[TIER specification]] 
 
 ### Characters
 ```lua
