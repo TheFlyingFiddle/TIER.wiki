@@ -1,6 +1,6 @@
 This tutorial shows how to encode lists of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.list` which is located in the `encoding.standard` submodule.
 
-In TIER a list is a sequence of items. It is an aggregate mapping that takes uses an _element mapping_ to encode and decode the elements in the sequence. The _element mapping_ can be any kind of mapping including a list mapping, so it is possible to create lists of lists if wanted.
+In TIER a list is a sequence of items. It is an _aggregate mapping_ that takes uses an _element mapping_ to encode and decode the elements in the sequence. The _element mapping_ can be any kind of mapping including a list mapping, so it is possible to create lists of lists if wanted.
 
 Before we dig into mapping lua lists to a TIER encoding first we need to explain what a lua list is. For the purpose of mappings a lua list is a lua sequence, that is, a lua table where the set of its positive numeric keys is equal to {1..n}.
 
