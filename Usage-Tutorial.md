@@ -11,9 +11,13 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 ##Standard Functionality
 [[Encoding of Primitive types]]
 
-[[Encoding of Arrays and Lists]]
+[[Encoding of Arrays]]
 
-[[Encoding of Sets and Maps]]
+[[Encoding of Lists]]
+
+[[Encoding of Sets]]
+
+[[Encoding of Maps]]
 
 [[Encoding of Tuples]]
 
