@@ -16,6 +16,10 @@ standard.tuple(members)
 
 **Named Tuple Usage Examples**
 ```lua
+local encoding  = require"encoding"
+local primitive = encoding.primitive
+local standard  = encoding.standard
+
 
 
 ```
