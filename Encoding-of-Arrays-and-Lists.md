@@ -16,7 +16,6 @@ standard.array(element_mapping, size)
 
 **Usage Examples**
 ```lua
---We start by fetching the standard libraries.
 local encoding  = require"encoding"
 local primitive = encoding.primitive
 local standard  = encoding.standard
