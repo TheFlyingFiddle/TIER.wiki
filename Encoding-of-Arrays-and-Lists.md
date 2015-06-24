@@ -3,7 +3,7 @@ This tutorial shows how to encode arrays and lists of values in the TIER format.
 ###Arrays
 In TIER an array is a fixed size sequence of items. Unlike primitive types such as `primitive.int32` there does not exist a single array mapping. An array mapping has to be constructed using an _item mapping_. The _item mapping_ can be any kind of mapping, including an array mapping!. This makes it possible to construct arrays of arbitrary rank with any desired value mapping. 
 
-Before we dig into mapping lua arrays to a TIER encoding first we need to explain what a _lua array_ is. For the purpose of mappings a lua array is a lua sequence that is, a lua table where the set of its positive numeric keys is equal to {1..n}. Since TIER arrays are fixed size it's important that the size specified when creating the array is the same as n. 
+Before we dig into mapping lua arrays to a TIER encoding first we need to explain what a _lua array_ is. For the purpose of mappings a lua array is a lua sequence that is, a lua table where the set of its positive numeric keys is equal to {1..n}. 
 
 **Creation**
 ```lua
@@ -114,4 +114,3 @@ infile:close()
 ```
 
 This marks the end of this tutorial. In the next tutorial [[Encoding of Sets and Maps]] it is show how we can encode lua tables that are sets or maps.
-
