@@ -67,4 +67,4 @@ primitive.boolean
 ```
 Booleans are encoded as the byte 0 for false and 1 for true.
 
-This marks the end for this tutorial. In the next tutorial [[Encoding Arrays and Lists]] it is show how we can encode arrays and lists of values. 
+This marks the end for this tutorial. In the next tutorial [[Encoding Lists]] it is show how we can encode arrays and lists of values. 
