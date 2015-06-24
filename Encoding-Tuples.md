@@ -15,7 +15,8 @@ standard.tuple(members)
 ```
 
 **Named Tuple Usage Examples**
-```lualocal encoding  = require"encoding"
+```lua
+local encoding  = require"encoding"
 local primitive = encoding.primitive
 local standard  = encoding.standard
 
@@ -79,7 +80,7 @@ encoding.encode(output, { 14, -12 }, point_mapping)
 encoding.encode(output, { 21, 24}, point_mapping)
 output:close()
 
-local input = io.open("AnonymouseTuples.dat", "rb")
+local input = io.open("AnonymousTuples.dat", "rb")
 local point_a = encoding.decode(input, point_mapping)
 local point_b = encoding.decode(input)
 input:close()
@@ -89,7 +90,6 @@ input:close()
 assert(point_a[1] == 14)
 assert(point_a[2] == -12)
 ```
-
 
 **Named Tuple Limitations**
 
@@ -128,7 +128,6 @@ assert(with_mapping.a_float == 1.0)
 assert(without_mapping[1] == 13)
 assert(without_mapping[2] == 1.0)
 ```
-
 
 
 
