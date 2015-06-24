@@ -89,13 +89,13 @@ Since this scope concept is not needed for simple value there exists a few conve
 **Convenience Encoding Api** 
 ```lua
 
---This methods is equivalent to 
+--This methods is roughly equivalent to 
 --local encoder = encoding.encoder(stream, has_metadata)
 --encoder:encode(mapping, value)
 --encoder:close()
 encoding.encode(stream, value, [mapping = dynamic, has_metadata = true])
 
---This method is equivalent to
+--This method is roughly equivalent to
 --local decoder = encoding.decoder(stream, has_metadata)
 --local value   = decoder:decode(mapping)
 --decoder:close()
