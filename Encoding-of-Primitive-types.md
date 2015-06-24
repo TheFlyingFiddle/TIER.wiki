@@ -66,3 +66,5 @@ The boolean value maps from a lua boolean to a encode bool.
 primitive.boolean
 ```
 Booleans are encoded as the byte 0 for false and 1 for true.
+
+This marks the end for this tutorial. In the next tutorial [[Encoding of Arrays and Lists]] it is show how we can encode arrays and lists of values. 
