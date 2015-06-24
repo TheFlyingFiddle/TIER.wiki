@@ -82,6 +82,24 @@ decoder:decode(mapping)
 --Preventing any further operations on it.
 decoder:close() : void
 ```
+In the TIER format several consecutive encoded values have the possibility to share state with each other (see the OBJECT tag). The encoder and decoder objects exists for the purpose of proving scopes or boundaries between sets of encoded values. What this means is that all messages that share the same encoder value will exist in the same scope. For simple values this scope is not relevant but for messages that utilize object encoding or embedded encoding it is very relevant. More information about this topic is found in [[Encoding of objects]] and [[Encoding of embedded data]]
+
+As previously stated simple messages do not really need the concept of a scope, and the library have some convenience functions for these kinds of messages. 
+
+```lua
+
+--This methods is equivalent to 
+--local encoder = encoding.encoder(stream, has_metadata)
+--encoder:encode(mapping, value)
+--encoder:close()
+encoding.encode(stream, value, [mapping = dynamic, has_metadata = true])
+
+--This method is equivalent to
+--local decoder = encoding.decoder(stream, has_metadata)
+--local value   = decoder:decode(mapping)
+--decoder:close()
+encoding.decode(stream, [mapping = dynamic, has_metadata = true])
+```
 
 ###Mappings
 To map between application Lua values and values encoded in a TIER stream the library uses the concept of mapping objects. A mapping object can encode a particular kind of Lua object into a TIER stream and decode that kind of Lua value back from the stream. They do this encoding by using writer objects to encode data and reader objects to decode data. The mappings have the following interface. 
