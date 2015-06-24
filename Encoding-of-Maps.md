@@ -54,5 +54,6 @@ local infile = io.open("Maps.dat", "rb")
 local string_to_int = encoding.decode(infile, string_to_int_mapping)
 local string_to_string = encoding.decode(infile, string_to_string_mapping)
 infile:close()
+```
 
 This marks the end of this tutorial. The next tutorial [[Encoding of Tuples]] is going to be very interesting. We will take a look at encoding lua tables as tuples and how we can use them to create some interesting objects.
