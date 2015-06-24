@@ -15,8 +15,7 @@ standard.tuple(members)
 ```
 
 **Named Tuple Usage Examples**
-```lua
-local encoding  = require"encoding"
+```lualocal encoding  = require"encoding"
 local primitive = encoding.primitive
 local standard  = encoding.standard
 
@@ -45,7 +44,7 @@ local monster_data =
    name     = "Imp Wizard", 
    health   = 200,
    mana     = 175,
-   position = { x = 10.0, y = 35.0 }
+   position = { x = 10.0, y = 35.0 },
    friendly = false
 }
 
