@@ -16,6 +16,7 @@ standard.map(key_mapping, value_mapping)
 ```
 
 **Usage Example**
+```lua
 local encoding  = require"encoding"
 local primitive = encoding.primitive
 local standard  = encoding.standard
