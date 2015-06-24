@@ -54,4 +54,4 @@ local int_set = encoding.decode(infile, int_set_mapping)
 infile:close()
 ```
 
-This marks the end of this tutorial. In the next tutorial [[Encoding of Maps]] we will take a look at how we can encode lua tables as maps.
+This marks the end of this tutorial. In the next tutorial [[Encoding Maps]] we will take a look at how we can encode lua tables as maps.
