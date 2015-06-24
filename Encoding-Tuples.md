@@ -1,6 +1,6 @@
 This tutorial show how to encode tuple of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.tuple` which is located in the `encoding.standard` module. 
 
-In TIER a tuple is a collection of one or more items each with an individual type. A tuple mapping is an aggregate mapping that uses one or more sub mappings. The sub mappings can be any sort of mapping including other tuple mappings. Tuples are used to give structure to lua tables enabling a user to encode tables that have different values in different fields. There exists two kinds of tuples, named tuples and anonymous tuples. Named tuples as the name suggests have names associated with types for each sub mapping. Anonymous tuples do not have names associated with sub mappings. 
+In TIER a tuple is a collection of one or more items each with an individual type. A tuple mapping is an aggregate mapping that uses one or more sub mappings. The sub mappings can be any sort of mapping including other tuple mappings. Tuples are used to give structure to lua tables enabling a user to encode tables that have different values in different fields. There exists two kinds of tuples, named tuples and anonymous tuples. Named tuples as the name suggests have names associated with types for each sub mapping. Anonymous tuples do not have names associated with sub mappings. Instead values in a tuple is accessed via integer indices, 1 .. n where n is the number of items in the tuple. 
 
 Creating a tuple is a little more complex than the other mappings we have seen so far. It is created via a table of tables that contain information on how to map each individual field.
 
@@ -62,6 +62,35 @@ local input = io.open("NamedTuples.dat", "rb")
 local monster = encoding.decode(input, monster_mapping);
 input:close()
 ```
+
+**Anonymous Tuple Usage**
+```lua
+local encoding  = require"encoding"
+local primitive = encoding.primitive
+local standard  = encoding.standard
+
+local point_mapping = standard.tuple
+{
+   { mapping = primitive.float },
+   { mapping = primitive.float }
+}
+
+local output = io.open("AnonymousTuples.dat", "wb")
+encoding.encode(output, { 14, -12 }, point_mapping)
+encoding.encode(output, { 21, 24}, point_mapping)
+output:close()
+
+local input = io.open("AnonymouseTuples.dat", "rb")
+local point_a = encoding.decode(input, point_mapping)
+local point_b = encoding.decode(input)
+input:close()
+
+--The values in the points are accessed with the integers 
+-- 1 .. n where n is the number of items in the tuple.
+assert(point_a[1] == 14)
+assert(point_a[2] == -12)
+```
+
 
 **Named Tuple Limitations**
 
