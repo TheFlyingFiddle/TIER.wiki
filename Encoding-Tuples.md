@@ -33,11 +33,11 @@ local vector_mapping = standard.tuple
 --continue to work if the order of the fields are changed.
 local monster_mapping = standard.tuple
 {
-   { key = "name",         mapping = primitive.string },
-   { key = "health",       mapping = primitive.uint16 },
-   { key = "mana",         mapping = primitive.uint16 },
-   { key = "position",     mapping = vector_mapping }, 
-   { key = "friendly",     mapping = primitive.boolean } 
+   { key = "name",       mapping = primitive.string },
+   { key = "health",     mapping = primitive.uint16 },
+   { key = "mana",       mapping = primitive.uint16 },
+   { key = "position",   mapping = vector_mapping }, 
+   { key = "friendly",   mapping = primitive.boolean } 
 }
 
 local monster_data = 
@@ -87,7 +87,7 @@ input:close()
 
 --The values in the points are accessed with the integers 
 -- 1 .. n where n is the number of items in the tuple.
-assert(point_a[1] == 14)
+assert(point_a[1] ==  14)
 assert(point_a[2] == -12)
 ```
 
@@ -102,17 +102,17 @@ local primitive = encoding.primitive
 
 local tuple = standard.tuple
 {
-    { key = "a_int", mapping = primitive.int32 },
+    { key = "a_int",   mapping = primitive.int32 },
     { key = "a_float", mapping = primitive.float } 
 }
 
 local output = io.open("NamedTupleLimitations.dat", "wb")
-encoding.encode(output, { a_int = 13, a_float = 1.0 }, tuple)
+encoding.encode(output, { a_int = 13, a_float = 1.0  }, tuple)
 encoding.encode(output, { a_int = 54, a_float = 16.0 }, tuple)
 output:close()
 
 local input = io.open("NamedTupleLimitations.dat", "rb")
-local with_mapping = encoding.decode(input, tuple)
+local with_mapping    = encoding.decode(input, tuple)
 local without_mapping = encoding.decode(input)
 input:close()
 
