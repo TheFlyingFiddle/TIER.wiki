@@ -2,7 +2,7 @@ This tutorial show how to encode maps of values in the TIER format, The mapping 
 
 In TIER a map is a sequence of key value pairs, the keys are unique but the values can be the same. A map mapping is an aggregate mapping that uses two sub mappings. A _key mapping_ for mapping keys and a _value mapping_ for mapping values. The _key mapping_ and the _value mapping_ can be any kinds of mappings but in the usual case the keys are either strings or integers and values can be anything. 
 
-The map mapping maps from lua maps to an encoded sequence of key value pairs. A lua table is already a lua map so it does not need to satisfy some specific format. However it's important that all keys can be encoded with the _key mapping_ and that all values with the _value_ mapping. 
+The `standard.map` mapping maps from lua maps to an encoded sequence of key value pairs. A lua table is already a lua map so it does not need to satisfy some specific format. However it's important that all keys can be encoded with the _key mapping_ and that all values with the _value_ mapping. 
 
 **Creation**
 ```lua
