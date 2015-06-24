@@ -38,8 +38,8 @@ local string_array_data = { "First", "Second", "Third" }
 encoding:encode(file, string_array_data, string_array_mapping)
 
 --A 4x4 matrix of floats.
-local float_matrix_mapping = standard.array(4, standard.array(4, primitive.float))
-local float_matrix_data = 
+local matrix_mapping = standard.array(4, standard.array(4, primitive.float))
+local matrix_data = 
 {
    { 1, 0, 0, 0 },
    { 0, 1, 0, 0 },
