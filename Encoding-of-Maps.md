@@ -4,13 +4,23 @@ In TIER a map is a sequence of key value pairs, the keys are unique but the valu
 
 The map mapping maps from lua maps to an encoded sequence of key value pairs. A lua table is already a lua map so it does not need to satisfy some specific format. However it's important that all keys can be encoded with the _key mapping_ and that all values with the _value_ mapping. 
 
-**Usage Example**
+**Creation**
 ```lua
+
+-- Creates a map mapping
+-- key_mapping   the mapping used by keys
+--               in a lua table
+-- value_mapping the mapping used by values
+--               in the lua table
+standard.map(key_mapping, value_mapping)
+```
+
+**Usage Example**
 local encoding  = require"encoding"
 local primitive = encoding.primitive
 local standard  = encoding.standard
 
-local outfile = io.open("Maps.dat", "rb")
+local outfile = io.open("Maps.dat", "wb")
 
 --Mapping of a map with strings and ints
 local string_to_int_mapping = standard.map(primitive.string, primitive.int32)
@@ -18,7 +28,7 @@ local string_to_int_data =
 {
     this = 1, is = 32, a = 123,
     mapping = 32, between = 3,
-    strings = 23, and = 123,
+    strings = 23, ["and"] = 123,
     ints = 61
 }
 
@@ -38,10 +48,10 @@ local string_to_string_data  =
 encoding.encode(outfile, string_to_string_data, string_to_string_mapping)
 outfile:close()
 
+--Reads back the values encoded
 local infile = io.open("Maps.dat", "rb")
 local string_to_int = encoding.decode(infile, string_to_int_mapping)
 local string_to_string = encoding.decode(infile, string_to_string_mapping)
 infile:close()
-```
 
-
+This marks the end of this tutorial. The next tutorial [[Encoding of Tuples]] is going to be very interesting. We will take a look at encoding lua tables as tuples and how we can use them to create some interesting objects.
