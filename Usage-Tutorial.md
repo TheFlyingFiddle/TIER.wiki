@@ -9,25 +9,25 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 [[Basic API walkthrough]]
 
 ##Standard Functionality
-[[Encoding of Primitive types]]
+[[Encoding Primitive types]]
 
-[[Encoding of Lists]]
+[[Encoding Lists]]
 
-[[Encoding of Arrays]]
+[[Encoding Arrays]]
 
-[[Encoding of Sets]]
+[[Encoding Sets]]
 
-[[Encoding of Maps]]
+[[Encoding Maps]]
 
-[[Encoding of Tuples]]
+[[Encoding Tuples]]
 
-[[Encoding of Unions]]
+[[Encoding Unions]]
 
-[[Encoding of objects]]
+[[Encoding objects]]
 
-[[Encoding of dynamic objects and types]]
+[[Encoding dynamic objects and types]]
 
-[[Encoding of Cyclic Structures]]
+[[Encoding Cyclic Structures]]
 
 [[Encoding with semantic information]]
 
