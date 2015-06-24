@@ -94,7 +94,7 @@ assert(point_a[2] == -12)
 
 **Named Tuple Limitations**
 
-Lets look at the last thing we did in the __named tuple usage_ example. We read back the monster tuple from a file using the monster_mapping. In previous tutorials we have always used a mapping to decode objects but in those cases we actually didn't need to do that. If we didn't include a mapping the api would simply look at the encoded metadata figure out what mapping was needed and construct one on the spot (more on this in [[Encoding dynamic objects and types]]. However the metadata for tuples do not store the names of the fields in the tuple. So if we did not provide the monster_mapping it would still be able to read the value but the names of the fields would be forgotten. The following example illustrates this.
+Lets look at the last thing we did in the __named tuple usage_ example. We read back the monster tuple from a file using the monster_mapping. In previous tutorials we have always used a mapping to decode objects but in those cases we actually didn't need to do that. If we didn't include a mapping the api would simply look at the encoded metadata figure out what mapping was needed and construct one on the spot (more on this in [[Encoding dynamic objects and types]]). However the metadata for tuples do not store the names of the fields in the tuple. So if we did not provide the monster_mapping it would still be able to read the value but the names of the fields would be forgotten. The following example illustrates this.
 
 ```lua
 local encoding  = require"encoding"
