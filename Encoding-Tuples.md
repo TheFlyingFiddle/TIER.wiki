@@ -127,5 +127,5 @@ assert(without_mapping[1] == 54)
 assert(without_mapping[2] == 16.0)
 ```
 
-
+This marks the end of this tutorial. In the next tutorial [[Encoding Unions]] we will see how we can encode values that can be of varying type.  
 
