@@ -125,12 +125,9 @@ mapping:encode(encoder, value)
 --returns a lua value
 mapping:decode(decoder)
 ```
-The encoding.primitive submodule and encoding.standard submodule contains a huge number of encodings for different kinds of lua values. The usage of these mappings is shown in the [Standard Functionality](https://github.com/TheFlyingFiddle/TIER/wiki/Usage-Tutorial#standard-functionality) tutorial series. 
+There are in general two kinds of mappings in the API. primitive mappings and aggregate mappings.
 
+_Primitive mappings_ are mappings that map to and from primitive types, for example `primitive.int32` maps from a lua number to a 32-bit integer number. All these mappings are located in the `encoding.primitive` submodule and can be used without having to be constructed. 
 
-
-
-
-
-
-
+_Aggregate mappings_ are composed of other mappings to make more complex types such as tuples, lists, maps etc.
+For example to make a list of integers the `standard.list` is composed with `primitive.int32`. The aggregate mappings are all found in the `encoding.standard` module. 
