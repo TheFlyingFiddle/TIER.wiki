@@ -1,8 +1,6 @@
 This tutorial shows how to encode arrays of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.array` and is located in the `encoding.standard`submodule.
 
-In TIER an array is a fixed size sequence of items. Unlike primitive types such as `primitive.int32` there does not exist a single array mapping. An array mapping has to be constructed using an _item mapping_. The _item mapping_ can be any kind of mapping, including an array mapping!. This makes it possible to construct arrays of arbitrary rank with any desired value mapping. 
-
-Before we dig into mapping lua arrays to a TIER encoding first we need to explain what a _lua array_ is. For the purpose of mappings a lua array is a lua sequence that is, a lua table where the set of its positive numeric keys is equal to {1..n}. 
+In TIER an array is a fixed size sequence of items. With the exception that it has a fixed number of elements it is identical to the [list mapping](https://github.com/TheFlyingFiddle/TIER/wiki/Encoding-of-Lists). It takes an arbitrary _element mapping_ when it's constructed and can then map between lua sequences and TIER arrays.
 
 **Creation**
 ```lua
