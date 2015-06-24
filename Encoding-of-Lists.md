@@ -2,7 +2,7 @@ This tutorial shows how to encode lists of values in the TIER format. The mappin
 
 In TIER a list is a sequence of items. Unlike primitive types such as `primitive.int32` there does not exist a single list mapping. A list mapping has to be constructed using an _item mapping_. The _item mapping_ can be any kind of mapping, including another list mapping. This makes it possible to construct lists of lists of any rank with any desired value mapping.
 
-Before we dig into mapping lua lists to a TIER encoding first we need to explain what a lua list is. For the purpose of mappings a lua list is a lua sequence that is, a lua table where the set of its positive numeric keys is equal to {1..n}.
+Before we dig into mapping lua lists to a TIER encoding first we need to explain what a lua list is. For the purpose of mappings a lua list is a lua sequence, that is, a lua table where the set of its positive numeric keys is equal to {1..n}.
 
 **Creation**
 ```lua
