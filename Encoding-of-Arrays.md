@@ -1,4 +1,4 @@
-This tutorial shows how to encode arrays of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.array` and is located in the `encoding.standard`submodule.
+This tutorial shows how to encode arrays of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.array` which is located in the `encoding.standard`submodule.
 
 In TIER an array is a fixed size sequence of items. With the exception that it has a fixed number of elements it is identical to the [list mapping](https://github.com/TheFlyingFiddle/TIER/wiki/Encoding-of-Lists). Like the list mapping it maps lua sequences to a TIER encoding. The difference is that TIER arrays are fixed size while lists have variable size. 
 
