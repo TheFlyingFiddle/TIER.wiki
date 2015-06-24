@@ -60,4 +60,4 @@ local float_matrix = encoding.decode(infile, float_matrix_mapping)
 infile:close()
 ```
 
-This marks the end of this tutorial. In the next tutorial [[Encoding of Sets]] we will look at encoding lua tables as sets of of values.  
+This marks the end of this tutorial. In the next tutorial [[Encoding Sets]] we will look at encoding lua tables as sets of of values.  
