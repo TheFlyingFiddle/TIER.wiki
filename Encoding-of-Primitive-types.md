@@ -1,7 +1,33 @@
 In this tutorial we will take a look at all the primitive types that can be encoded in the TIER format. All of the mappings we will be using in this tutorial can be found in the `encoding.primitive` submodule. 
 
 ### Numbers 
-TIER contains many different number encodings. 
+TIER contains many different number encodings. All number encodings map from a lua number value to a particular kind of encoded number. 
+
+```lua
+--Fixed size Unsigned Integers:
+primitive.uint8 or primitive.byte
+primitive.uint16
+primitive.uint32
+primitive.uint64
+
+--Fixed size Signed Integers
+primitive.int8 
+primitive.int16
+primitive.int32
+primitive.int64
+
+--Floating point 
+primitive.float
+primitive.double
+
+--There are plans for a 16 bit half float type and a 128bit quad float type.
+
+--Variable length integers
+primitive.varint
+primitive.varintzz
+```
+Of the above number types varint and varintzz requires some additional explanation. The TIER format has the possibility of encoding integers with a variable number of bytes that depends on the value of the number. The larger the value the larger the number. The variable integer format use is the same as int [Google Protocol Buffers](https://developers.google.com/protocol-buffers/docs/encoding#varints). The `primitive.varint` type is better at encoding unsigned integers and the `primitive.varintzz` can encode negative numbers more efficiently than `primitive.varint. More about variable integer encoding can be found in the [[TIER specification]] 
+
 ```lua 
 local encoding  = require"encoding"
 local primitive = encoding.primitive
