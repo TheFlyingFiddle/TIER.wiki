@@ -1,6 +1,8 @@
+This tutorial shows how to encode lists of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.list` and is located in the `encoding.standard` submodule.
 
-###List
-Like arrays lists are also a sequence of items. What separates arrays and lists is that lists do not have to be created with a particular size. Thus the same list mapping can be used for a table of any size. 
+In TIER a list is a sequence of items. Unlike primitive types such as primitive.int32 there does not exist a single list mapping. A list mapping has to be constructed using an _item mapping_. The _item mapping_ can be any kind of mapping, including another list mapping. This makes it possible to construct lists of lists of any rank with any desired value mapping.
+
+Before we dig into mapping lua lists to a TIER encoding first we need to explain what a lua list is. For the purpose of mappings a lua list is a lua sequence that is, a lua table where the set of its positive numeric keys is equal to {1..n}.
 
 **Creation**
 ```lua
@@ -47,3 +49,5 @@ local int_list_b = encoding.decode(infile, int_list_mapping)
 local float_list = encoding.decode(infile, float_lists_mapping)
 infile:close()
 ```
+
+This marks the end of this tutorial. In the next tutorial [[Encoding of Arrays]] we will take a look at encoding lua tables as arrays of values. The array mapping is very similar to the list mapping, the only thing that is different is that arrays are of fixed size. 
