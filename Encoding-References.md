@@ -70,6 +70,10 @@ local tasks =
 encoding.encode(output, tasks, task_list)
 output:close()
 
+local input  = io.open("References.dat", "rb")
+local fruits = encoding.decode(input, string_list)
+local tasks  = encoding.decode(input, task_list)
 
-
+--Make sure that the referential integrity is still there.
+assert(tasks[1].assigned == tasks[2].assigned)
 ```
