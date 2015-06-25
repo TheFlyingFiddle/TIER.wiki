@@ -62,5 +62,5 @@ local item_without_name = encoding.decode(input, item_mapping)
 input:close() 
 ```
 
-This marks the end of this tutorial. In the next tutorial [[Encoding Objects]] we will see how we can encode values that retain their identity. 
+This marks the end of this tutorial. In the next tutorial [[Encoding References]] we will see how we can encode values as references. 
 
