@@ -55,9 +55,12 @@ encoding.encode(output, without_name, item_mapping)
 output:close()
 
 local input = io.open("Unions.dat", "rb")
-local a_string = encoding.decode(input, string_or_int_mapping)
-local a_int    = encoding.decode(input, string_or_int_mapping)
-local item_a
-
-
+local a_string          = encoding.decode(input, string_or_int_mapping)
+local a_int             = encoding.decode(input, string_or_int_mapping)
+local item_with_name    = encoding.decode(input, item_mapping)
+local item_without_name = encoding.decode(input, item_mapping)
+input:close() 
 ```
+
+This marks the end of this tutorial. In the next tutorial [[Encoding Objects]] we will see how we can encode values that retain their identity. 
+
