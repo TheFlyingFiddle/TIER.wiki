@@ -27,7 +27,7 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 
 [[Encoding dynamic objects and types]]
 
-[[Encoding Cyclic Structures]]
+[[Encoding Graphs]]
 
 ##Custom Functionality
 [[Custom Encoding API]]
