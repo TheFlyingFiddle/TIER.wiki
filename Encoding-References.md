@@ -8,7 +8,7 @@ Encoding references has two primary purposes. The first is to make it possible t
 ```lua
 --Creates a reference mapping
 --mapping a mapping for a type we want to encode
-          as a reference
+--        as a reference
 standard.object(mapping)
 ```
 
@@ -18,6 +18,58 @@ local encoding  = require"encoding"
 local standard  = encoding.standard
 local primitive = encoding.primitive
 
-local unique_integers = standard.object(primitive.int32)
+--A reference mapping of string values
+local string_ref_mapping = standard.object(primitive.string)
+
+--
+local output = io.open("References.lua", "wb")
+
+local string_list        = standard.list(string_ref_mapping)
+local fruit_basket       = 
+{
+   "Apple", "Orange", "Apple", 
+   "Banana", "Orange", "Pineapple",
+   "Banana", "Apple"
+}
+
+--Will only encode the full values "Apple", "Orange", "Banana" and "Pineapple" a 
+--single time. The other times will simply be instream references. 
+encoding.encode(output, fruit_basket, string_list)
+
+local person_ref_mapping = standard.object(standard.tuple
+{
+     { key = "first_name", mapping = primitive.string },
+     { key = "last_name",  mapping = primitive.string },
+     { key = "age",        mapping = primitive.uint8  }
+}
+
+local taks_mapping = standard.tuple
+{
+     { key = "assigned",    mapping = person_ref_mapping },
+     { key = "description", mapping = primitive.string } 
+}
+
+local task_list = standard.list(task_mapping)
+
+local persons = 
+{ 
+     john = { first_name = "John", last_name = "Doe",   age = 23 },
+     jane = { first_name = "Jane", last_name = "Doe",   age = 32 }
+}
+
+local tasks = 
+{
+    { assigned = john, description = "Build a Time machine" },
+    { assigned = john, description = "Travel back in time" },  
+    { assigned = jane, description = "Invent warp drive" },
+    { assigned = jane, description = "Visit Orion" }
+}
+
+--Encode the tasks, the persons john and jane will only be encoded a single time.
+--Thus their references will be valid even after the decoding.
+encoding.encode(output, tasks, task_list)
+output:close()
+
+
 
 ```
