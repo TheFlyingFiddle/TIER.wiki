@@ -1,6 +1,7 @@
 This tutorial show how to encode values that retains their own identity during the encoding process. The mapping we will be focusing on in this tutorial is `standard.object` which is located in the `encoding.standard` submodule. 
 
-In many programing languages there exist the concept of a reference type. A reference type is a type where 
+
+Many data formats such as JSON or XML have problems when it comes to serializing references that is 
 
 **Creation**
 ```lua
