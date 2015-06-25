@@ -23,7 +23,7 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 
 [[Encoding Unions]]
 
-[[Encoding objects]]
+[[Encoding References]]
 
 [[Encoding dynamic objects and types]]
 
