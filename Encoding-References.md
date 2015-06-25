@@ -77,3 +77,7 @@ local tasks  = encoding.decode(input, task_list)
 --Make sure that the referential integrity is still there.
 assert(tasks[1].assigned == tasks[2].assigned)
 ```
+
+**TODO Talk about reference scope and how it is affected by encoding objects** 
+
+This marks the end of this tutorial. In the next tutorial [[Encoding Dynamic Values]] we will look at how we can encode dynamic values. 
