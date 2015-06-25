@@ -6,7 +6,7 @@ Encoding references has two primary purposes. The first is to make it possible t
 
 **Creation**
 ```lua
---Creates an object mapping
+--Creates a reference mapping
 --mapping a mapping for a type we want to encode
           as a reference
 standard.object(mapping)
