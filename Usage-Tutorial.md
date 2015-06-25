@@ -49,9 +49,9 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 [[Custom Objects]]
 
 ##Advanced Functionality
-[[Creating a custom generator]]
+[[Creating Generic Lua Value Mappings]]
 
-[[Creating a compact dynamic Lua Value representation]]
+[[Creating a custom generator]]
 
 [[Decoding the Hessian format]]
 
