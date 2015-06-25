@@ -45,10 +45,10 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 [[Custom Objects]]
 
 ##Advanced Functionality
+[[Creating Sub Byte structures]]
+
 [[Creating Generic Lua Value Mappings]]
 
 [[Creating a custom generator]]
 
 [[Decoding the Hessian format]]
-
-
