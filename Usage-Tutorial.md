@@ -29,10 +29,6 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 
 [[Encoding Cyclic Structures]]
 
-[[Encoding with semantic information]]
-
-[[Encoding with alignment]]
-
 ##Custom Functionality
 [[Custom Encoding API]]
 
