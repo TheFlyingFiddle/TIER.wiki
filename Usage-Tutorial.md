@@ -49,6 +49,6 @@ The following pages serves as a tutorial for using the Lua implementation of **T
 
 [[Creating Generic Lua Value Mappings]]
 
-[[Creating a custom generator]]
+[[Creating a custom dynamic decoder]]
 
 [[Decoding the Hessian format]]
