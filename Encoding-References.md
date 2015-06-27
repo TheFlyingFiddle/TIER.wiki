@@ -78,4 +78,4 @@ local tasks  = encoding.decode(input, task_list)
 assert(tasks[1].assigned == tasks[2].assigned)
 ```
 
-This marks the end of this tutorial. In the next tutorial [[Encoding Dynamic Values]] we will look at how we can encode dynamic values. 
+This marks the end of this tutorial. In the next tutorial [[Encoding Dynamic Values]] we will look at how we can encode values that we don't know the type of in advance. 
