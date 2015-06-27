@@ -53,6 +53,4 @@ input:close()
 **Guidelines**
 If you are at all concerned with efficiency you should only use dynamic encoding when you don't know what values are going to be encoded. Encoding values dynamically takes time since we have to do some runtime reflection on the values before we can encode them. The output stream can also be much larger (about 2x to 10x depending on what is encoded) then a when values are encoded with an appropriate mapping. 
 
-
-This marks the end for this tutorial 
-
+This marks the end for this tutorial in the next tutorial [[Encoding Graphs]] we will cover encoding of cyclic data data-structures such as trees and graphs. 
