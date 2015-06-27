@@ -22,7 +22,7 @@ local primitive = encoding.primitive
 local string_ref_mapping = standard.object(primitive.string)
 
 --
-local output = io.open("References.lua", "wb")
+local output = io.open("References.dat", "wb")
 
 local string_list        = standard.list(string_ref_mapping)
 local fruit_basket       = 
@@ -41,9 +41,9 @@ local person_ref_mapping = standard.object(standard.tuple
      { key = "first_name", mapping = primitive.string },
      { key = "last_name",  mapping = primitive.string },
      { key = "age",        mapping = primitive.uint8  }
-}
+})
 
-local taks_mapping = standard.tuple
+local task_mapping = standard.tuple
 {
      { key = "assigned",    mapping = person_ref_mapping },
      { key = "description", mapping = primitive.string } 
@@ -59,10 +59,10 @@ local persons =
 
 local tasks = 
 {
-    { assigned = john, description = "Build a Time machine" },
-    { assigned = john, description = "Travel back in time" },  
-    { assigned = jane, description = "Invent warp drive" },
-    { assigned = jane, description = "Visit Orion" }
+    { assigned = persons.john, description = "Build a Time machine" },
+    { assigned = persons.john, description = "Travel back in time" },  
+    { assigned = persons.jane, description = "Invent warp drive" },
+    { assigned = persons.jane, description = "Visit Orion" }
 }
 
 --Encode the tasks, the persons john and jane will only be encoded a single time.
