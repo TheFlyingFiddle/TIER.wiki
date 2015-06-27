@@ -139,12 +139,9 @@ bar_ref:setref(bar_mapping)
 
 local output = io.open("CrossReferenceTypes.dat", "wb")
 
-local foo = { }
-local bar = { }
+local foo = { a_string = "FizzBuzz" }
+local bar = { a_int    = 52 , ["foo"] = foo }
 foo.bar = bar
-bar.foo = foo
-foo.a_string = "fizz buzz"
-bar.a_number = 101
 
 encoding.encode(output, foo, foo_mapping)
 encoding.encode(output, bar, bar_mapping)
