@@ -17,7 +17,7 @@ local encoding = require"encoding"
 --The dynamic mapping
 local dynamic = encoding.standard.dynamic
 
-local output = io.open("Dynamics.lua", "wb")
+local output = io.open("Dynamics.dat", "wb")
 
 --Encode a string
 encoding.encode(output, "some string", dynamic)
