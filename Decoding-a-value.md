@@ -28,7 +28,7 @@ decoder:close()
 input_stream:close()
 ```
 
-This completes this tutorial. You should now be able to both encode and decode simple values with the api. In the next tutorial we will get a more indepth view of the encoding api. In the [[API walkthrough]] tutorial.
+This completes this tutorial. You should now be able to both encode and decode simple values with the api. In the next tutorial we will get a more indepth view of the encoding api. In the [[Basic API walkthrough]] tutorial.
 
 
 ###Full code of the tutorial
