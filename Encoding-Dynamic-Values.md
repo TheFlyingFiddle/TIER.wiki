@@ -1,4 +1,4 @@
-This tutorial show how to encode dynamic values, that is values whose type is not known in advance. The mapping we will be focusing on in this tutorial is `standard.dynamic` which is located in the `encoding.standard` submodule. 
+This tutorial show how to encode dynamic values, that is values whose type is not known in advance. The mapping we will be focusing on in this tutorial is `standard.dynamic` which is located in the `tier.standard` submodule. 
 
 In the previous tutorials we have learned how to encode values that have a variety of different forms. In this tutorial we will not expand upon the different kinds of values that we can encode but instead show an alternative way to encode them. 
 
