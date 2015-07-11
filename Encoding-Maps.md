@@ -1,4 +1,4 @@
-This tutorial show how to encode maps of values in the TIER format, The mapping we will be focusing on in this tutorial is `standard.map` which is located in the `encoding.standard` module. 
+This tutorial show how to encode maps of values in the TIER format, The mapping we will be focusing on in this tutorial is `standard.map` which is located in the `tier.standard` module. 
 
 In TIER a map is a sequence of key value pairs, the keys are unique but the values can be the same. A map mapping is an aggregate mapping that uses two sub mappings. A _key mapping_ for mapping keys and a _value mapping_ for mapping values. The _key mapping_ and the _value mapping_ can be any kinds of mappings but in the usual case the keys are either strings or integers and values can be anything. 
 
