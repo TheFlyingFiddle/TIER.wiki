@@ -22,7 +22,7 @@ local the_meaning_of_life = 42
 ```
 Now that we have something to encode we need to create a mapping from the lua value to the encoding representation. The `encoding.primitive` module contains a set of standard mappings for numbers. For now we will use `int32` representation. That is the number will occupy 4 bytes in the output.
 ```lua
-local mapping = encoding.primitive.int32
+local mapping = tier.primitive.int32
 ```
 
 Our setup is now complete and we can start encoding. This is done by calling the encode method on the encoder object with the mapping of our choice and the data.
@@ -39,14 +39,14 @@ This marks the end of this tutorial. In the next tutorial [[Decoding a value]] w
 
 ###Full code of the tutorial
 ```lua
-local tier = require"encoding"
+local tier = require"tier"
 
 local output_stream = assert(io.open("Encoding.dat", "wb"))
 local writer  = tier.writer(output_stream)
 local encoder = tier.encoder(writer)
 
 local the_meaning_of_life = 42
-local mapping = encoding.primitive.int32
+local mapping = tier.primitive.int32
 
 encoder:encode(mapping, the_meaning_of_life)
 encoder:close()
