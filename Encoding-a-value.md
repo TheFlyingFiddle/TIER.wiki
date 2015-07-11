@@ -1,8 +1,8 @@
 This tutorial will show you how to encode a value in the **TIER** format. To keep it simple we will encode an integer value. Let's get started!
 
-First we need to access the encoding api. This is done by importing the encoding module. This module contains all that we need to encode values.
+First we need to access the encoding api. This is done by importing the tier module. This module contains all that we need to encode values.
 ```lua
-local encoding = require"encoding"
+local tier = require"tier"
 ```
 Before we can begin encoding we need an output stream to write to. This can be any output stream but for this tutorial we will use a normal file stream. 
 
@@ -13,8 +13,8 @@ local output_stream = assert(io.open("Encoded.dat", "wb"))
 
 To encode data we need a writer and a encoding object.
 ```lua
-local writer  = encoding.writer(output_stream)
-local encoder = encoding.encoder(writer)
+local writer  = tier.writer(output_stream)
+local encoder = tier.encoder(writer)
 ```
 We also need something to encode.
 ```lua
@@ -39,11 +39,11 @@ This marks the end of this tutorial. In the next tutorial [[Decoding a value]] w
 
 ###Full code of the tutorial
 ```lua
-local encoding = require"encoding"
+local tier = require"encoding"
 
 local output_stream = assert(io.open("Encoding.dat", "wb"))
-local writer  = encoding.writer(output_stream)
-local encoder = encoding.encoder(writer)
+local writer  = tier.writer(output_stream)
+local encoder = tier.encoder(writer)
 
 local the_meaning_of_life = 42
 local mapping = encoding.primitive.int32
