@@ -17,7 +17,8 @@ standard.optional(mapping)
 ```
 
 **Usage Examples**
-```lualocal tier  = require"tier"
+```lua
+local tier  = require"tier"
 local primitive = tier.primitive
 local standard  = tier.standard
 
