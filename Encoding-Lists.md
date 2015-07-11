@@ -1,4 +1,4 @@
-This tutorial shows how to encode lists of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.list` which is located in the `encoding.standard` submodule.
+This tutorial shows how to encode lists of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.list` which is located in the `tier.standard` submodule.
 
 In TIER a list is a sequence of items. It is an _aggregate mapping_ that uses an _element mapping_ to encode and decode the elements in the sequence. The _element mapping_ can be any kind of mapping including a list mapping, so it is possible to create lists of lists if wanted.
 
