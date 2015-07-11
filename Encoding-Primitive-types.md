@@ -4,56 +4,61 @@ In this tutorial we will take a look at all the primitive types that can be enco
 TIER contains many different number encodings. All number encodings map from a lua number value to a particular kind of encoded number. 
 
 ```lua
-local encoding = require"encoding"
+local tier  = require"tier"
+local primitive = tier.primitive
 
-local output = io.open("Numbers.dat", "wb")
+local file = io.open("Numbers.dat")
+tier:encode(file, primitive.byte, 0)
+tier:encode(file, primitive.int16, 1)  
+tier:encode(file, primitive.int32, 2)
+tier:encode(file, primitive.int64, 3)
+tier:encode(file, primitive.uin16, 4)
+tier:encode(file, primitive.uint32, 5)
+tier:encode(file, primitive.uint64, 6)
+tier:encode(file, primitive.float, 7)
+tier:encode(file, primitive.double, 8)
+tier:encode(file, primitive.varint, 9)
+tier:encode(file, primitive.varintzz, 10)
+file:close()
 
---Encodes the number 23 as a 8 bit unsigned integer
-encoding.encode(output, 23, primitive.uint8)
+local file = io.open("Characters.dat")
+tier:encode(file, primitive.char, "A")
+tier:encode(file, primitive.wchar, "\255a")
+file:close()
 
---Encodes the number 41 as a single byte.
---primitive.byte is an alias of primitive.uint8
-encoding.encode(output, 41, primitive.byte)
+local file =  io.open("Strings.dat")
 
---Encodes the number 1234 as a 16 bit unsigned integer
-encoding.encode(output, 1234, primitive.uint16)
+tier:encode(file, primitive.stream, "This is a stream")
+tier:encode(file, primitive.string, "This is a string")
+--Wide chars are not that useful from a pure Lua stand point
+--But can be very useful if communicating with languages
+--whose string types are based on UTF-16.
+tier:encode(file, primitive.wchar, "\255a\255p\255a")
+file:close()
 
---Encodes the number 1000000 as a 32 bit unsigned integer
-encoding.encode(output, 1000000, primitive.uint32)
+local file = io.open("Numbers.dat")
+tier:encode(file, primitive.null, nil)
+tier:encode(file, primitive.void) 
+file:close()
 
---Encodes the number 1000_000_000_00 as a 64 bit unsigned integer
-encoding.encode(output, 100000000000, primitive.uint64)
+local file = io.open("Booleans.dat")
+tier:encode(file, primitive.boolean, true)
+file:close()
 
---Encodes the number -1 as a 8-bit signed integer
-encoding.encode(output, -1, primitive.int8)
 
---Encodes the number -1000 as a 16-bit signed integer
-encoding.encode(output, -1000, primitive.int16)
+local file = io.open("Bits.dat")
+tier:encode(file, primitive.flag, true)
+tier:encode(file, primitive.sign, 1)
 
---Encodes the number -1000000 as a 32-bit signed integer
-encoding.encode(output, -1000000, primitive.int32)
+tier:encode(file, primitive.uint3, 2)
+tier:encode(file, primitive.uint7, 100)
+tier:encode(file, primitive.uint13, 1056)
 
---Encodes the number -1000_000_000_00 as a 64-bit signed integer
-encoding.encode(output, -100000000000, primitive.int64)
+tier:encode(file, primitive.int3,  -1)
+tier:encode(file, primitive.int7,   -45)
+tier:encode(file, primitive.int13,  -1000)
 
---Encodes the number pi as a 32-bit floating point number
-encoding.encode(output, math.pi, primitive.float)
-
---Encodes the number e as a 64-bit floating point number
-encoding.encode(output, math.e, primitive.double)
-
---There are plans for a 16 bit half float type and a 128bit quad float type.
-
---Variable length integers
---Encodes the number 16, 128 and 100000 as varint encoded integers.
-encoding.encode(output, 16, primitive.varint)  -- uses 1 byte
-encoding.encode(output, 128, primitive.varint) -- uses 2 bytes
-encoding.encode(output, 100000, primitive.varint) -- uses 3 bytes
-
---Encodes the number -1, -128, -100000 as zig-zag varint encoded integers.
-encoding.encode(output, -1, primitive.varintzz)   -- uses 1 byte
-encoding.encode(output, -128, primitive.varintzz) -- uses 2 bytes
-encoding.encode(output, -10000, primitive.varintzz) -- uses 3 bytes
+file:close()
 ```
 
 Of the above number types varint and varintzz requires some additional explanation. The TIER format has the possibility of encoding integers with a variable number of bytes that depends on the value of the number. The larger the value the larger the number. The variable integer format used by TIER is the same format that is used in [Google Protocol Buffers](https://developers.google.com/protocol-buffers/docs/encoding#varints). The `varint` type is better at encoding unsigned integers and the `varintzz` can encode negative numbers more efficiently. More about variable integer encoding can be found in the [[TIER specification]] 
