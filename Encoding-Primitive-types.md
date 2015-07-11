@@ -1,4 +1,4 @@
-In this tutorial we will take a look at all the primitive types that can be encoded in the TIER format. All of the mappings we will be using in this tutorial can be found in the `encoding.primitive` submodule. 
+In this tutorial we will take a look at all the primitive types that can be encoded in the TIER format. All of the mappings we will be using in this tutorial can be found in the `tier.primitive` submodule. 
 
 ### Numbers 
 TIER contains many different number encodings. All number encodings map from a lua number value to a particular kind of encoded number. 
@@ -65,12 +65,12 @@ Of the above number types varint and varintzz requires some additional explanati
 
 ### Characters
 ```lua
-local encoding  = require"encoding"
-local primitive = encoding.primitive
+local tier = require"tier"
+local primitive = tier.primitive
 
 local file = io.open("Characters.dat")
-encoding:encode(file, primitive.char, "A")
-encoding:encode(file, primitive.wchar, "\255a")
+tier:encode(file, primitive.char, "A")
+tier:encode(file, primitive.wchar, "\255a")
 file:close()
 ```
 ###Strings
