@@ -12,7 +12,8 @@ standard.array(element_mapping, size)
 ```
 
 **Usage Examples**
-```lua--We start by fetching the standard libraries.
+```lua
+--We start by fetching the standard libraries.
 local tier  = require"tier"
 local primitive = tier.primitive
 local standard  = tier.standard
