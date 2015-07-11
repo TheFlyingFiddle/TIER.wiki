@@ -6,27 +6,9 @@ The case of constructing a type that refers to itself is practically a requireme
 
 **API**
 ```lua
---Creates a new typeref
-standard.typeref()
-
---Finalizes the type reference to the supplied mapping
---mapping a mapping that we refer to via this type mapping.
-typeref:setref(mapping)
-
---Creates a mapping that has 
---one or more sub mappings that refers to
---that mapping.
---func a function that takes a mapping and 
---     returns a mapping that uses that mapping
---     as one of its sub mappings. 
-standard.selfref(func)
-
-```
-**Self Reference Usage Examples**
-```lua
-local encoding  = require"encoding"
-local standard  = encoding.standard
-local primitive = encoding.primitive
+local tier   = require"tier"
+local standard  = tier.standard
+local primitive = tier.primitive
 
 local output = io.open("Graphs.dat", "wb")
 
@@ -35,8 +17,8 @@ local linked_list_mapping = standard.selfref(function(self_ref)
     return standard.object(standard.tuple
     {
         { key = "payload", mapping = primitive.double },
-        { key = "next",    mapping = standard.optional(self_ref)) }
-    }
+        { key = "next",    mapping = standard.optional(self_ref) }
+    })
 end)
 
 --Creates an identical linked list mapping using the typeref api. 
@@ -45,7 +27,7 @@ local linked_list_mapping2 = standard.object(standard.tuple
 {
    { key = "payload", mapping = primitive.double },
    { key = "next",    mapping = standard.optional(list_ref) }
-}
+})
 list_ref:setref(linked_list_mapping2)
 
 local linked_list = 
@@ -62,13 +44,13 @@ local linked_list =
 }
 
 --Encodes a linked_list with the list mapping
-encoding.encode(output, linked_list, linked_list_mapping)
-encoding.encode(output, linked_list, linked_list_mapping2)
+tier.encode(output, linked_list, linked_list_mapping)
+tier.encode(output, linked_list, linked_list_mapping2)
 
 --We can also encode linked lists with references 
 --Since we created them as reference mappings.
 linked_list.next = linked_list
-encoding.encode(output, linked_list, linked_list_mapping)
+tier.encode(output, linked_list, linked_list_mapping)
 
 --Creates a tree mapping
 --A mapping where two of the sub mappings refer back to 
@@ -91,7 +73,7 @@ local tree_mapping = standard.tuple
 
 local tree = 
 {
-   node_count = 5,
+   num_nodes = 5,
    root = 
    {
       payload = 3, 
@@ -106,50 +88,56 @@ local tree =
 }
 
 --Encode the tree
-encoding.encode(output, tree, tree_mapping)
+tier.encode(output, tree, tree_mapping)
 output:close()
 
 local input = io.open("Graphs.dat", "rb")
-local list_a = encoding.decode(input, list_mapping)
-local list_b = encoding.decode(input) --Dynamic decoding
-local cyclic_list = encoding.decode(input, list_mapping)
-local tree_a = encoding.decode(input, tree_mapping)
+local list_a = tier.decode(input, list_mapping)
+local list_b = tier.decode(input) --Dynamic decoding
+local cyclic_list = tier.decode(input, list_mapping)
+local tree_a = tier.decode(input, tree_mapping)
 input:close()
 ```
 
 **Cross Reference Usage Examples**
 ```lua
-local encoding  = require"encoding"
-local standard  = encoding.standard
-local primitive = encoding.primitive
+local tier  = require"tier"
+local standard  = tier.standard
+local primitive = tier.primitive
 
 local bar_ref = standard.typeref()
-local foo_mapping = standard.tuple
+local foo_mapping = standard.object(standard.tuple
 {
    { key = "a_string", mapping = primitive.string }, 
-   { key = "bar",      mapping = standard.object(bar_ref) }
-}
+   { key = "bar",      mapping = bar_ref }
+})
 
-local bar_mapping = standard.tuple
+local bar_mapping = standard.object(standard.tuple
 {
    { key = "a_number", mapping = primitive.double },
-   { key = "foo",      mapping = standard.object(foo_mapping) } 
-}
+   { key = "foo",      mapping = foo_mapping } 
+})
 bar_ref:setref(bar_mapping)
 
 local output = io.open("CrossReferenceTypes.dat", "wb")
 
 local foo = { a_string = "FizzBuzz" }
-local bar = { a_int    = 52 , ["foo"] = foo }
+local bar = { a_number    = 52 , ["foo"] = foo }
 foo.bar = bar
 
-encoding.encode(output, foo, foo_mapping)
-encoding.encode(output, bar, bar_mapping)
+local tuple = standard.tuple 
+{
+    {mapping = foo_mapping},
+    {mapping = bar_mapping}
+}
+
+tier.encode(output, {foo, bar}, tuple)
 output:close()
 
 local input = io.open("CrossReferenceTypes.dat", "rb")
-local foo_val = encoding.decode(input, foo_mapping)
-local bar_val = encoding.decode(input, bar_mapping)
+local res     = tier.decode(input, tuple)
+local foo_val = res[1]
+local bar_val = res[2]
 
 assert(foo_val == bar_val.foo)
 assert(bar_val == foo_val.bar)
