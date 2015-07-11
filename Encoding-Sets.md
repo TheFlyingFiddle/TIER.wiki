@@ -1,4 +1,4 @@
-This tutorial shows how to encode sets of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.list` which is located in the `encoding.standard` module. 
+This tutorial shows how to encode sets of values in the TIER format. The mapping we will be focusing on in this tutorial is `standard.list` which is located in the `tier.standard` module. 
 
 In TIER a set is a sequence of unique elements, that is no element is repeated in the sequence. A set mapping is an aggregate mapping that uses a single _element mapping_ to encode and decode the elements in a sequence. Like the other aggregate types the set is composable so sets within sets is possible. 
 
