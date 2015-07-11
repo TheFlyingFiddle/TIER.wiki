@@ -37,7 +37,7 @@ file:close()
 ###Strings
 The following mappings map between lua strings and encoded strings or characters. 
 ```lua
-local tier = require"tier
+local tier = require"tier"
 local primitive = tier.primitive
 
 local file =  io.open("Strings.dat")
@@ -54,7 +54,7 @@ In tier the `char` type represents a UTF-8 encoded character and a `wchar` repre
 ### Null and Void
 There are maybe surprisingly two different kinds of empty values in TIER.
 ```lua 
-local tier = require"tier
+local tier = require"tier"
 local primitive = tier.primitive
 
 local file = io.open("Empty.dat")
@@ -67,7 +67,7 @@ Semantically void means "no value" and null means "nil", they encode nothing to 
 ### Booleans 
 The boolean value maps from a lua boolean to a encode bool.
 ```lua 
-local tier = require"tier
+local tier = require"tier"
 local primitive = tier.primitive
 
 local file = io.open("Booleans.dat")
@@ -80,7 +80,7 @@ Booleans are encoded as the byte 0 for false and 1 for true.
 
 ### Bits
 ```lua 
-local tier = require"tier
+local tier = require"tier"
 local primitive = tier.primitive
 
 local file = io.open("Bits.dat")
