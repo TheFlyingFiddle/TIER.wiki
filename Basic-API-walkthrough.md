@@ -37,7 +37,15 @@ tier.reader(stream)
 --stream must be an OutputStream
 tier.writer(stream)
 ```
-The reader and writer objects has many different methods to read and write binary data. However a regular user of the library does not need to use these objects explicitly. In a later tutorial we will see their use when we create a new custom mapping. 
+
+**Reader and Writer Interface**
+```lua
+
+
+
+```
+
+The reader and writer objects implements the packing of lua values into binary data.
 
 ### Encoders and Decoders
 To encode application data into a TIER stream the library makes uses encoder objects. Similarly to decode a TIER stream to application data a decoder object is used. These objects have the following interfaces.
