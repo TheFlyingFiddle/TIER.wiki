@@ -175,6 +175,19 @@ assert(list1 == list2) --This is true.
 Currently the TIER metatype format is fixed and users cannot create new custom metatypes. This limitation 
 might be lifted in the future. 
 
+**Utility functions**
+```lua 
+
+--A human readable representation of the metatype
+meta.tostring(metatype)
+
+--Checks if the two types are compatible with each other. 
+--Some types in the tier format are not the same type but 
+--can be encoded interchangeably this method checks if that
+--is this case for metatypeA and metatypeB. 
+meta.typecheck(metatypeA, metatypeB)
+```
+
 ###Mappings
 To map between application Lua values and values encoded in a TIER stream the library uses the concept of mapping objects. A mapping object can encode a particular kind of Lua object into a TIER stream and decode that kind of Lua value back from the stream. They do this encoding by using writer objects to encode data and reader objects to decode data. The mappings have the following interface. 
 
