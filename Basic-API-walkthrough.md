@@ -25,7 +25,7 @@ stream:close()
 ```
 
 ### Stream readers and Stream writers
-When reading from a stream or writing to a stream the api makes use of StreamReader and StreamWriter objects. These objects have the functionality required to map between primitive lua values and their binary representation. These objects are needed by mapping and encoder/decoder objects to write data into the TIER format. 
+When reading from a stream or writing to a stream the api makes use of StreamReader and StreamWriter objects. These objects have the functionality required to map between primitive lua values and their binary representation. These objects are needed by mapping and encoder/decoder objects to write data into the TIER format. The reader and writer objects implements the packing of lua values into binary data.
 
 **Constructing readers and writers**
 ```lua
@@ -62,12 +62,61 @@ tier.writer(stream)
 --        Number of bits is passed in arguments
 --  "P" - reads an unsigned number of xx bits from the stream. 
 --        Number of bits is passed in arguments
+--Example:
+--Reads a string value and a 32-bit integer value. 
+--local name, age = reader:readf("si") 
 reader:readf(fmt_string, ...)
 
 --Align the underlying stream to the specified alignment. 
 reader:align(alignment)
 ```
-The reader and writer objects implements the packing of lua values into binary data.
+
+**Writer interface***
+```lua
+--Writes one or more lua values to the underlying stream
+--Possible format values:
+--  "b" - writes a signed 8-bit integer
+          The argument must be a lua integer number in range
+--  "h" - writes a signed 16-bit integer
+          The argument must be a lua integer number n range
+--  "i" - writes a signed 32-bit integer
+          The argument must be a lua integer number n range
+--  "l" - writes a signed 64-bit integer
+          The argument must be a lua integer number
+--  "B" - writes an unsigned 8-bit integer
+          The argument must be a lua integer number in range
+--  "H" - writes an unsigned 16-bit integer
+          The argument must be a lua integer number n range
+--  "I" - writes an unsigned 32-bit integer
+          The argument must be a lua integer number n range
+--  "L" - writes an unsigned 64-bit integer
+          The argument must be a lua integer number
+--  "f" - writes a float
+          The argument must be a lua number
+--  "d" - writes a double
+          The argument must be a lua number
+--  "s" - writes a varint-length delimited byte array from the stream
+--        The argument must be a lua string
+--  "r" - writes a raw byte array from the stream.
+--        The argument must be a lua string  
+--  "v" - writes a zigzaged varint value
+--        The argument must be a lua integer
+--  "V" - writes a varint value
+--        The argument must be a lua integer
+--  "p" - writes a signed n-bit number to the stream 
+--        First argument is number of bits, 
+--        Second argument is a lua integer in range
+--  "P" - writes an unsigned n-bit
+--        First argument is number of bits,
+--        Second argument is a lua integer in range
+--Example:
+--Writes a string value and a 32-bit integer value
+--writer:writef("si", name, age)
+writer:writef(fmt_string, ...)
+
+--Align the underlying stream to the specified alignment. 
+writer:align(alignment)
+```
 
 ### Encoders and Decoders
 To encode application data into a TIER stream the library makes uses encoder objects. Similarly to decode a TIER stream to application data a decoder object is used. These objects have the following interfaces.
