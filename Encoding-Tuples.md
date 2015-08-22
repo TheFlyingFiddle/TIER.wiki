@@ -64,8 +64,7 @@ input:close()
 ```
 
 **Anonymous Tuple Usage**
-```lua
-local tier  = require"tier"
+```lualocal tier  = require"tier"
 local primitive = tier.primitive
 local standard  = tier.standard
 
@@ -77,12 +76,12 @@ local point_mapping = standard.tuple
 
 local output = io.open("AnonymousTuples.dat", "wb")
 tier.encode(output, { 14, -12 }, point_mapping)
-tier.encode(output, { 21, 24}, point_mapping)
+tier.encode(output, { 21, 24}, primitive.dynamic, point_mapping)
 output:close()
 
 local input = io.open("AnonymousTuples.dat", "rb")
 local point_a = tier.decode(input, point_mapping)
-local point_b = tier.decode(input)
+local point_b = tier.decode(input, standard.dynamic)
 input:close()
 
 --The values in the points are accessed with the integers 
@@ -128,4 +127,3 @@ assert(without_mapping[2] == 16.0)
 ```
 
 This marks the end of this tutorial. In the next tutorial [[Encoding Unions]] we will see how we can encode values that can be of varying type.  
-
