@@ -2,10 +2,14 @@
 
 ##This is no longer valid. In the coming weeks this will be updated to reflect new tags and items in the metadata. 
 
-The proposed encoding can be separated in two basic kinds: structural and metadata.
-The 'structural' encoding is basically an application value encoded using a set of basic serial data structures. The 'metadata' encoding is a representation or language for description of these serial data structures used for 'structural' encoding and also the semantic or meaning of the encoded value. The 'metadata' encoding is commonly referred as the type information of the encoded data.
+This document contains the full specification of the typed binary format TIER. This specification contains the purpose of the format, precise binary layout and example encodings. 
 
-The 'metadata' encoding is basically composed of special tags, which are numeric values describing a serial data structure, which can be primitive or a serial composition of other serial data strcutures. Ideally each possible serial data structure should have a unique 'metadata' representation. This can be useful for two reasons:
+The TIER format is split into two different domains: structural data and metatype data.
+The 'structural data' encoding represents an application value encoded using a set of common serial data structures. In this document this 'structural data' can be referred to as encoded value, structural data or simply data. The 'metatype data' encoding is a typing representation that describes which serial data structures are used and can contain additional semantic information about these data structures. In this document this typing information can be referred to as metadata, metatype or typing information.  
+
+The 'metatype data' encoding is composed of a stream of special tags each tag which are small numeric values that uniquely represents a specific encoding value. These values can be primitive types, that is numbers, strings, booleans, 
+ 
+The 'metadata' encoding is basically composed of special tags, which are numeric values describing a serial data structure, which can be primitive or a serial composition of other serial data structures. Ideally each possible serial data structure should have a unique 'metadata' representation. This can be useful for two reasons:
 
 - Make it easy to check if two encoded values are structurally equivalent and can be treated as the same or automatically converted from one to another.
 
