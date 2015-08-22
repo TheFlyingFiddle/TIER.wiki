@@ -25,7 +25,7 @@ stream:close()
 ```
 
 ### Stream readers and Stream writers
-When reading from a stream or writing to a stream the api makes use of StreamReader and StreamWriter objects. These objects have a lot of methods for reading or writing binary data to stream objects. These objects are needed by mapping and encoder/decoder objects to write data into the TIER format. 
+When reading from a stream or writing to a stream the api makes use of StreamReader and StreamWriter objects. These objects have the functionality required to map between primitive lua values and their binary representation. These objects are needed by mapping and encoder/decoder objects to write data into the TIER format. 
 
 **Constructing readers and writers**
 ```lua
@@ -40,8 +40,7 @@ tier.writer(stream)
 
 **Reader Interface**
 ```lua
-
---Reads one or more lua values form the 
+--Reads one or more lua values from the 
 --stream corresponding to the format value entered. 
 --Possible format values:
 --  "b" - reads a signed 8-bit integer from the stream
@@ -65,10 +64,9 @@ tier.writer(stream)
 --        Number of bits is passed in arguments
 reader:readf(fmt_string, ...)
 
---Alignes the underlying stream to the specified alignment. 
-reader:align(alignement)
+--Align the underlying stream to the specified alignment. 
+reader:align(alignment)
 ```
-
 The reader and writer objects implements the packing of lua values into binary data.
 
 ### Encoders and Decoders
@@ -80,14 +78,13 @@ To encode application data into a TIER stream the library makes uses encoder obj
 --Creates an encoder object. 
 --output_stream must be either an OutputStream 
 --              or a StreamWriter
---has_metadata determines if values should be 
---             encoded with typing information.
-tier.encoder(output [,has_metadata = true])
+tier.encoder(output)
 
 --encodes a value to the TIER format.
 --mapping maps the value to the TIER format.
 --value is the lua object to be encoded.
-tier:encode(mapping, value) 
+--... contains extra arguments that some mappings use. 
+tier:encode(mapping, value, ...) 
 
 --Closes the encoding scope. Preventing any 
 --more operations on the encoder object. 
@@ -100,39 +97,78 @@ encoder:close()
 --input is either an InputStream containing     
 --      data encoded in the TIER format or
 --      a StreamReader.
---has_metadata indicates if the input has metadata
---             or not. 
-tier.decoder(input [,has_metadata = true])
+tier.decoder(input)
 
 --Decodes a value from the input.
 --mapping is used to map a value in the TIER 
 --        stream to a Lua value.
+-- ... contains extra arguments that some mappings need. 
 --returns a lua value 
-decoder:decode(mapping)
+decoder:decode(mapping, ...)
 
 --Closes the scope of the decoder object. 
 --Preventing any further operations on it.
 decoder:close() : void
 ```
-In the TIER format several consecutive encoded values have the possibility to share state with each other (see the OBJECT tag). The encoder and decoder objects exists for the purpose of proving scopes or boundaries between sets of encoded values. What this means is that all messages that share the same encoder value will exist in the same scope. For simple values this scope is not relevant but for messages that utilize object encoding or embedded encoding it is very relevant. More information about this topic is found in [[Encoding References]] and [[Encoding of embedded data]]
+In the TIER format several consecutive encoded values have the possibility to share state with each other (see the OBJECT tag). The encoder and decoder objects exists for the purpose of providing scopes or boundaries between sets of encoded values. What this means is that all messages that share the same encoder value will exist in the same scope. For simple values this scope is not relevant but for messages that utilize object encoding or embedded encoding it is very relevant. More information about this topic is found in [[Encoding References]] and [[Encoding of embedded data]]
 
-Since this scope concept is not needed for simple value there exists a few convenience methods for encoding simple values. 
+Since this scope concept is not needed for simple values there exists a few convenience methods for encoding simple values. 
 
 **Convenience Encoding Api** 
 ```lua
 
 --This methods is roughly equivalent to 
---local encoder = tier.encoder(stream, has_metadata)
---encoder:encode(mapping, value)
+--local encoder = tier.encoder(stream)
+--encoder:encode(mapping, value, ...)
 --encoder:close()
-tier.encode(stream, value, [mapping = dynamic, has_metadata = true])
+tier.encode(stream, value, mapping, ...)
+
+--Encodes the value to a string
+--returns a string containing the value in TIER format. 
+tier.encodestring(value, mapping, ...) 
 
 --This method is roughly equivalent to
 --local decoder = tier.decoder(stream, has_metadata)
 --local value   = decoder:decode(mapping)
 --decoder:close()
-tier.decode(stream, [mapping = dynamic, has_metadata = true])
+--returns the decoded value
+tier.decode(stream, mapping, ...)
 ```
+
+###TIER Metatypes
+TIER has the option to encode metatype information inside it's streams. This metatype information 
+is useful for type checking and automatic decoding of data. The implementation represents this 
+typing as metatype objects. These objects are located in the `tier.meta` module. This module contains
+functions for creating type object from their binary form and to encode the metatype data in a tier stream
+from a metatype object. Further it contains some utility functions to do type checking, simplify debugging and more.   
+
+**Metatype object interface**
+```lua
+
+--The 'tag' field is a number that contains the top level type of the metatype. 
+--For example the meta type meta.list(...) contains the tag LIST as it's primary type.  
+metatype.tag
+
+--Aggregate metatypes such as meta.map(...) and meta.object(...) contains 1 .. N 
+--subtypes that can be accessed using the indices 1 .. N
+metatype[index]
+
+--The length operator returns the number of subtypes that a metatype has. 
+#metatype
+```
+**Metatypes are memoized** 
+For reasons to do with how the TIER binary metatype format works all metatypes are memoized
+that is the following holds true.
+```lua
+local meta = require"tier.meta"
+local list1 = meta.list(meta.varint)
+local list2 = meta.list(meta.varint)
+
+assert(list1 == list2) --This is true. 
+```
+
+Currently the TIER metatype format is fixed and users cannot create new custom metatypes. This limitation 
+might be lifted in the future. 
 
 ###Mappings
 To map between application Lua values and values encoded in a TIER stream the library uses the concept of mapping objects. A mapping object can encode a particular kind of Lua object into a TIER stream and decode that kind of Lua value back from the stream. They do this encoding by using writer objects to encode data and reader objects to decode data. The mappings have the following interface. 
@@ -140,10 +176,14 @@ To map between application Lua values and values encoded in a TIER stream the li
 **Mapping Interface**
 ```lua
 
---The tag determines what type of data the mapping can read or write.
---For example the tag LIST indicates that the mapping can read values
---that use the LIST encoding.
-mapping.tag
+--The 'meta' field contains a tier metatype object.
+--For example: The primitive.varint has the meta object meta.varint. 
+--This meta object tells the application what kind of data is being
+--encoded/decoded in the stream. 
+--NOTE: The application does not check if the mapping actually encodes 
+--the data that this meta field describes. Thus if new custom mappings
+--are created be sure to use the correct metatype. 
+mapping.meta
 
 --Encodes a value to the TIER format.
 --encoder is an encoder object that is
