@@ -7,9 +7,7 @@ This document contains the full specification of the typed binary format TIER. T
 The TIER format is split into two different domains: structural data and metatype data.
 The 'structural data' encoding represents an application value encoded using a set of common serial data structures. In this document this 'structural data' can be referred to as encoded value, structural data or simply data. The 'metatype data' encoding is a typing representation that describes which serial data structures are used and can contain additional semantic information about these data structures. In this document this typing information can be referred to as metadata, metatype or typing information.  
 
-The 'metatype data' encoding is composed of a stream of special tags each tag which are small numeric values that uniquely represents a specific encoding value. These values can be primitive types, that is numbers, strings, booleans, 
- 
-The 'metadata' encoding is basically composed of special tags, which are numeric values describing a serial data structure, which can be primitive or a serial composition of other serial data structures. Ideally each possible serial data structure should have a unique 'metadata' representation. This can be useful for two reasons:
+The 'metatype data' encoding is composed of a stream of special tags each tag which are small numeric values that uniquely represents a specific encoding value. These values can be primitive types, that is numbers, strings, booleans etc, data structures, such as tuples, lists, maps, unions or types that carry additional semantic or behavioral information. Each possible structural data structure has one unique valid metatype representation. There are two primary reasons for this. 
 
 - Make it easy to check if two encoded values are structurally equivalent and can be treated as the same or automatically converted from one to another.
 
@@ -23,10 +21,13 @@ Tag values are represented in capital letters, like VOID, BIT, VARINT. However t
 123 encoded as a Varint: varint<123>
 "text" encoded as String: string<"text">
 true encoded as Boolean: boolean<true>
+
 ### Structural Tags
 This first set of tags are mainly used to describe the structure of the data encoded, however they can also imply a default semantic for the data. Such default semantic should be considered carefully to define how values described by these tags are mapped to the concepts of the application programming language. After the description of each tag we present a schema indicating the use of the tag and how the values encoded with them are structured in the encoded stream.
+
 #### VOID
-This tag indicates that the data encoded does not occupy any space, that is, the encoding is empty. Usually this tag is used to describe data that has only one possible value, like 'nil' in Lua. 
+This tag indicates that the data encoded does not occupy any space, that is, the encoding is empty. Usually this tag is used to describe data that has only one possible value, like 'nil' in Lua.
+
 #### BIT
 This tag indicates that the data encoded occupies at least one bit and at most a whole byte. Ideally, values encoded consecutively with this tag can be combined into a single byte or a sequence of them. This packing of multiple 'bit' data in a single byte might present some difficulties in the implementation. If that's the case this tag might not be considered in the protocol.
 
