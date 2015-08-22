@@ -69,6 +69,12 @@ reader:readf(fmt_string, ...)
 
 --Align the underlying stream to the specified alignment. 
 reader:align(alignment)
+
+--Discards any remaining bits that are left in the current
+--byte in the stream. Must be done if bit "p" or "P" is used 
+--and the number of bits read is not 8bit aligned. 
+reader:discardbits()
+
 ```
 
 **Writer interface***
@@ -76,25 +82,25 @@ reader:align(alignment)
 --Writes one or more lua values to the underlying stream
 --Possible format values:
 --  "b" - writes a signed 8-bit integer
-          The argument must be a lua integer number in range
+--        The argument must be a lua integer number in range
 --  "h" - writes a signed 16-bit integer
-          The argument must be a lua integer number n range
+--        The argument must be a lua integer number n range
 --  "i" - writes a signed 32-bit integer
-          The argument must be a lua integer number n range
+--        The argument must be a lua integer number n range
 --  "l" - writes a signed 64-bit integer
-          The argument must be a lua integer number
+--        The argument must be a lua integer number
 --  "B" - writes an unsigned 8-bit integer
-          The argument must be a lua integer number in range
+--        The argument must be a lua integer number in range
 --  "H" - writes an unsigned 16-bit integer
-          The argument must be a lua integer number n range
+--        The argument must be a lua integer number n range
 --  "I" - writes an unsigned 32-bit integer
-          The argument must be a lua integer number n range
+--        The argument must be a lua integer number n range
 --  "L" - writes an unsigned 64-bit integer
-          The argument must be a lua integer number
+--        The argument must be a lua integer number
 --  "f" - writes a float
-          The argument must be a lua number
+--        The argument must be a lua number
 --  "d" - writes a double
-          The argument must be a lua number
+--        The argument must be a lua number
 --  "s" - writes a varint-length delimited byte array from the stream
 --        The argument must be a lua string
 --  "r" - writes a raw byte array from the stream.
@@ -116,6 +122,14 @@ writer:writef(fmt_string, ...)
 
 --Align the underlying stream to the specified alignment. 
 writer:align(alignment)
+
+--When using the "p" or "P" format option this method must
+--be called if the number of bits are not aligned to 8 bits.
+--If this is not done the stream will be corrupt. 
+writer:flushbits()
+
+--Flushes all partially written values and the underlying stream.
+writer:flush()
 ```
 
 ### Encoders and Decoders
