@@ -158,7 +158,9 @@ metatype[index]
 --The length operator returns the number of subtypes that a metatype has. 
 #metatype
 ```
-**Metatypes are memoized** 
+
+**Metatypes are memoized**
+ 
 For reasons to do with how the TIER binary metatype format works all metatypes are memoized
 that is the following holds true.
 
