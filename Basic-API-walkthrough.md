@@ -38,11 +38,35 @@ tier.reader(stream)
 tier.writer(stream)
 ```
 
-**Reader and Writer Interface**
+**Reader Interface**
 ```lua
 
+--Reads one or more lua values form the 
+--stream corresponding to the format value entered. 
+--Possible format values:
+--  "b" - reads a signed 8-bit integer from the stream
+--  "h" - reads a signed 16-bit integer from the stream
+--  "i" - reads a signed 32-bit integer from the stream
+--  "l" - reads a signed 64-bit integer from the stream
+--  "B" - reads an unsigned 8-bit integer from the stream
+--  "H" - reads an unsigned 16-bit integer from the stream
+--  "I" - reads an unsigned 32-bit integer from the stream
+--  "L" - reads an unsigned 64-bit integer from the stream
+--  "f" - reads a float from the stream
+--  "d" - reads a double from the stream
+--  "s" - reads a varint-length delimited byte array from the stream
+--  "r" - reads a raw byte array from the stream.  
+--        Length is passed in arguments to readf
+--  "v" - reads a varint zigzaged value from the stream.
+--  "V" - reads a varint from the stream
+--  "p" - reads a signed number of xx bits from the stream. 
+--        Number of bits is passed in arguments
+--  "P" - reads an unsigned number of xx bits from the stream. 
+--        Number of bits is passed in arguments
+reader:readf(fmt_string, ...)
 
-
+--Alignes the underlying stream to the specified alignment. 
+reader:align(alignement)
 ```
 
 The reader and writer objects implements the packing of lua values into binary data.
