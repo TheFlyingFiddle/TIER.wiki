@@ -108,12 +108,12 @@ local tuple = standard.tuple
 
 local output = io.open("NamedTupleLimitations.dat", "wb")
 tier.encode(output, { a_int = 13, a_float = 1.0 }, tuple)
-tier.encode(output, { a_int = 54, a_float = 16.0 }, tuple)
+tier.encode(output, { a_int = 54, a_float = 16.0 }, primitive.dynamic, tuple)
 output:close()
 
 local input = io.open("NamedTupleLimitations.dat", "rb")
 local with_mapping = tier.decode(input, tuple)
-local without_mapping = tier.decode(input)
+local without_mapping = tier.decode(input, standard.dynamic)
 input:close()
 
 --The fields are there as expected and they still have the same values.
