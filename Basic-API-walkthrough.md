@@ -145,8 +145,10 @@ from a metatype object. Further it contains some utility functions to do type ch
 **Metatype object interface**
 ```lua
 
---The 'tag' field is a number that contains the top level type of the metatype. 
---For example the meta type meta.list(...) contains the tag LIST as it's primary type.  
+--The 'tag' field is a number that contains the 
+--top level type of the metatype. 
+--For example: The meta type meta.list(...) contains 
+--the tag LIST as it's primary type.  
 metatype.tag
 
 --Aggregate metatypes such as meta.map(...) and meta.object(...) contains 1 .. N 
