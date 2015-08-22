@@ -159,6 +159,7 @@ metatype[index]
 **Metatypes are memoized** 
 For reasons to do with how the TIER binary metatype format works all metatypes are memoized
 that is the following holds true.
+
 ```lua
 local meta = require"tier.meta"
 local list1 = meta.list(meta.varint)
