@@ -78,24 +78,4 @@ file:close()
 
 Booleans are encoded as the byte 0 for false and 1 for true.
 
-### Bits
-```lua 
-local tier = require"tier"
-local primitive = tier.primitive
-
-local file = io.open("Bits.dat")
-tier:encode(file, primitive.flag, true)
-tier:encode(file, primitive.sign, 1)
-
-tier:encode(file, primitive.uint3, 2)
-tier:encode(file, primitive.uint7, 100)
-tier:encode(file, primitive.uint13, 1056)
-
-tier:encode(file, primitive.int3,  -1)
-tier:encode(file, primitive.int7,   -45)
-tier:encode(file, primitive.int13,  -1000)
-
-file:close()
-```
-
 This marks the end for this tutorial. In the next tutorial [[Encoding Lists]] it is show how we can encode arrays and lists of values. 
