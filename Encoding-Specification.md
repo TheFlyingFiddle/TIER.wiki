@@ -75,8 +75,10 @@ This tag indicates that the data is a number encoded as defined by Google's Prot
 #### LIST
 This tag indicates that the data is encoded as a sequence of a variable number of values of a same type and preceded by a varint with the number of values encoded. The type of these values must be described immediately after the tag.
 
+```
 Metadata: LIST type<T>
 Encoded : varint<N> T<item1> ... T<itemN>
+```
 
 ##### Examples:
 ```
@@ -102,8 +104,10 @@ Encoded : varint<N> T<item1> ... T<itemN>
 #### ARRAY
 This tag indicates that the data is encoded as a sequence of a predefined and fixed number of values of a same type. This fixed number of values is encoded as a varint just after the tag. The type of these values must be described immediately after the varint.
 
+```
 Metadata: ARRAY varint<N> type<T>
 Encoded : T<item1> ... T<itemN>
+```
 
 ##### Examples:
 ```
@@ -122,8 +126,10 @@ Encoded : T<item1> ... T<itemN>
 #### TUPLE
 This tag indicates that the data is encoded as a sequence of values, each of a predefined type. The number of these predefined types must be described immediately after the tag as a varint. And immediately after must be description of these types in the order the encoded data must be encoded.
 
+```
 Metadata: TUPLE varint<N> type<T1> ... type<TN>
 Encoded : T1<item1> ... TN<itemN>
+```
 
 ##### Examples:
 ```
@@ -135,8 +141,10 @@ Encoded : T1<item1> ... TN<itemN>
 #### UNION
 This tag indicates that the data is encoded as a value of a list of predefined types. The encoded value is preceded by a varint indicating with which type from the list it was encoded. The number of types in the list is encoded as a varint just after the tag, followed by the description of all types in the list. Ideally, this list of type descriptions should be lexicographically ordered so that all unions of same set of types have the same representation.
 
+```
 Metadata: UNION varint<N> type<T1> ... type<TN>
 Encoded : varint<X> TX<valX>                          # X = [1..N]
+```
 
 ##### Examples:
 ```
@@ -167,8 +175,10 @@ TYPE tag indicates that the data encoded is a type description formed by the tag
 #### DYNAMIC
 This tag indicates that the data is encoded preceded by the description of its type.
 
+```
 Metadata: DYNAMIC
 Encoded : type<T> T<value>
+```
 
 ##### Examples:
 ```
@@ -198,8 +208,10 @@ This tag indicates that the encoded data has a unique identity of its own (selfn
 
 The value is encoded as a varint indicating if the value is encoded for the very first time in the stream (varint is 0) or if the value is reappearing. In the latter case the varint is a negative offset to the first byte of the first (and only) serialization of the value.
 
+```
 Metadata: OBJECT type<T>
 Encoded : varint<offset> (offset == 0 ? T<value> : <empty>)
+```
 
 ##### Examples:
 ```
@@ -217,8 +229,10 @@ Encoded : varint<offset> (offset == 0 ? T<value> : <empty>)
 #### EMBEDDED
 This tag indicates that the data is encoded preceded by a varint containing the size of the encoded representation of the data. Data encoded this way can be ignored or partially decoded without compromising the decoding of the remainder of the stream. The tag is followed by the description of the type of the data encoded.
 
+```
 Metadata: EMBEDDED type<T>
 Encoded : varint<length> T<value>
+```
 
 ##### Examples:
 ```
@@ -236,8 +250,10 @@ Encoded : varint<length> T<value>
 ### ALIGN
 This tag indicates that the data is encoded with an alignment. The alignment is relative to the start of the stream and not absolute alignment, thus it is not guaranteed that the alignment specified with this tag is the absolute alignment. Applications must take this in-mind when creating TIER streams with alignment. It is not required to pad a stream with any particular value.
 
+```
 Metadata: ALIGN varint<size> type<T>
 Encoded:  stream<padding> T<value>
+```
 
 #### Examples
 ```
@@ -257,16 +273,17 @@ Encoded:  stream<padding> T<value>
              0x0F -- value 15 aligned to 0x04 relative to the stream
 ```
 
-
 ### Semantic Tags
 The second set of tags are the ones used to associate additional semantics to the type. This additional semantic might indicate a language or application specific concept (like a class) that shall realize the decoded value. For example we shall describe a two new types with structure 'tag<list> tag<varint>' but one must describe a table of Lua containing integer numbers and the other 'userdata' of Lua containing a C array of 'long'. This additional semantic should be described in each type representation. To do such we will use the tags described in this section.
 
 #### SEMANTIC
 This tag indicates that the data encoded is associated with additional semantics indicated by a id encoded as stream encoded just after the tag. The actual type of the encoded type is described after this stream.
 
+```
 Metadata: SEMANTIC stream<ID> type<T>
 Encoded : T<value>
-  
+```  
+
 [Non-Standard Tags]
 
 All tag values larger than 127 (varint of 2 bytes) indicates that the data encoded is associated with additional semantics indicated by the tag value. The actual type of the encoded type is described after this stream.
