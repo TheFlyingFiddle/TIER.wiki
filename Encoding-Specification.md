@@ -185,24 +185,28 @@ Encoded : T1<item1> ... TN<itemN>
              7F    -- varint<127>
 ```
 #### UNION
-This tag indicates that the data is encoded as a value of a list of predefined types. The encoded value is preceded by a varint indicating with which type from the list it was encoded. The number of types in the list is encoded as a varint just after the tag, followed by the description of all types in the list. Ideally, this list of type descriptions should be lexicographically ordered so that all unions of same set of types have the same representation.
+This tag indicates that the data is encoded as a value from a list of predefined types. The encoded value is preceded by a numeric value indicating with which type from the list it was encoded. What kind of numeric value is used depends on a bitsize parameter that directly after the union tag. This is followed by the number of distinct types in the list of predefined types. Followed by the predefined types. It is not a requirement that Unions be lexicographically ordered. Thus unions that encode the same set of types can differ from each other and are then not compatible. Having lexicographically ordered unions might become a requirement in a future version of TIER so if possible implementers are recommended to order their unions in lexicographical order. 
 
 ```
-Metadata: UNION varint<N> type<T1> ... type<TN>
-Encoded : varint<X> TX<valX>                          # X = [1..N]
+Metadata: UNION varint<bitsize> varint<X> type<T1> ... type<TN>
+Encoded : varint<X> type<TX> or uint_bitsize<X> type<TX>  # X = [0..N-1]
 ```
 
 ##### Examples:
 ```
   Value    = true (as bit)
-  Metadata = UNION 02 BIT VARINT
-  Encoded  = 01    -- varint<1>
+  Metadata = UNION 0x00 02 BIT VARINT
+  Encoded  = 00    -- varint<0>
              01    -- bit<true>
 
   Value    = 127 (as varint)
-  Metadata = UNION 02 BIT VARINT
-  Encoded  = 02    -- varint<2>
+  Metadata = UNION 0x00 02 BIT VARINT
+  Encoded  = 01    -- varint<1>
              7F    -- varint<127>
+
+  Value    = empty (void)
+  Metadata = UNION 0x00 02 VOID VARINT
+  Encoded  = 00    -- varint<0>
 ```
 
 #### TYPE and TYPEREF
