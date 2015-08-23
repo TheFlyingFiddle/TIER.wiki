@@ -233,6 +233,31 @@ Encoded : varint<length> T<value>
              80 02 -- varint<256>
 ```
 
+### ALIGN
+This tag indicates that the data is encoded with an alignment. The alignment is relative to the start of the stream and not absolute alignment, thus it is not guaranteed that the alignment specified with this tag is the absolute alignment. Applications must take this in-mind when creating TIER streams with alignment. It is not required to pad a stream with any particular value.
+
+Metadata: ALIGN varint<size> type<T>
+Encoded:  stream<padding> T<value>
+
+#### Examples
+```
+  Original Stream: 0x00
+
+  Value    = 15
+  Metadata = ALIGN 0x00 VARINT
+  Encoded  = 0x00 -- Original stream  
+             0x0F -- value 15 aligned to 0x00 
+
+  Value    = 15
+  Metadata = ALIGN 0x04 VARINT
+  Encoded  = 0x00 -- Original stream
+             0x?? -- This can be any value
+             0x?? 
+             0x??
+             0x0F -- value 15 aligned to 0x04 relative to the stream
+```
+
+
 ### Semantic Tags
 The second set of tags are the ones used to associate additional semantics to the type. This additional semantic might indicate a language or application specific concept (like a class) that shall realize the decoded value. For example we shall describe a two new types with structure 'tag<list> tag<varint>' but one must describe a table of Lua containing integer numbers and the other 'userdata' of Lua containing a C array of 'long'. This additional semantic should be described in each type representation. To do such we will use the tags described in this section.
 
@@ -388,7 +413,6 @@ Lets assume that application A,B and C are nodes in a distrubuted network. They 
 
 
   
-
 
 
 
