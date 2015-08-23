@@ -35,17 +35,43 @@ This tag indicates that the data encoded occupies at least one bit and at most a
 ```
   Value    = true
   Metadata = BIT
-  Encoded  = 01
+  Encoded  = 0x01
 
   Value    = false true false true false
   Metadata = BIT BIT BIT BIT BIT
-  Encoded  = 0A
+  Encoded  = 0x0A
 
   Value    = true false true false true false true false true
   Metadata = BIT BIT BIT BIT BIT BIT BIT BIT
-  Encoded  = AA 01
+  Encoded  = 0xAA 0x01
 ```
 
+#### VARINT
+This tag indicates that the data is a number encoded as defined by Google's Protocol Buffer Unsigned VarInt.
+The VARINT tag has an implicit alignment of ALIGN 0x00. (see the ALIGN tag for details) 
+
+##### Examples:
+```
+  Value    = 1
+  Metadata = VARINT
+  Encoded  = 0x01
+
+  Value    = 127
+  Metadata = VARINT
+  Encoded  = 0x7F
+
+  Value    = 128
+  Metadata = VARINT
+  Encoded  = 0x80 0x01
+
+  Value    = 255
+  Metadata = VARINT
+  Encoded  = 0xFF 0x01 
+
+  Value    = 256
+  Metadata = VARINT
+  Encoded  = 0x80 0x02 
+```
 
 ### ALIGN
 This tag indicates that the data is encoded with an alignment. The alignment is relative to the start of the stream and not absolute alignment, thus it is not guaranteed that the alignment specified with this tag is the absolute alignment. Applications must take this in-mind when creating TIER streams with alignment. It is not required to pad a stream with any particular value.
@@ -73,64 +99,54 @@ Encoded:  stream<padding> T<value>
              0x?? 
              0x??
              0x0F -- value 15 aligned to 0x04 relative to the stream
-```
 
-#### VARINT
-This tag indicates that the data is a number encoded as defined by Google's Protocol Buffer Unsigned VarInt.
-The VARINT tag has an implicit alignment of ALIGN 0x00. 
-
-##### Examples:
-```
-  Value    = 1
-  Metadata = VARINT
-  Encoded  = 01
-
-  Value    = 127
-  Metadata = VARINT
-  Encoded  = 7F
-
-  Value    = 128
-  Metadata = VARINT
-  Encoded  = 80 01
-
-  Value    = 255
-  Metadata = VARINT
-  Encoded  = FF 01 
-
-  Value    = 256
-  Metadata = VARINT
-  Encoded  = 80 02 
+  Value    = false true false true false true
+  Metadata = BIT BIT BIT BIT BIT ALIGN 0x00 BIT
+  Encoded  = 0x0A 
+             0x01 -- ALIGN 0x00 increments stream byte position
 ```
 
 #### LIST
-This tag indicates that the data is encoded as a sequence of a variable number of values of a same type and preceded by a varint with the number of values encoded. The type of these values must be described immediately after the tag.
+This tag indicates that the data is encoded as a sequence of a variable number of values the same type preceded by a numeric length value. The number of bits of the numeric value is included in the metadata. If the number of bits to use is 0x00 then a varint value is used to store the length. 
 
 ```
-Metadata: LIST type<T>
+Metadata: LIST varint<bitsize> type<T>
 Encoded : varint<N> T<item1> ... T<itemN>
 ```
 
 ##### Examples:
 ```
   Value    = {1}
-  Metadata = LIST VARINT
-  Encoded  = 01    -- varint<N=5>
-             01    -- varint<1>
+  Metadata = LIST 0x00 VARINT
+  Encoded  = 0x01    -- varint<N=5>
+             0x01    -- varint<1>
+
+  Value    = {1}
+  Metadata = LIST 0x08 VARINT
+  Encoded  = 0x01    -- uint8<N=5>
+             0x01    -- varint<1>
+
 
   Value    = {1,127,128,255,256}
-  Metadata = LIST VARINT
-  Encoded  = 05    -- varint<N=5>
-             01    -- varint<1>
-             7F    -- varint<127>
-             80 01 -- varint<128>
-             FF 01 -- varint<255>
-             80 02 -- varint<256>
+  Metadata = LIST 0x00 VARINT
+  Encoded  = 0x05      -- varint<N=5>
+             0x01      -- varint<1>
+             0x7F      -- varint<127>
+             0x80 0x01 -- varint<128>
+             0xFF 0x01 -- varint<255>
+             0x80 0x02 -- varint<256>
 
   Value    = {true, false, true, false, true}
-  Metadata = LIST BIT
-  Encoded  = 05    -- varint<N=5>
-             0A    -- bit<true> bit<false> bit<true> bit<false> bit<true>
+  Metadata = LIST 0x00 BIT
+  Encoded  = 0x05    -- varint<N=5>
+             0x0A    -- bit<true> bit<false> bit<true> bit<false> bit<true>
+
+  Value    = {true, false, true, false, true}
+  Metadata = LIST 0x10 BIT
+  Encoded  = 0x00 0x05 -- uint16<N=5>
+             0x0A      -- bit<true> bit<false> bit<true> bit<false> bit<true>
 ```
+
 #### ARRAY
 This tag indicates that the data is encoded as a sequence of a predefined and fixed number of values of a same type. This fixed number of values is encoded as a varint just after the tag. The type of these values must be described immediately after the varint.
 
