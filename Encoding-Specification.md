@@ -250,6 +250,8 @@ Encoded : varint<length> T<value>
 ### ALIGN
 This tag indicates that the data is encoded with an alignment. The alignment is relative to the start of the stream and not absolute alignment, thus it is not guaranteed that the alignment specified with this tag is the absolute alignment. Applications must take this in-mind when creating TIER streams with alignment. It is not required to pad a stream with any particular value.
 
+The ALIGN tag has a special relationship to the BIT tag. If a number of bits have been written that is not divisible with 8 then ALIGN will zero the remaining bits in the current byte and move the stream one byte position forward. In effect this means that during encoding some bits are simply not written to and during decoding some bits are not read. 
+
 ```
 Metadata: ALIGN varint<size> type<T>
 Encoded:  stream<padding> T<value>
