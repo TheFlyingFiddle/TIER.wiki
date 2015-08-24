@@ -54,7 +54,7 @@ The VARINT tag has an implicit alignment of ALIGN 0x00. (see the ALIGN tag for d
 ```
 
 #### UINT 
-This tag indicates that the data encoded represents an unsigned numeric integer value. The UINT tag is directly followed with how many bits is used by the numeric value. 
+This tag indicates that the data encoded represents an unsigned numeric integer value. The UINT tag is directly followed with how many bits is used by the numeric value. Applications are required to support all bit values up to 64-bit numbers.
 
 ```
   UINT varint<bitsize>
@@ -158,15 +158,15 @@ Encoded : varint<N> T<item1> ... T<itemN>
              0xFF 0x01 -- varint<255>
              0x80 0x02 -- varint<256>
 
-  Value    = {true, false, true, false, true}
-  Metadata = LIST 0x00 BIT
+  Value    = {1, 0, 1, 0, 1}
+  Metadata = LIST 0x00 UINT 0x01
   Encoded  = 0x05    -- varint<N=5>
-             0x0A    -- bit<true> bit<false> bit<true> bit<false> bit<true>
+             0x0A    -- uint1<1> uint1<0> uint1<1> uint1<0> uint1<1>
 
-  Value    = {true, false, true, false, true}
+  Value    = {1, 0, 1, 0, 1}
   Metadata = LIST 0x10 BIT
   Encoded  = 0x00 0x05 -- uint16<N=5>
-             0x0A      -- bit<true> bit<false> bit<true> bit<false> bit<true>
+             0x0A    -- uint1<1> uint1<0> uint1<1> uint1<0> uint1<1>
 ```
 
 #### ARRAY
@@ -201,10 +201,11 @@ Encoded : T1<item1> ... TN<itemN>
 
 ##### Examples:
 ```
-  Value    = (true, false, 127)
-  Metadata = TUPLE 03 BIT BIT VARINT
-  Encoded  = 02    -- bit<true> bit<false>
-             7F    -- varint<127>
+  Value    = (12, 23, 127)
+  Metadata = TUPLE 03 UINT 0x08 UINT 0x10 VARINT
+  Encoded  = 0x0D        -- uint-8<12>
+             0x17  0x00  -- uint-16<23>
+             7F          -- varint<127>
 ```
 #### UNION
 This tag indicates that the data is encoded as a value from a list of predefined types. The encoded value is preceded by a numeric value indicating with which type from the list it was encoded. What kind of numeric value is used depends on a bitsize parameter that directly after the union tag. This is followed by the number of distinct types in the list of predefined types. Followed by the predefined types. It is not a requirement that Unions be lexicographically ordered. Thus unions that encode the same set of types can differ from each other and are then not compatible. Having lexicographically ordered unions might become a requirement in a future version of TIER so if possible implementers are recommended to order their unions in lexicographical order. 
@@ -216,13 +217,13 @@ Encoded : varint<X> type<TX> or uint_bitsize<X> type<TX>  # X = [0..N-1]
 
 ##### Examples:
 ```
-  Value    = true (as bit)
-  Metadata = UNION 0x00 02 BIT VARINT
+  Value    = 23 (as uint8)
+  Metadata = UNION 0x00 02 UINT 0x08 VARINT
   Encoded  = 00    -- varint<0>
-             01    -- bit<true>
+             01    -- uint8<23>
 
   Value    = 127 (as varint)
-  Metadata = UNION 0x00 02 BIT VARINT
+  Metadata = UNION 0x00 02 SINT 0x08 VARINT
   Encoded  = 01    -- varint<1>
              7F    -- varint<127>
 
@@ -254,10 +255,10 @@ Encoded : type<T> T<value>
 
 ##### Examples:
 ```
-  Value    = true (as bit)
+  Value    = 32 (as uint8)
   Metadata = DYNAMIC
-  Encoded  = BIT          -- type
-             01           -- bit<true>
+  Encoded  = UINT 0x08    -- type
+             0x20         -- uint8<32>
 
   Value    = 127 (as varint)
   Metadata = DYNAMIC
@@ -266,13 +267,13 @@ Encoded : type<T> T<value>
 
   Value    = {1,127,128,255,256} (as list of varint)
   Metadata = DYNAMIC
-  Encoded  = LIST VARINT  -- type
-             05           -- varint<N=5>
-             01           -- varint<1>
-             7F           -- varint<127>
-             80 01        -- varint<128>
-             FF 01        -- varint<255>
-             80 02        -- varint<256>
+  Encoded  = LIST 0x00 VARINT  -- type
+             05                -- varint<N=5>
+             01                -- varint<1>
+             7F                -- varint<127>
+             80 01             -- varint<128>
+             FF 01             -- varint<255>
+             80 02             -- varint<256>
 ```
 
 #### OBJECT
@@ -309,7 +310,7 @@ Encoded : varint<length> T<value>
 ##### Examples:
 ```
   Value    = {1,127,128,255,256}
-  Metadata = EMBEDDED LIST VARINT
+  Metadata = EMBEDDED LIST 0x00 VARINT
   Encoded  = 09    -- varint<9>   # encoded length
              05    -- varint<N=5>
              01    -- varint<1>
@@ -318,7 +319,6 @@ Encoded : varint<length> T<value>
              FF 01 -- varint<255>
              80 02 -- varint<256>
 ```
-
 
 ### Semantic Tags
 The second set of tags are the ones used to associate additional semantics to the type. This additional semantic might indicate a language or application specific concept (like a class) that shall realize the decoded value. For example we shall describe a two new types with structure 'tag<list> tag<varint>' but one must describe a table of Lua containing integer numbers and the other 'userdata' of Lua containing a C array of 'long'. This additional semantic should be described in each type representation. To do such we will use the tags described in this section.
@@ -351,30 +351,45 @@ Value associated with the null semantics. Some languages differ between a null v
 ```
 
 #### BOOLEAN
-This tag represents a true or false value and is stored in a single byte. 
+This tag represents a true or false value and is stored in a single byte. The value 0x00 is used for false and the value 0x01 is used for true. 
+
 ```
-  BOOLEAN = SEMANTIC "boolean" ARRAY 0x08 BIT
+  BOOLEAN = SEMANTIC "boolean" UINT 0x08 
+```
+
+#### SIGN
+This tag represents a single bit encoded value. If the bit is 1 the value represents a positive sign, and if the value is 0 the value represents a negative sign value. 
+
+```
+ SIGN = SEMANTIC "sign" UINT 0x01
+```
+
+#### FLAG
+This tag represents a single bit boolean value. If the bit is 1 the value is true, if the bit is 0 the value is false. 
+
+```
+ FLAG = SEMANTIC "flag" UINT 0x01 
 ```
 
 #### Integers
 Tags for all common integers present in many programing languages. These integers use the native endianess of the platform. 
 
 ```
-   UINT8  = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x08 BIT
-   UINT16 = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x10 BIT
-   UINT32 = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x20 BIT
-   UINT64 = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x40 BIT
+   UINT8  = ALIGN 0x00 UINT 0x08
+   UINT16 = ALIGN 0x00 UINT 0x10
+   UINT32 = ALIGN 0x00 UINT 0x20
+   UINT64 = ALIGN 0x00 UINT 0x40
    
-   SINT8  = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x08 BIT
-   SINT16 = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x10 BIT
-   SINT32 = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x20 BIT
-   SINT64 = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x40 BIT
+   SINT8  = ALIGN 0x00 SINT 0x08
+   SINT16 = ALIGN 0x00 SINT 0x10
+   SINT32 = ALIGN 0x00 SINT 0x20
+   SINT64 = ALIGN 0x00 SINT 0x40
 ```
 #### CHAR, WCHAR
 Tags to indicate characters encoded in a single (UTF8) or two bytes (UTF-16).
 ```
-  CHAR  = SEMANTIC "UTF8" ARRAY 0x08 BIT # interpreted as character
-  WCHAR = SEMANTIC "UTF16" ARRAY 02 BYTE # interpreted as wide-character of two-bytes
+  CHAR  = SEMANTIC "UTF8" UINT8   # interpreted as character
+  WCHAR = SEMANTIC "UTF16" UINT16 # interpreted as wide-character of two-bytes
 ```
 
 #### STREAM, STRING, WSTRING
@@ -394,25 +409,25 @@ A tag to indicate a varint Zig-Zag as described by Google's Protocol Buffers.
 ```
 
 #### Floating point numbers
-A tag to indicate a real number encoded as in floating-point format defined by IEEE 754 using the native endianess of the platform.
+A tag to indicate a real number encoded as in floating-point format defined by IEEE 754 using the native endianess of the platform. The Quad type is currently not a required part of the format. It will however likely be required in a future version of the format, thus implementors are recommended to implement it as well. 
 
 ```
-  HALF   = SEMANTIC "IEEE 754 half"   ARRAY 0x10 BIT # IEEE 754 half-precision 
-  SIMPLE = SEMANTIC "IEEE 754 single" ARRAY 0x20 BIT # IEEE 754 simple-precision
-  DOUBLE = SEMANTIC "IEEE 754 double" ARRAY 0x40 BIT # IEEE 754 double-precision
-  QUAD   = SEMANTIC "IEEE 754 quad"   ARRAY 0x80 BIT # IEEE 754 quadruple-precision
+  HALF   = SEMANTIC "IEEE 754 half"   UINT16              # IEEE 754 half-precision 
+  SIMPLE = SEMANTIC "IEEE 754 single" UINT32              # IEEE 754 simple-precision
+  DOUBLE = SEMANTIC "IEEE 754 double" UINT64              # IEEE 754 double-precision
+  QUAD   = SEMANTIC "IEEE 754 quad"   ALIGN 0x00 UINT 128 # IEEE 754 quadruple-precision
 ```
 
 #### SET
-A tag do indicate a list of values without repetition and where order is irrelevant.
+A tag to indicate a list of values without repetition and where order is irrelevant.
 ```
-  SET type<T> = SEMANTIC "set" LIST varint<bitsize> type<T>
+  SET varint<bitsize> type<T> = SEMANTIC "set" LIST varint<bitsize> type<T>
 ```
 #### MAP
 A tag do indicate a map of values of one type to values of another type, which is described as a list of pairs containing a mapped value to its related value. The mapped values does not repeat and the order of the pairs are irrelevant.
 
 ```
-  MAP type<K> type <T> = SEMANTIC "map" LIST TUPLE 02 type<K> type <T>
+  MAP varint<bitsize> type<K> type <T> = SEMANTIC "map" LIST varint<bitsize> TUPLE 02 type<K> type <T>
 ```
 
 ####Alignments 
