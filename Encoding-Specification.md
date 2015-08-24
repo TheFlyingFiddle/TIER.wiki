@@ -324,11 +324,13 @@ Some value semantics are very common in programming languages in general. Theref
 #### NULL
 Value associated with the null semantics. Some languages differ between a null value and absence of value (void), therefore this additional tag might be useful to make this distinction.
 
-  NULL = VOID
+```
+  NULL = SEMANTIC "null" VOID
+```
 
 #### Integers
 Tags for all common integers present in many programing languages.
-
+```
    UINT8  = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x08 BIT
    UINT16 = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x10 BIT
    UINT32 = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x20 BIT
@@ -338,41 +340,50 @@ Tags for all common integers present in many programing languages.
    SINT16 = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x10 BIT
    SINT32 = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x20 BIT
    SINT64 = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x40 BIT
-
+```
 #### CHAR, WCHAR
 Tags to indicate characters encoded in a single (UTF8) or two bytes (UTF-16).
-
+```
   CHAR  = SEMANTIC "UTF8" ARRAY 0x08 BIT # interpreted as character
   WCHAR = SEMANTIC "UTF16" ARRAY 02 BYTE # interpreted as wide-character of two-bytes
+```
 
 #### STREAM, STRING, WSTRING
 Tags to indicate byte streams and strings of simple or wide characters.
 
+```
   STREAM  = LIST 0x00 UINT8
   STRING  = LIST 0x00 CHAR
-  WSTRING = LIST 0x00 WCHAR 
+  WSTRING = LIST 0x00 WCHAR
+```
 
 #### VARINTZZ
 A tag to indicate a varint Zig-Zag as described by Google's Protocol Buffers.
 
+```
   VARINTZZ = SEMANTIC "Zig-Zag" VARINT # interpreted as varint zig-zag
+```
 
 #### SIMPLE, DOUBLE, QUAD
 A tag to indicate a real number encoded as in floating-point format defined by IEEE 754 using the native endianess of the platform.
 
+``` 
   SIMPLE = SEMANTIC "IEEE 745 single" ARRAY 0x20 BIT # IEEE 754 simple-precision
   DOUBLE = SEMANTIC "IEEE 745 double" ARRAY 0x40 BIT # IEEE 754 double-precision
   QUAD   = SEMANTIC "IEEE 745 quad"   ARRAY 0x80 BIT # IEEE 754 quadruple-precision
+```
 
 #### SET
 A tag do indicate a list of values without repetition and where order is irrelevant.
+```
   SET type<T> = SEMANTIC "set" LIST varint<bitsize> type<T>
-
+```
 #### MAP
 A tag do indicate a map of values of one type to values of another type, which is described as a list of pairs containing a mapped value to its related value. The mapped values does not repeat and the order of the pairs are irrelevant.
 
+```
   MAP type<K> type <T> = SEMANTIC "map" LIST TUPLE 02 type<K> type <T>
-
+```
 
 
 
