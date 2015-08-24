@@ -411,25 +411,25 @@ A tag to indicate a varint Zig-Zag as described by Google's Protocol Buffers.
 ```
 
 #### Floating point numbers
-A tag to indicate a real number encoded as in floating-point format defined by IEEE 754 using the native endianess of the platform. The Quad type is currently not a required part of the format. It will however likely be required in a future version of the format, thus implementors are recommended to implement it as well. 
+A tag to indicate a real number encoded as in floating-point format defined by IEEE 754 using the native endianess of the platform. The Half tag and Quad tag is currently not a required part of the format. It will however likely be required in a future version of the format, thus implementors are recommended to implement them as well.
 
 ```
-  HALF   = SEMANTIC "IEEE 754 half"   UINT16              # IEEE 754 half-precision 
-  SIMPLE = SEMANTIC "IEEE 754 single" UINT32              # IEEE 754 simple-precision
-  DOUBLE = SEMANTIC "IEEE 754 double" UINT64              # IEEE 754 double-precision
-  QUAD   = SEMANTIC "IEEE 754 quad"   ALIGN 0x00 UINT 128 # IEEE 754 quadruple-precision
+  HALF   = SEMANTIC "half"   UINT16              # IEEE 754 half 
+  SIMPLE = SEMANTIC "single" UINT32              # IEEE 754 simple
+  DOUBLE = SEMANTIC "double" UINT64              # IEEE 754 double
+  QUAD   = SEMANTIC "quad"   ALIGN 0x00 UINT 128 # IEEE 754 quadruple
 ```
 
 #### SET
 A tag to indicate a list of values without repetition and where order is irrelevant.
 ```
-  SET varint<bitsize> type<T> = SEMANTIC "set" LIST varint<bitsize> type<T>
+SET varint<bitsz> type<T> = SEMANTIC "set" LIST varint<bitsz> type<T>
 ```
 #### MAP
 A tag do indicate a map of values of one type to values of another type, which is described as a list of pairs containing a mapped value to its related value. The mapped values does not repeat and the order of the pairs are irrelevant.
 
 ```
-  MAP varint<bitsize> type<K> type <T> = SEMANTIC "map" LIST varint<bitsize> TUPLE 02 type<K> type <T>
+  MAP varint<bitsz> type<K> type <T> = SEMANTIC "map" LIST varint<bitsz> TUPLE 02 type<K> type <T>
 ```
 
 ####Alignments 
