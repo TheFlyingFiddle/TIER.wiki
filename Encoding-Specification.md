@@ -124,10 +124,10 @@ The ALIGN tag has a special relationship to tags that work on the bit level. The
              0x??
              0x0F -- value 15 aligned to 0x04 relative to the stream
 
-  Value    = false true false true false true
-  Metadata = BIT BIT BIT BIT BIT ALIGN 0x00 BIT
-  Encoded  = 0x0A 
-             0x01 -- ALIGN 0x00 increments stream byte position
+  Value    = 15 13
+  Metadata = UINT 0x04 ALIGN 0x00 UINT 0x04
+  Encoded  = 0x0F -- uint4<15> 
+             0x0D -- ALIGN 0x00 increments stream byte position
 ```
 
 #### LIST
@@ -166,7 +166,7 @@ Encoded : varint<N> T<item1> ... T<itemN>
              0x0A    -- uint1<1> uint1<0> uint1<1> uint1<0> uint1<1>
 
   Value    = {1, 0, 1, 0, 1}
-  Metadata = LIST 0x10 BIT
+  Metadata = LIST 0x10 UINT 0x01
   Encoded  = 0x00 0x05 -- uint16<N=5>
              0x0A    -- uint1<1> uint1<0> uint1<1> uint1<0> uint1<1>
 ```
