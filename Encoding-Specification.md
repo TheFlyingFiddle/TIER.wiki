@@ -74,7 +74,7 @@ This tag indicates that the data encoded represents an unsigned numeric integer 
 
   Value    = 10
   Metadata = UINT 0x04 -- unsigned 4-bit integer  [0 .. 0xF]
-  Encoded  = 0xA       -- only four bits have been written to this first byte in the stream.   
+  Encoded  = 0xA       -- only four bits have been written 
 ```
 
 #### SINT
