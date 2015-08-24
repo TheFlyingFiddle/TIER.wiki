@@ -1,7 +1,5 @@
 # Encoding Format
 
-##This is no longer valid. In the coming weeks this will be updated to reflect new tags and items in the metadata. 
-
 This document contains the full specification of the typed binary format TIER. This specification contains the purpose of the format, precise binary layout and example encodings. 
 
 The TIER format is split into two different domains: structural data and metatype data.
