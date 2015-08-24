@@ -16,9 +16,11 @@ In the remaining of this text we will describe each 'metadata' tag defined and h
 ### Notation Adopted
 Tag values are represented in capital letters, like VOID, BIT, VARINT. However they are only a byte containing a small number. Other values are represented in the form 'type<value>', where 'type' indicates the type of the value and 'value' a textual representation of the value. For example:
 
+```
 123 encoded as a Varint: varint<123>
 "text" encoded as String: string<"text">
 true encoded as Boolean: boolean<true>
+```
 
 ### Structural Tags
 This first set of tags are mainly used to describe the structure of the data encoded, however they can also imply a default semantic for the data. Such default semantic should be considered carefully to define how values described by these tags are mapped to the concepts of the application programming language. After the description of each tag we present a schema indicating the use of the tag and how the values encoded with them are structured in the encoded stream.
