@@ -26,24 +26,6 @@ This first set of tags are mainly used to describe the structure of the data enc
 #### VOID
 This tag indicates that the data encoded does not occupy any space, that is, the encoding is empty. Usually this tag is used to describe data that has only one possible value, like 'nil' in Lua.
 
-#### BIT
-This tag indicates that the data encoded occupies at least one bit and at most a whole byte. Ideally, values encoded consecutively with this tag can be combined into a single byte or a sequence of them. This packing of multiple 'bit' data in a single byte might present some difficulties in the implementation. If that's the case this tag might not be considered in the protocol.
-
-##### Examples:
-```
-  Value    = true
-  Metadata = BIT
-  Encoded  = 0x01
-
-  Value    = false true false true false
-  Metadata = BIT BIT BIT BIT BIT
-  Encoded  = 0x0A
-
-  Value    = true false true false true false true false true
-  Metadata = BIT BIT BIT BIT BIT BIT BIT BIT
-  Encoded  = 0xAA 0x01
-```
-
 #### VARINT
 This tag indicates that the data is a number encoded as defined by Google's Protocol Buffer Unsigned VarInt.
 The VARINT tag has an implicit alignment of ALIGN 0x00. (see the ALIGN tag for details) 
@@ -71,15 +53,57 @@ The VARINT tag has an implicit alignment of ALIGN 0x00. (see the ALIGN tag for d
   Encoded  = 0x80 0x02 
 ```
 
+#### UINT 
+This tag indicates that the data encoded represents an unsigned numeric integer value. The UINT tag is directly followed with how many bits is used by the numeric value. 
+
+```
+  UINT varint<bitsize>
+```
+
+##### Examples:
+```
+  Value    = 15
+  Metadata = UINT 0x08 -- unsigned 8-bit integer  [0 .. 0xFF]
+  Encoded  = 0x0F
+
+  Value    = 24
+  Metadata = UINT 0x10 -- unsigned 16-bit integer [0 .. 0xFFFF]
+  Encoded  = 0x18 0x00
+
+  Value    = 10
+  Metadata = UINT 0x04 -- unsigned 4-bit integer  [0 .. 0xF]
+  Encoded  = 0xA       -- only four bits have been written to this first byte in the stream.   
+```
+
+#### SINT
+
+This tag indicates that the data encoded represents an signed numeric integer value. The SINT tag is directly followed with how many bits is used by the numeric value. Signed numbers are stored in two's complement format. 
+
+```
+  SINT varint<bitsize>
+```
+
+##### Examples:
+```
+  Value    = -1
+  Metadata = SINT 0x08 -- signed 8-bit integer [-128, 127]
+  Encoded  = 0x80
+
+  Value    = 10
+  Metadata = SINT 0x08 -- signed 8-bit integer [-128, 127]
+  Encoded  = 0x0A
+
+```
+
 ### ALIGN
 This tag indicates that the data is encoded with an alignment. The alignment is relative to the start of the stream and not absolute alignment, thus it is not guaranteed that the alignment specified with this tag is the absolute alignment. Applications must take this in-mind when creating TIER streams with alignment. It is not required to pad a stream with any particular value.
 
-The ALIGN tag has a special relationship to the BIT tag. If a number of bits have been written that is not divisible with 8 then ALIGN will zero the remaining bits in the current byte and move the stream one byte position forward. In effect this means that during encoding some bits are simply not written to and during decoding some bits are not read. 
-
 ```
-Metadata: ALIGN varint<size> type<T>
+Metadata: ALIGN varint<alignment> type<T>
 Encoded:  stream<padding> T<value>
 ```
+
+The ALIGN tag has a special relationship to tags that work on the bit level. These tags can potentially make the stream fall outside of byte alignment. For example UINT 0x06 will only use 6 out of the 8 bits that a byte contains. If this is the case implementations must skip the two unused bytes that are left in the byte and align from the next byte position in the stream. That is the align tag ensures that it's both bit aligned to at least 8 and byte aligned to the specified alignment. Thus ```ALIGN 0x00 type<T>``` ensures that we are bit aligned. 
 
 #### Examples
 ```
@@ -326,8 +350,15 @@ Value associated with the null semantics. Some languages differ between a null v
   NULL = SEMANTIC "null" VOID
 ```
 
+#### BOOLEAN
+This tag represents a true or false value and is stored in a single byte. 
+```
+  BOOLEAN = SEMANTIC "boolean" ARRAY 0x08 BIT
+```
+
 #### Integers
-Tags for all common integers present in many programing languages.
+Tags for all common integers present in many programing languages. These integers use the native endianess of the platform. 
+
 ```
    UINT8  = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x08 BIT
    UINT16 = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x10 BIT
@@ -362,13 +393,14 @@ A tag to indicate a varint Zig-Zag as described by Google's Protocol Buffers.
   VARINTZZ = SEMANTIC "Zig-Zag" VARINT # interpreted as varint zig-zag
 ```
 
-#### SIMPLE, DOUBLE, QUAD
+#### Floating point numbers
 A tag to indicate a real number encoded as in floating-point format defined by IEEE 754 using the native endianess of the platform.
 
-``` 
-  SIMPLE = SEMANTIC "IEEE 745 single" ARRAY 0x20 BIT # IEEE 754 simple-precision
-  DOUBLE = SEMANTIC "IEEE 745 double" ARRAY 0x40 BIT # IEEE 754 double-precision
-  QUAD   = SEMANTIC "IEEE 745 quad"   ARRAY 0x80 BIT # IEEE 754 quadruple-precision
+```
+  HALF   = SEMANTIC "IEEE 754 half"   ARRAY 0x10 BIT # IEEE 754 half-precision 
+  SIMPLE = SEMANTIC "IEEE 754 single" ARRAY 0x20 BIT # IEEE 754 simple-precision
+  DOUBLE = SEMANTIC "IEEE 754 double" ARRAY 0x40 BIT # IEEE 754 double-precision
+  QUAD   = SEMANTIC "IEEE 754 quad"   ARRAY 0x80 BIT # IEEE 754 quadruple-precision
 ```
 
 #### SET
@@ -383,6 +415,14 @@ A tag do indicate a map of values of one type to values of another type, which i
   MAP type<K> type <T> = SEMANTIC "map" LIST TUPLE 02 type<K> type <T>
 ```
 
+####Alignments 
+There are some tags for common alignments.
+```
+  ALIGN1 type<T> = ALIGN 0x01 type<T>
+  ALIGN2 type<T> = ALIGN 0x02 type<T>
+  ALIGN4 type<T> = ALIGN 0x04 type<T>
+  ALIGN8 type<T> = ALIGN 0x08 type<T>
+``` 
 
 
 
@@ -395,4 +435,3 @@ A tag do indicate a map of values of one type to values of another type, which i
 
 
   
-
