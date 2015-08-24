@@ -302,7 +302,7 @@ Encoded : varint<length> T<value>
 The second set of tags are the ones used to associate additional semantics to the type. This additional semantic might indicate a language or application specific concept (like a class) that shall realize the decoded value. For example we shall describe a two new types with structure 'tag<list> tag<varint>' but one must describe a table of Lua containing integer numbers and the other 'userdata' of Lua containing a C array of 'long'. This additional semantic should be described in each type representation. To do such we will use the tags described in this section.
 
 #### SEMANTIC
-This tag indicates that the data encoded is associated with additional semantics indicated by a id encoded as stream encoded just after the tag. The actual type of the encoded type is described after this stream.
+This tag indicates that the data encoded is associated with additional semantics indicated by a id encoded as stream encoded just after the tag. The actual type of the encoded type is described after this stream. A stream in this context is a varint length field followed by a string of bytes. 
 
 ```
 Metadata: SEMANTIC stream<ID> type<T>
@@ -313,7 +313,7 @@ Encoded : T<value>
 
 All tag values larger than 127 (varint of 2 bytes) indicates that the data encoded is associated with additional semantics indicated by the tag value. The actual type of the encoded type is described after this stream.
 
-The purpose of this tag is similar to 'tag<semantic>' but are inteded for domain-specific extentions to this specification.
+The purpose of this tag is similar to 'tag<semantic>' but are intended for domain-specific extensions to this specification.
 
 Metadata: varint< N>127 > type<T>
 Encoded : T<value>
@@ -326,121 +326,52 @@ Value associated with the null semantics. Some languages differ between a null v
 
   NULL = VOID
 
-#### BYTE
-A tag to indicate an integer encoded in binary form in a pack of 8 bits.
+#### Integers
+Tags for all common integers present in many programing languages.
 
-  BYTE = ARRAY 08 BIT # intepreted as an octet instead of a array of bits.
+   UINT8  = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x08 BIT
+   UINT16 = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x10 BIT
+   UINT32 = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x20 BIT
+   UINT64 = SEMANTIC "unsigned integer" ALIGN 0x00 ARRAY 0x40 BIT
+   
+   SINT8  = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x08 BIT
+   SINT16 = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x10 BIT
+   SINT32 = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x20 BIT
+   SINT64 = SEMANTIC "signed integer" ALIGN 0x00 ARRAY 0x40 BIT
 
 #### CHAR, WCHAR
-Tags to indicate characters encoded in a single (ASCII) or two bytes (UTF-16) using the native charset of the platform.
+Tags to indicate characters encoded in a single (UTF8) or two bytes (UTF-16).
 
-  CHAR  = BYTE          # interpreted as character
-  WCHAR = ARRAY 02 BYTE # interpreted as wide-character of two-bytes
+  CHAR  = SEMANTIC "UTF8" ARRAY 0x08 BIT # interpreted as character
+  WCHAR = SEMANTIC "UTF16" ARRAY 02 BYTE # interpreted as wide-character of two-bytes
 
 #### STREAM, STRING, WSTRING
 Tags to indicate byte streams and strings of simple or wide characters.
 
-  STREAM  = LIST BYTE
-  STRING  = LIST CHAR
-  WSTRING = LIST WCHAR 
-
-#### UINT16, UINT32, UINT64
-A tag to indicate an integer encoded in binary form in multiple bytes using the native endianess of the platform.
-
-  UINT16 = ARRAY 02 BYTE # interpreted as unsigned integer
-  UINT32 = ARRAY 04 BYTE # interpreted as unsigned integer
-  UINT64 = ARRAY 08 BYTE # interpreted as unsigned integer
-
-#### SINT16, SINT32, SINT64
-A tag to indicate a signed integer encoded in binary form (two's complement) in multiple bytes using the native endianess of the platform.
-
-  SINT16 = ARRAY 02 BYTE # interpreted as signed integer
-  SINT32 = ARRAY 04 BYTE # interpreted as signed integer
-  SINT64 = ARRAY 08 BYTE # interpreted as signed integer
+  STREAM  = LIST 0x00 UINT8
+  STRING  = LIST 0x00 CHAR
+  WSTRING = LIST 0x00 WCHAR 
 
 #### VARINTZZ
 A tag to indicate a varint Zig-Zag as described by Google's Protocol Buffers.
 
-  VARINTZZ = VARINT # interpreted as varint zig-zag
+  VARINTZZ = SEMANTIC "Zig-Zag" VARINT # interpreted as varint zig-zag
 
 #### SIMPLE, DOUBLE, QUAD
 A tag to indicate a real number encoded as in floating-point format defined by IEEE 754 using the native endianess of the platform.
 
-  SIMPLE = ARRAY 04 byte # IEEE 754 simple-precision
-  DOUBLE = ARRAY 08 byte # IEEE 754 double-precision
-  QUAD   = ARRAY 10 byte # IEEE 754 quadruple-precision
-
-#### TIME, DATE
-Some good format to represent time and dates?
-
-  TIME = ???
-  DATE = ???
+  SIMPLE = SEMANTIC "IEEE 745 single" ARRAY 0x20 BIT # IEEE 754 simple-precision
+  DOUBLE = SEMANTIC "IEEE 745 double" ARRAY 0x40 BIT # IEEE 754 double-precision
+  QUAD   = SEMANTIC "IEEE 745 quad"   ARRAY 0x80 BIT # IEEE 754 quadruple-precision
 
 #### SET
 A tag do indicate a list of values without repetition and where order is irrelevant.
-  SET type<T> = LIST type<T>
+  SET type<T> = SEMANTIC "set" LIST varint<bitsize> type<T>
 
 #### MAP
 A tag do indicate a map of values of one type to values of another type, which is described as a list of pairs containing a mapped value to its related value. The mapped values does not repeat and the order of the pairs are irrelevant.
 
-  MAP type<K> type <T> = LIST TUPLE 02 type<K> type <T>
-
-
-##Stream Representation
-Disclaimer: Subject to change.
-
-To get an understanding of how the encoded format looks in a bytestream we will show an example. Here we use a stream containing 3 diffrent messages. 
-
- 1. MetaA: LIST VARINT - List of integers
- 2. MetaB: TUPLE 02 STRING STRING - Tuple consisting of two strings.
- 3. MetaC: MAP STRING VARINT      - Map from string to integer
-
-When encoding this in a stream the stream will look as follows. 
-
-```
-[MetaA][List of varints data][MetaB][Tuple of strings][MetaC][map from strings to ints]
-```
-Each message is disconnected from the preceding message. That is each message is in it's own scope. This scope affects all OJBECT and TYPEREF tags. It is not possible to share objects or type information between messages. In the case where this is prefereable all messages that share typing information and/objects should be packed together into a single message and sent as such. To do that simply pack the messages into a tuple. This would look as what follows.
-
-MetaD: Tuple 03 MetaA MetaB MetaC 
-
-Having this joined type the message stream is transforms to the following: 
-
-````
-[MetaD][List of varints][tuple of strings][map from string to int]
-````
-##Structural and Semantically compatable
-We make a distinction between structural compatability and semanticall compatability. It is possible for a message to be structurally compatable but not semantically compatable and vice verse. To highlight what is meant by structural and semantically compatable messages a few examples are given:
-
- A. [Tuple 02 INT32 INT32][0 1] 
- B. [Tuple 02 INT32 INT32][2 2]
- C. [Tuple 02 SEMANTIC "x" INT32 SEMANTIC "y" INT32][0 1]
- D. [Tuple 03 INT32 INT32 INT32][0 1 2]
-
-Looking at these messages they have the following compatability. A is structurally compatable with B and C, however it is only semanticaly compatible with C. B is simmilar to A. C is structurally compatable with A and B but not semantically equivalent. D is neither structurally compatable nor semantically compatible with A,B or C.
-
-Looksing at the examples it's clear that for two message to be both structurally and semantically compatible they must have the exact same metadata. This has some nice properties, typechecking between two messages can be performed by doing a singe memcmp between the metadata in the messages. 
-
-Data that is structurally but not semanticaly compatible can at this time not be used together. However it could possibly be usefull to be able to perform a sort of casting between metadata that only differs in semantical compatability. Follows is an example of this:
-
-Application A:
-MetaA0: SEMANTIC "sorted" LIST VARINT
-
-Application B:
-MetaB0: SEMANTIC "sorted" LIST VARINT
-
-Application C:
-MetaC0: LIST VARINT
-
-
-Lets assume that application A,B and C are nodes in a distrubuted network. They communicate using messages using their respective meta message data. Application A and B process the incomming data with the assuption that it will be sorted. Hence the semantic "sorted" tag. However application C can process any list sorted or not. One could make the case that when MetaA0 or MetaB0 are sent to application C that application C should simply be able to ignore the semantic "sorted" tag and process the list sent. This is essentialy a form of upcasting. A tag without semantics can be seen as a more general interpretation and one could argue that upcasting should be allowed. Currently no implicit upcasting is planned to be implemented but in the future there is the possibility of an explicit casting mechanism. 
-
-
-
-
-
-
-
+  MAP type<K> type <T> = SEMANTIC "map" LIST TUPLE 02 type<K> type <T>
 
 
 
@@ -455,5 +386,4 @@ Lets assume that application A,B and C are nodes in a distrubuted network. They 
 
 
   
-
 
