@@ -441,11 +441,72 @@ There are some tags for common alignments.
   ALIGN8 type<T> = ALIGN 0x08 type<T>
 ``` 
 
+###Typed Stream Layout
 
+It important for tier applications to be able to parse any typed tier stream without having previous knowledge of the contents contained in the stream. This section specifies how the stream should be laid out in memory to make this possible. 
 
+The basic layout for encoding N different application values is the following:
 
+```
+------------------------------------------------------------------------------------------------------------
+| METADATA-0 | ENCODED VALUE-0 | METADATA-1 | ENCODED VALUE-1 | ... | METADATA-(N-1) | ENCODED VALUE-(N-1) |
+------------------------------------------------------------------------------------------------------------
+``` 
 
+Here `METADATA-M` represents the type information for the `ENCODED VALUE-M`. The metadata must fully capture the structure of the encoded values. 
 
+**EXAMPLE**
+
+```
+  Value0    = 32
+  Metadata0 = UINT8
+  
+  Value1    = { 10, true } 
+  Metadata1 = TUPLE 02 SINT8 BOOLEAN
+
+  Stream    = 0x1c -- UINT8
+              0x20 -- 32 in hex
+              0x0c -- TUPLE 
+              0x02 -- tuple has 2 items
+              0x20 -- SINT8
+              0x1b -- BOOLEAN
+              0x0A -- 10 in hex
+              0x01 -- true
+```
+
+As we can see from the example the metadata is interleaved with the encoded data in the stream. Thus if you are only interested in the typing information in the stream you typically have to parse the entire stream. However, it is possible to place all metadata at the beginning of the stream by wrapping all encoded values in a tuple. If this is done only the first part of the stream needs to be checked to extract the metadata. However it is legal to append extra encoded values to the end of such a stream so there are no guarantees that just interpreting the first part of the stream will provide all the typing information in the stream. 
+
+**Example**
+```
+  --An example showing how you can wrap metadata in a tuple 
+  --to place all metadata at the beginning of the stream. 
+  Value0    = 32
+  Metadata0 = UINT8
+  
+  Value1    = { 10, true } 
+  Metadata1 = TUPLE 02 SINT8 BOOLEAN
+  
+  Value2    = -1 
+  Metadata2 = SINT8
+
+  MetadataTuple = TUPLE 03 
+                      UINT8 
+                      TUPLE 02 SINT8 BOOLEAN
+                      SINT8
+  
+  Stream = 0x0C   -- TUPLE
+           0x03   -- wrapping 3 values
+           0x1C   -- UINT8
+           0x0C   -- TUPLE
+           0x02   -- tuple length
+           0x20   -- SINT8
+           0x1b   -- BOOLEAN
+           0x20   -- SINT8   
+           0x20   -- 32 in hex (uint8)
+           0x0a   -- 10 in hex (sint8)
+           0x01   -- true (boolean)
+           0x80   -- -1 in hex (sint8) 
+```
 
 
 
