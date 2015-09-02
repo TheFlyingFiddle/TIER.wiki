@@ -28,9 +28,21 @@ This first set of tags are mainly used to describe the structure of the data enc
 #### VOID
 This tag indicates that the data encoded does not occupy any space, that is, the encoding is empty. Usually this tag is used to describe data that has only one possible value, like 'nil' in Lua.
 
+```
+Tag: VOID == 0x00
+Metadata: VOID
+Encoded: nothing 
+``` 
+
 #### VARINT
 This tag indicates that the data is a number encoded as defined by Google's Protocol Buffer Unsigned VarInt.
 The VARINT tag has an implicit alignment of ALIGN 0x00. (see the ALIGN tag for details) 
+
+```
+Tag: VARINT == 0x02 
+Metadata: VARINT 
+Encoded: varint<value> 
+```
 
 ##### Examples:
 ```
@@ -59,7 +71,9 @@ The VARINT tag has an implicit alignment of ALIGN 0x00. (see the ALIGN tag for d
 This tag indicates that the data encoded represents an unsigned numeric integer value. The UINT tag is directly followed with how many bits is used by the numeric value. Applications are required to support all bit values up to 64-bit numbers.
 
 ```
-  UINT varint<bitsize>
+  Tag: UINT == 0x09
+  Metadata: UINT varint<bitsize>
+  Encoded:  uint(bitsize)<value>
 ```
 
 ##### Examples:
@@ -82,7 +96,10 @@ This tag indicates that the data encoded represents an unsigned numeric integer 
 This tag indicates that the data encoded represents an signed numeric integer value. The SINT tag is directly followed with how many bits is used by the numeric value. Signed numbers are stored in two's complement format. 
 
 ```
-  SINT varint<bitsize>
+  --Tag value
+  Tag:      SINT == 0x0a
+  Metadata: SINT varint<bitsize>
+  Encoded:  sint(bitsize)<value>
 ```
 
 ##### Examples:
@@ -101,6 +118,7 @@ This tag indicates that the data encoded represents an signed numeric integer va
 This tag indicates that the data is encoded with an alignment. The alignment is relative to the start of the stream and not absolute alignment, thus it is not guaranteed that the alignment specified with this tag is the absolute alignment. Applications must take this in-mind when creating TIER streams with alignment. It is not required to pad a stream with any particular value.
 
 ```
+Tag:      ALIGN == 0x11
 Metadata: ALIGN varint<alignment> type<T>
 Encoded:  stream<padding> T<value>
 ```
@@ -134,6 +152,7 @@ The ALIGN tag has a special relationship to tags that work on the bit level. The
 This tag indicates that the data is encoded as a sequence of a variable number of values the same type preceded by a numeric length value. The number of bits of the numeric value is included in the metadata. If the number of bits to use is 0x00 then a varint value is used to store the length. 
 
 ```
+Tag:      LIST == 0x0e
 Metadata: LIST varint<bitsize> type<T>
 Encoded : varint<N> T<item1> ... T<itemN>
 ```
@@ -175,6 +194,7 @@ Encoded : varint<N> T<item1> ... T<itemN>
 This tag indicates that the data is encoded as a sequence of a predefined and fixed number of values of a same type. This fixed number of values is encoded as a varint just after the tag. The type of these values must be described immediately after the varint.
 
 ```
+Tag:      ARRAY == 0x0b
 Metadata: ARRAY varint<N> type<T>
 Encoded : T<item1> ... T<itemN>
 ```
@@ -197,6 +217,7 @@ Encoded : T<item1> ... T<itemN>
 This tag indicates that the data is encoded as a sequence of values, each of a predefined type. The number of these predefined types must be described immediately after the tag as a varint. And immediately after must be description of these types in the order the encoded data must be encoded.
 
 ```
+Tag:      TUPLE == 0x0c
 Metadata: TUPLE varint<N> type<T1> ... type<TN>
 Encoded : T1<item1> ... TN<itemN>
 ```
@@ -213,6 +234,7 @@ Encoded : T1<item1> ... TN<itemN>
 This tag indicates that the data is encoded as a value from a list of predefined types. The encoded value is preceded by a numeric value indicating with which type from the list it was encoded. What kind of numeric value is used depends on a bitsize parameter that directly after the union tag. This is followed by the number of distinct types in the list of predefined types. Followed by the predefined types. It is not a requirement that Unions be lexicographically ordered. Thus unions that encode the same set of types can differ from each other and are then not compatible. Having lexicographically ordered unions might become a requirement in a future version of TIER so if possible implementers are recommended to order their unions in lexicographical order. 
 
 ```
+Tag:      UNION == 0x0d
 Metadata: UNION varint<bitsize> varint<X> type<T1> ... type<TN>
 Encoded : varint<X> type<TX> or uint_bitsize<X> type<TX>  # X = [0..N-1]
 ```
@@ -237,6 +259,16 @@ Encoded : varint<X> type<TX> or uint_bitsize<X> type<TX>  # X = [0..N-1]
 #### TYPE and TYPEREF
 TYPE tag indicates that the data encoded is a type description formed by the tags described here. TYPEREF tag does not describe an decoded data, it only indicates that the type of the encoded data was previously described in the same type description. It is followed by a varint indicating the negative offset (in bytes) to the description of the type, as zero being the byte just before the tag.
 
+```
+Tag:      TYPE == 0x06
+Metadata: TYPE
+Encoded:  a metadata type
+
+Tag:      TYPEREF == 0x07
+Metadata: TYPEREF varint<byteoffset>
+Encoded:  encoded value of the type typeref points to 
+```
+
 ##### Examples:
 ```
   Value    = "union LinkedListNode { LinkedListNode, void };"
@@ -251,6 +283,7 @@ TYPE tag indicates that the data encoded is a type description formed by the tag
 This tag indicates that the data is encoded preceded by the description of its type.
 
 ```
+Tag:      DYNAMIC == 0x08
 Metadata: DYNAMIC
 Encoded : type<T> T<value>
 ```
@@ -284,6 +317,7 @@ This tag indicates that the encoded data has a unique identity of its own (selfn
 The value is encoded as a varint indicating if the value is encoded for the very first time in the stream (varint is 0) or if the value is reappearing. In the latter case the varint is a negative offset to the first byte of the first (and only) serialization of the value.
 
 ```
+Tag:      OBJECT == 0x12
 Metadata: OBJECT type<T>
 Encoded : varint<offset> (offset == 0 ? T<value> : <empty>)
 ```
@@ -305,6 +339,7 @@ Encoded : varint<offset> (offset == 0 ? T<value> : <empty>)
 This tag indicates that the data is encoded preceded by a varint containing the size of the encoded representation of the data. Data encoded this way can be ignored or partially decoded without compromising the decoding of the remainder of the stream. The tag is followed by the description of the type of the data encoded.
 
 ```
+Tag:      EMBEDDED == 0x13
 Metadata: EMBEDDED type<T>
 Encoded : varint<length> T<value>
 ```
@@ -329,6 +364,7 @@ The second set of tags are the ones used to associate additional semantics to th
 This tag indicates that the data encoded is associated with additional semantics indicated by a id encoded as stream encoded just after the tag. The actual type of the encoded type is described after this stream. A stream in this context is a varint length field followed by a string of bytes. 
 
 ```
+Tag:      SEMANTIC 0x14
 Metadata: SEMANTIC stream<ID> type<T>
 Encoded : T<value>
 ```  
@@ -339,8 +375,10 @@ All tag values larger than 127 (varint of 2 bytes) indicates that the data encod
 
 The purpose of this tag is similar to 'tag<semantic>' but are intended for domain-specific extensions to this specification.
 
+```
 Metadata: varint< N>127 > type<T>
 Encoded : T<value>
+```
 
 ### Abbreviation Tags
 Some value semantics are very common in programming languages in general. Therefore we define some abbreviation for usual semantics associated with common structure used to represent them.
@@ -348,44 +386,58 @@ Some value semantics are very common in programming languages in general. Theref
 #### NULL
 Value associated with the null semantics. Some languages differ between a null value and absence of value (void), therefore this additional tag might be useful to make this distinction.
 
-```
-  NULL = SEMANTIC "null" VOID
+``` 
+  Tag:      NULL == 0x01
+  Metadata: NULL = SEMANTIC "null" VOID
 ```
 
 #### BOOLEAN
 This tag represents a true or false value and is stored in a single byte. The value 0x00 is used for false and the value 0x01 is used for true. 
 
 ```
-  BOOLEAN = SEMANTIC "boolean" UINT 0x08 
+  Tag:      BOOLEAN == 0x1b
+  Metadata: BOOLEAN = SEMANTIC "boolean" UINT 0x08 
 ```
 
 #### SIGN
 This tag represents a single bit encoded value. If the bit is 1 the value represents a positive sign, and if the value is 0 the value represents a negative sign value. 
 
 ```
- SIGN = SEMANTIC "sign" UINT 0x01
+  Tag:      SIGN == 0x16
+  Metadata: SIGN = SEMANTIC "sign" UINT 0x01
 ```
 
 #### FLAG
 This tag represents a single bit boolean value. If the bit is 1 the value is true, if the bit is 0 the value is false. 
 
 ```
- FLAG = SEMANTIC "flag" UINT 0x01 
+  Tag:      FLAG == 0x15
+  Metadata: FLAG = SEMANTIC "flag" UINT 0x01 
 ```
 
 #### Integers
 Tags for all common integers present in many programing languages. These integers use the native endianess of the platform. 
 
 ```
-   UINT8  = ALIGN 0x00 UINT 0x08
-   UINT16 = ALIGN 0x00 UINT 0x10
-   UINT32 = ALIGN 0x00 UINT 0x20
-   UINT64 = ALIGN 0x00 UINT 0x40
-   
-   SINT8  = ALIGN 0x00 SINT 0x08
-   SINT16 = ALIGN 0x00 SINT 0x10
-   SINT32 = ALIGN 0x00 SINT 0x20
-   SINT64 = ALIGN 0x00 SINT 0x40
+ Tag:      UINT8  == 0x1c
+           UINT8  = ALIGN 0x00 UINT 0x08
+ 
+ Tag:      UINT16 == 0x1d
+           UINT16 = ALIGN 0x00 UINT 0x10
+ 
+ Tag:      UINT32 == 0x1e
+           UINT32 = ALIGN 0x00 UINT 0x20
+ Tag:      UINT64 == 0x1f
+           UINT64 = ALIGN 0x00 UINT 0x40
+ 
+ Tag:      SINT8 == 0x20
+           SINT8  = ALIGN 0x00 SINT 0x08
+ Tag:      SINT16 == 0x21
+           SINT16 = ALIGN 0x00 SINT 0x10
+ Tag:      SINT32 == 0x22
+           SINT32 = ALIGN 0x00 SINT 0x20
+ Tag:      SINT64 == 0x23
+           SINT64 = ALIGN 0x00 SINT 0x40
 ```
 #### CHAR, WCHAR
 Tags to indicate characters encoded in a single (UTF8) or two bytes (UTF-16).
@@ -453,7 +505,23 @@ The basic layout for encoding N different application values is the following:
 ------------------------------------------------------------------------------------------------------------
 ``` 
 
-Here `METADATA-M` represents the type information for the `ENCODED VALUE-M`. The metadata must fully capture the structure of the encoded values. 
+Here `METADATA-M` represents the type information for the `ENCODED VALUE-M`. The metadata must fully capture the structure of the encoded values. The metadata for the top level aggregate type is a little different from the encoding raw metadata tag structure. Specifically after the first byte that identifies the top level aggregate collection is a varint that indicates the length of that top level collection. That is the structure is `AGGREGATE_TYPE_TAG varint<length> AGGREGATE_MEMBERS`.
+
+**Example** 
+```
+  --This is an example of diffrent metadata encodings
+  Metadata = TUPLE 02 VARINT BOOLEAN
+  Encoded  = 0x0c -- TUPLE 
+             0x03 -- tuple length
+             0x02 -- tuple members 
+             0x02 -- VARINT
+             0x1b -- BOOLEAN
+ 
+  Metadata = ALIGN 0x00 VARINT
+  
+
+```
+
 
 **EXAMPLE**
 
@@ -466,7 +534,8 @@ Here `METADATA-M` represents the type information for the `ENCODED VALUE-M`. The
 
   Stream    = 0x1c -- UINT8
               0x20 -- 32 in hex
-              0x0c -- TUPLE 
+              0x0c -- TUPLE
+              0x03 -- The tuple metadata members are 3 in length. 
               0x02 -- tuple has 2 items
               0x20 -- SINT8
               0x1b -- BOOLEAN
@@ -495,6 +564,7 @@ As we can see from the example the metadata is interleaved with the encoded data
                       SINT8
   
   Stream = 0x0C   -- TUPLE
+           0x07   -- metatype length
            0x03   -- wrapping 3 values
            0x1C   -- UINT8
            0x0C   -- TUPLE
