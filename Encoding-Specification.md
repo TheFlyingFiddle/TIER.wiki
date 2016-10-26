@@ -500,12 +500,11 @@ It important for tier applications to be able to parse any typed tier stream wit
 The basic layout for encoding N different application values is the following:
 
 ```
-------------------------------------------------------------------------------------------------------------
-| METADATA-0 | ENCODED VALUE-0 | METADATA-1 | ENCODED VALUE-1 | ... | METADATA-(N-1) | ENCODED VALUE-(N-1) |
-------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------
+| MSIZE-0 | METADATA-0 | ENCODED VALUE-0 | ... | MSIZE-(N-1) | METADATA-(N-1) | ENCODED VALUE-(N-1) |
+-----------------------------------------------------------------------------------------------------
 ``` 
-
-Here `METADATA-M` represents the type information for the `ENCODED VALUE-M`. The metadata must fully capture the structure of the encoded values. The metadata for the top level aggregate type is a little different from the encoding raw metadata tag structure. Specifically after the first byte that identifies the top level aggregate collection is a varint that indicates the length of that top level collection. That is the structure is `AGGREGATE_TYPE_TAG varint<length> AGGREGATE_MEMBERS`.
+Here `MSIZE-M´ is a varint encoded length that represents the size of metadata for the `Mth´ message. `METADATA-M´ represents the metadata for the message and `ENCODED VALUE-M´ is the actual encoded data for the message. 
 
 **Example** 
 ```
