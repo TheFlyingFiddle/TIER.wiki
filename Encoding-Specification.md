@@ -504,7 +504,7 @@ The basic layout for encoding N different application values is the following:
 | MSIZE-0 | METADATA-0 | ENCODED VALUE-0 | ... | MSIZE-(N-1) | METADATA-(N-1) | ENCODED VALUE-(N-1) |
 -----------------------------------------------------------------------------------------------------
 ``` 
-Here `MSIZE-M´ is a varint encoded length that represents the size of metadata for the `Mth´ message. `METADATA-M´ represents the metadata for the message and `ENCODED VALUE-M´ is the actual encoded data for the message. 
+Here `MSIZE-M` is a varint encoded length that represents the size of metadata for the `Mth` message. `METADATA-M` represents the metadata for the message and `ENCODED VALUE-M` is the actual encoded data for the message. 
 
 **Example** 
 ```
