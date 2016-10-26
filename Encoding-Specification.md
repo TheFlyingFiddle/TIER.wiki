@@ -531,10 +531,11 @@ Here `MSIZE-M` is a varint encoded length that represents the size of metadata f
   Value1    = { 10, true } 
   Metadata1 = TUPLE 02 SINT8 BOOLEAN
 
-  Stream    = 0x1c -- UINT8
+  Stream    = 0x01 -- Size of Metadata0
+              0x1c -- UINT8
               0x20 -- 32 in hex
+              0x04 -- Size of Metadata1
               0x0c -- TUPLE
-              0x03 -- The tuple metadata members are 3 in length. 
               0x02 -- tuple has 2 items
               0x20 -- SINT8
               0x1b -- BOOLEAN
@@ -562,8 +563,8 @@ As we can see from the example the metadata is interleaved with the encoded data
                       TUPLE 02 SINT8 BOOLEAN
                       SINT8
   
-  Stream = 0x0C   -- TUPLE
-           0x07   -- metatype length
+  Stream = 0x08   -- Size of MetadataTuple
+           0x0C   -- TUPLE
            0x03   -- wrapping 3 values
            0x1C   -- UINT8
            0x0C   -- TUPLE
