@@ -38,8 +38,7 @@ assert(book.author == "Roberto Ierusalimschy")
 assert(book.pages  == 366)
 ```
 
-The example encodes a book description into the file "EncodingHelloWorld.dat". The data is encoded using a standard dynamic mapping that is applied to all Lua object by default. (More about this under [[Encoding of dynamic objects and types]]) 
-A book is decoded from the "EncodingHelloWorld.dat" file. After decoding we make sure that it contains the same data as it was encoded with.
+The example encodes a book description into the file "EncodingHelloWorld.dat". The data is encoded using a standard dynamic mapping that is applied to all Lua object by default. A book is decoded from the "EncodingHelloWorld.dat" file. After decoding we make sure that it contains the same data as it was encoded with.
 
 ##How to get TIER
 [Installation instructions here, none right now. Thinking that it should use a LuaRocks package]
